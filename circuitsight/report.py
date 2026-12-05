@@ -17,6 +17,7 @@ import json
 import os
 import random
 import shutil
+import textwrap
 from collections import Counter, defaultdict
 
 import matplotlib
@@ -231,7 +232,7 @@ def _ax_style(ax, title, ylabel="Accuracy"):
 
 
 def grouped_bars(path, title, cats, labels, series, colors, err=None):
-    fig, ax = plt.subplots(figsize=(10, 4.2), dpi=120)
+    fig, ax = plt.subplots(figsize=(10.5, 4.6), dpi=120)
     k = len(series)
     w = 0.8 / max(1, k)
     for i, (name, vals) in enumerate(series.items()):
@@ -257,7 +258,7 @@ def figures(summary, colors, fig_dir):
     S = summary["models"]
     skills = [s for s in SKILL_ORDER if any(s in S[m]["by_skill"] for m in models)]
     grouped_bars(os.path.join(fig_dir, "accuracy_by_skill.png"), "Accuracy by skill (95% bootstrap CI)",
-                 skills, [f"{s}\n{Q.SKILLS[s][0].replace('_', ' ')}" for s in skills],
+                 skills, [f"{s}\n" + textwrap.fill(Q.SKILLS[s][0].replace('_', ' '), 11) for s in skills],
                  {m: [S[m]["by_skill"].get(s, {}).get("accuracy") for s in skills] for m in models}, colors,
                  {m: [S[m]["by_skill"].get(s, {}).get("ci95", [None, None]) for s in skills] for m in models})
     tiers = [t for t in TIER_ORDER if any(t in S[m]["by_tier"] for m in models)]
