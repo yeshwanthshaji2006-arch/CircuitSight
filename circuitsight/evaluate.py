@@ -67,8 +67,16 @@ def select_tasks(tasks, limit):
     return out
 
 
+def render_key(task):
+    """Hash of everything that defines the image (circuit, layout, style), not of the PNG bytes.
+
+    PNG bytes are identical on one platform, but anti-aliasing can differ by a few pixels between
+    OS builds of matplotlib/FreeType; keying on the render inputs keeps cached answers valid in Docker."""
+    return hashlib.sha256(json.dumps([task["spec"], task["layout"], task["style"]], sort_keys=True).encode()).hexdigest()
+
+
 def cache_key(model_id, prompt_version, task, text_only):
-    s = json.dumps([model_id, prompt_version, task["question"], None if text_only else task["image_sha256"],
+    s = json.dumps([model_id, prompt_version, task["question"], None if text_only else render_key(task),
                     "text-only" if text_only else "image"])
     return hashlib.sha256(s.encode()).hexdigest()
 

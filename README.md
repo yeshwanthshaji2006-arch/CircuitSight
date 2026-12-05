@@ -30,7 +30,7 @@ docker run --rm -v "$PWD/out:/app/out" circuitsight make demo        # no API ke
 docker run --rm --env-file .env circuitsight make all                # full run with your keys
 ```
 
-`make demo` regenerates every task from the seed, checks it is byte-identical, runs all validation and mutation tests, and rebuilds the report from **cached** model answers. It works with no API keys.
+`make demo` regenerates every task from the seed, checks the regeneration is byte-identical, runs all validation and mutation tests, and rebuilds the report from **cached** model answers. It works with no API keys.
 
 ## Without Docker (Windows / macOS / Linux)
 
