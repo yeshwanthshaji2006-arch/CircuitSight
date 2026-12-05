@@ -308,7 +308,7 @@ def run(tasks_dir="tasks", out_dir="validation", max_images=60, log=print):
                          and A["positive_controls"]["accepted"] == A["positive_controls"]["total"]
                          and D["clean_pass"] == D["clean_total"])
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "mutation_report.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "mutation_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(res, f, indent=1, default=str)
     write_md(res, os.path.join(out_dir, "mutation_report.md"))
     log(f"ALL MUTATIONS CAUGHT: {res['all_caught']}")
@@ -351,7 +351,7 @@ def write_md(r, path):
           f"| One resistor value changed in the netlist only | {pct(D['netlist_tampered_caught'], D['netlist_tampered_total'])} "
           f"(spec-netlist consistency) |",
           f"| Untouched tasks passing both checks (no false alarms) | {pct(D['clean_pass'], D['clean_total'])} |", ""]
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L))
 
 

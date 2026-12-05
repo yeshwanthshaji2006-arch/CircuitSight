@@ -8,7 +8,7 @@ Random circuits: **500** (seed 42, all tiers L1-L4, all families).
 | Disagreements (logged in `solver_disagreements.json`) | 0 |
 | Solver C (ngspice) | not installed on this machine; runs inside Docker |
 
-Run time: 6.7 s
+Run time: 10.2 s
 
 ## By family
 

@@ -1,6 +1,6 @@
 # Generation report
 
-Seed **42**, 150 circuits requested, 150 accepted, **479 tasks**, 259 unique images, 88.1 s.
+Seed **42**, 150 circuits requested, 150 accepted, **479 tasks**, 259 unique images, 91.0 s.
 
 ## Ground-truth and evidence gates
 

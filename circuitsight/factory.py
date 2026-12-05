@@ -477,9 +477,9 @@ def generate(n: int, seed: int, out_dir: str = "tasks", twin_rate=0.3, mp_rate=0
         f.write("\n")
 
     summary = summarize(tasks, stats, n, seed, time.time() - t0, ocr_rows, do_ocr)
-    with open(os.path.join(report_dir, "generation_report.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(report_dir, "generation_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(summary, f, indent=1)
-    with open(os.path.join(report_dir, "generation_rejections.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(report_dir, "generation_rejections.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(rejections, f, indent=1)
     write_generation_md(summary, os.path.join(report_dir, "generation_report.md"))
     return summary
@@ -541,7 +541,7 @@ def write_generation_md(s, path):
     lines += ["", "| Tier | Tasks |", "|---|---|"] + [f"| {k} | {v} |" for k, v in s["by_tier"].items()]
     lines += ["", "| Family | Tasks |", "|---|---|"] + [f"| {k} | {v} |" for k, v in s["by_family"].items()]
     lines += ["", f"Twin groups: {s['twin_groups']}  |  Minimal-pair groups: {s['minimal_pair_groups']}", ""]
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
 
 

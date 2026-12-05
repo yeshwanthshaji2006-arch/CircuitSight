@@ -313,7 +313,7 @@ def write_gallery(all_rows, tmap, tasks_dir, results_dir, per_model=4):
                   f"**Question:** {t['question']}", "",
                   f"**Reference answer:** `{t['answer_display']}` {t['unit'] or ''}  ",
                   f"**Model answer:** `{raw[:300]}`", ""]
-    with open(os.path.join(results_dir, "error_gallery.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(results_dir, "error_gallery.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L))
 
 
@@ -321,7 +321,7 @@ def write_csv(all_rows, tmap, path):
     cols = ["task_id", "model", "skill", "category", "tier", "family", "variant", "style", "twin_group",
             "minimal_pair_group", "reference", "parsed", "correct", "parse_ok", "error_tag", "note", "raw"]
     with open(path, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(cols)
         for model in sorted(all_rows):
             for r in all_rows[model]:
@@ -388,7 +388,7 @@ def write_numbers_md(summary, path):
     for tp, e in summary["leak_check"].items():
         others = ", ".join(f"{k}: {pct(v)}" for k, v in e.items() if k not in ("n", "leaky", "judged", "chance(baseline-random)"))
         L.append(f"| {tp} | {e['n']} | {pct(e['chance(baseline-random)'])} | {others} | {'**YES**' if e['leaky'] else ('no' if e['judged'] else 'n<10, not judged')} |")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
 
 
@@ -413,7 +413,7 @@ def run(tasks_dir="tasks", results_dir="results", docs_dir="docs", log=print):
         summary["evaluated_tasks"][k] = len(all_rows[k])
     summary["leak_check"] = leak_check(all_rows, tmap)
     os.makedirs(results_dir, exist_ok=True)
-    with open(os.path.join(results_dir, "summary.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(results_dir, "summary.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(summary, f, indent=1)
     write_csv(all_rows, tmap, os.path.join(results_dir, "per_task.csv"))
     figures(summary, colors, os.path.join(results_dir, "figures"))

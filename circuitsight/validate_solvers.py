@@ -51,9 +51,9 @@ def run(n: int, seed: int, out_dir: str = "validation") -> dict:
                "agreement_rate": rate, "seconds": round(secs, 1),
                "ngspice": dict(spice_stats) if use_spice else "not installed",
                "by_family": {f: {"n": by_family[f], "agree": agree_family[f]} for f in sorted(by_family)}}
-    with open(os.path.join(out_dir, "solver_disagreements.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "solver_disagreements.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(disagreements, f, indent=1)
-    with open(os.path.join(out_dir, "solver_agreement.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "solver_agreement.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(summary, f, indent=1)
     lines = [
         "# Solver agreement study",
@@ -75,7 +75,7 @@ def run(n: int, seed: int, out_dir: str = "validation") -> dict:
         lines.append(f"| {f} | {by_family[f]} | {agree_family[f]} |")
     lines += ["", "Agreement tolerance: relative 1e-6 / absolute 1e-9 A on every resistor and diode current, "
               "the supply current, and identical diode ON/OFF states."]
-    with open(os.path.join(out_dir, "solver_agreement.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "solver_agreement.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     return summary
 

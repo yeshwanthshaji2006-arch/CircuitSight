@@ -172,7 +172,7 @@ def run(tasks_dir="tasks", out_dir="validation", regen=True, solver_study=0, log
     res["all_passed"] = (not schema_err and not hash_err and not incons and not ans_err and not ab_err
                          and not twin_bad and not pair_bad
                          and (res["determinism"] == "skipped" or res["determinism"]["identical"]))
-    with open(os.path.join(out_dir, "validation_report.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "validation_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(res, f, indent=1, default=str)
     write_md(res, os.path.join(out_dir, "validation_report.md"))
     log(f"ALL CHECKS PASSED: {res['all_passed']}  ({res['seconds']} s)")
@@ -207,7 +207,7 @@ def write_md(r, path):
     if r.get("solver_study"):
         s = r["solver_study"]
         lines.append(f"| 8 | Solver study on fresh random circuits (A vs B) | {s['agree']}/{s['n']} agree |")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
 
 
@@ -246,7 +246,7 @@ def samples_main(argv=None):
         shutil.copyfile(os.path.join(a.tasks, t["task_id"], "image.png"), os.path.join(a.out, fn))
         q = t["question"].split("?")[0][:80] + "?"
         lines.append(f"| ![]({fn}) | {t['task_id']} | {t['tier']} | {t['family']} | {why} | {q} | {t['answer_display']} |")
-    with open(os.path.join(a.out, "README.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(a.out, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     print(f"wrote {len(chosen)} samples to {a.out}")
 

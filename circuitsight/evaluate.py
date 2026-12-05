@@ -157,7 +157,7 @@ def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, pr
                     "prompt_version": cfg["prompt_version"]})
         stats["api_call"] += 1
         if rec["raw"] is not None:
-            with open(cp, "w", encoding="utf-8") as f:
+            with open(cp, "w", encoding="utf-8", newline="\n") as f:
                 json.dump(rec, f, indent=1, ensure_ascii=False)
         else:
             stats["api_error"] += 1
