@@ -1,0 +1,324 @@
+{
+ "answer": [],
+ "answer_display": "NONE",
+ "answer_type": "labelset",
+ "category": "design",
+ "choices": null,
+ "circuit_id": "c0055",
+ "counterfactuals": {
+  "ignored_switch": [
+   [
+    "D3"
+   ],
+   [],
+   [
+    "D1"
+   ],
+   [
+    "D2"
+   ]
+  ],
+  "misread_value": [
+   []
+  ]
+ },
+ "evidence": {
+  "checked": 11,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "3c36ace26ab3bc8f0e980337518009be0c5a33c37fd6318015c3e0fa4865bebd",
+ "image_size": [
+  1024,
+  624
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 4700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 4,
+   "name": "R3",
+   "value": 39.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 4,
+   "n2": 5,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 5,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 6,
+   "name": "R4",
+   "value": 47.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 6,
+   "n2": 7,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 2,
+   "n2": 8,
+   "name": "D3",
+   "value": 2.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 8,
+   "n2": 0,
+   "name": "S3",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": "c0055-L0-P2",
+ "question": "Design review: every LED is rated for a maximum forward current of 20 mA. With the switches exactly as drawn, which LEDs carry more than 20 mA? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
+ "question_key": {
+  "skill": "D2"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "D2",
+ "skill_name": "led_overcurrent",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true,
+   "D2": true,
+   "D3": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 6.999997207e-06,
+   "D2": 6.999997151e-06,
+   "D3": 6.99999748e-06
+  },
+  "resistor_power_W": {
+   "R1": 5.291995886e-14,
+   "R2": 0.0,
+   "R3": 1.910998475e-15,
+   "R4": 2.302998125e-15
+  },
+  "supply_current_A": 2.099999192e-08,
+  "supply_current_B": 2.099999184e-08,
+  "supply_current_B_exact": "3000000172000001833/142857206571431781857174280"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": null,
+  "circuit_id": "c0055",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D3": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "120 Ω",
+    "label_style": "plain",
+    "value": 120
+   },
+   "R2": {
+    "kind": "R",
+    "label": "4.7kΩ",
+    "label_style": "kohm",
+    "stub": true,
+    "value": 4700
+   },
+   "R3": {
+    "kind": "R",
+    "label": "39R",
+    "label_style": "rkm",
+    "value": 39
+   },
+   "R4": {
+    "kind": "R",
+    "label": "47 Ω",
+    "label_style": "plain",
+    "value": 47
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S3": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": true,
+  "low_ohm": false,
+  "n_components": 10,
+  "profile": "led",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "X"
+    },
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "R3",
+         "t": "L"
+        },
+        {
+         "n": "S1",
+         "t": "L"
+        },
+        {
+         "n": "D1",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "R4",
+         "t": "L"
+        },
+        {
+         "n": "S2",
+         "t": "L"
+        },
+        {
+         "n": "D2",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "D3",
+         "t": "L"
+        },
+        {
+         "n": "S3",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      }
+     ],
+     "t": "P"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Serif",
+  "fontsize": 12,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": true,
+  "netlabels": true,
+  "scan": false,
+  "sketch": true
+ },
+ "task_id": "c0055-L0-D2",
+ "tier": "L4",
+ "tolerance": null,
+ "twin_group": "c0055-D2",
+ "unit": null,
+ "valid_labels": [
+  "D1",
+  "D2",
+  "D3"
+ ],
+ "variant": "L0"
+}

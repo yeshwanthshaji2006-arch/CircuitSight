@@ -1,35 +1,38 @@
 {
  "n": 500,
  "seed": 42,
- "agree": 500,
+ "solvable": 450,
+ "agree": 450,
  "disagree": 0,
+ "shorted": 50,
+ "shorted_confirmed": 50,
  "agreement_rate": 1.0,
- "seconds": 10.2,
+ "seconds": 5.3,
  "ngspice": "not installed",
  "by_family": {
   "bridge": {
-   "n": 63,
-   "agree": 63
+   "n": 56,
+   "agree": 56
   },
   "ladder": {
+   "n": 60,
+   "agree": 60
+  },
+  "parallel": {
+   "n": 99,
+   "agree": 99
+  },
+  "series": {
+   "n": 82,
+   "agree": 82
+  },
+  "series_parallel": {
    "n": 65,
    "agree": 65
   },
-  "parallel": {
-   "n": 105,
-   "agree": 105
-  },
-  "series": {
+  "switch_led": {
    "n": 88,
    "agree": 88
-  },
-  "series_parallel": {
-   "n": 75,
-   "agree": 75
-  },
-  "switch_led": {
-   "n": 104,
-   "agree": 104
   }
  }
 }

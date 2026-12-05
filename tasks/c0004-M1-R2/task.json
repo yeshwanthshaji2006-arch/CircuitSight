@@ -1,30 +1,30 @@
 {
- "answer": 8.03030303,
- "answer_display": "8.03",
+ "answer": 32.80632411,
+ "answer_display": "32.81",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0004",
  "counterfactuals": {
   "misread_value": [
-   0.9298245614,
-   33.97435897,
-   3.397435897,
-   9.298245614
+   3.716972682,
+   150.9090909,
+   15.09090909,
+   37.16972682
   ]
  },
  "evidence": {
   "checked": 4,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "b69040810a6210c053c192317bf1700ee17d3190339bb40cf05d58111702fe7f",
+ "image_sha256": "71d27ad6a1978758a71df1656564c1211d41ca0973d64d994d7b0dd43a021b6f",
  "image_size": [
   1024,
-  313
+  306
  ],
  "layout": {
   "mirror": false,
@@ -35,9 +35,9 @@
  "minimal_pair_group": "c0004-mp",
  "minimal_pair_role": "variant",
  "mutation": {
-  "from": 180,
+  "from": 56,
   "target": "R1",
-  "to": 560,
+  "to": 220,
   "type": "change_value"
  },
  "netlist": [
@@ -47,7 +47,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 6.0
+   "value": 9.0
   },
   {
    "closed": null,
@@ -55,7 +55,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 560.0
+   "value": 220.0
   },
   {
    "closed": null,
@@ -71,7 +71,7 @@
    "n1": 3,
    "n2": 0,
    "name": "R2",
-   "value": 100.0
+   "value": 33.0
   }
  ],
  "perception_partner": null,
@@ -91,15 +91,20 @@
    "D1": true
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.00803030303,
-  "supply_current_B": 0.00803030303,
-  "supply_current_B_exact": "53/6600"
+  "resistor_power_W": {
+   "R1": 0.2367760784,
+   "R2": 0.03551641175
+  },
+  "supply_current_A": 0.03280632411,
+  "supply_current_B": 0.03280632411,
+  "supply_current_B_exact": "83/2530"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 6.0
+   "volts": 9.0
   },
+  "bypass": null,
   "circuit_id": "c0004",
   "components": {
    "D1": {
@@ -109,19 +114,20 @@
    },
    "R1": {
     "kind": "R",
-    "label": "560R",
+    "label": "220R",
     "label_style": "rkm",
-    "value": 560
+    "value": 220
    },
    "R2": {
     "kind": "R",
-    "label": "100R",
+    "label": "33R",
     "label_style": "rkm",
-    "value": 100
+    "value": 33
    }
   },
   "family": "series",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 3,
   "profile": "led",
   "tier": "L1",
@@ -145,9 +151,12 @@
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Sans Mono",
-  "fontsize": 14,
-  "lw": 1.5,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },

@@ -10,16 +10,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 3,
-  "min_font_px": 14.444444444444445,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "69fb73677111cc197ef8d28dd8a43f6f42463f9becdb884fecab869c203df778",
+ "image_sha256": "d19640f3e8d5f0312176d3209c743bf45a5e14621126b81cb18ae129ae08ae10",
  "image_size": [
   1024,
-  310
+  306
  ],
  "layout": {
   "mirror": false,
@@ -45,7 +45,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 330.0
+   "value": 100.0
   },
   {
    "closed": null,
@@ -56,7 +56,7 @@
    "value": 2.0
   }
  ],
- "perception_partner": "c0132-L0-P1",
+ "perception_partner": "c0132-L0-P2",
  "question": "Which LEDs are connected backwards, that is, with the anode facing the battery's negative side so the battery can never push forward current through them? Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
  "question_key": {
   "skill": "R4"
@@ -71,15 +71,22 @@
    "D1": false
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 1.199999604e-08,
-  "supply_current_B": 1.199999604e-08,
-  "supply_current_B_exact": "6/500000165"
+  "led_current_mA": {
+   "D1": -1.19999988e-05
+  },
+  "resistor_power_W": {
+   "R1": 1.439999712e-14
+  },
+  "supply_current_A": 1.19999988e-08,
+  "supply_current_B": 1.19999988e-08,
+  "supply_current_B_exact": "3/250000025"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 12.0
   },
+  "bypass": null,
   "circuit_id": "c0132",
   "components": {
    "D1": {
@@ -89,13 +96,14 @@
    },
    "R1": {
     "kind": "R",
-    "label": "330Ω",
+    "label": "100Ω",
     "label_style": "kohm",
-    "value": 330
+    "value": 100
    }
   },
   "family": "series",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 2,
   "profile": "led",
   "tier": "L1",
@@ -115,9 +123,12 @@
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Serif",
-  "fontsize": 13,
-  "lw": 2.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },

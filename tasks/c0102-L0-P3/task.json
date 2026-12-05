@@ -12,16 +12,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 2,
-  "min_font_px": 14.444444444444445,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
  "family": "bridge",
  "image": "image.png",
- "image_sha256": "86acc99f7851f1e55c0ab65881332a1cdbf683389c842319ae03150b336f9967",
+ "image_sha256": "d08768f81e7d428524b697e0275cb982d5ce5c8b9a751bffef7f3b0e7b8659e7",
  "image_size": [
-  1024,
-  431
+  1092,
+  391
  ],
  "layout": {
   "mirror": false,
@@ -39,7 +39,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 9.0
+   "value": 5.0
   },
   {
    "closed": null,
@@ -47,7 +47,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 1800.0
+   "value": 68.0
   },
   {
    "closed": null,
@@ -55,7 +55,7 @@
    "n1": 2,
    "n2": 4,
    "name": "R2",
-   "value": 1500.0
+   "value": 1000.0
   },
   {
    "closed": null,
@@ -63,7 +63,7 @@
    "n1": 2,
    "n2": 5,
    "name": "R3",
-   "value": 180.0
+   "value": 47.0
   },
   {
    "closed": null,
@@ -71,7 +71,7 @@
    "n1": 4,
    "n2": 3,
    "name": "R4",
-   "value": 560.0
+   "value": 33.0
   },
   {
    "closed": null,
@@ -79,7 +79,7 @@
    "n1": 5,
    "n2": 3,
    "name": "R5",
-   "value": 270.0
+   "value": 100.0
   },
   {
    "closed": null,
@@ -87,30 +87,30 @@
    "n1": 4,
    "n2": 5,
    "name": "R6",
-   "value": 2200.0
+   "value": 68.0
   },
   {
-   "closed": true,
-   "kind": "SW",
+   "closed": null,
+   "kind": "R",
    "n1": 3,
    "n2": 6,
-   "name": "S1",
-   "value": 0.0
+   "name": "R7",
+   "value": 68.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 6,
    "n2": 0,
-   "name": "R7",
-   "value": 1200.0
+   "name": "R8",
+   "value": 82.0
   }
  ],
  "perception_partner": null,
- "question": "Look at how R1 and R7 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question": "Look at how R7 and R8 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
  "question_key": {
-  "a": "R1",
-  "b": "R7",
+  "a": "R7",
+  "b": "R8",
   "skill": "P3"
  },
  "schema_version": "1.0",
@@ -121,66 +121,80 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.002675392608,
-  "supply_current_B": 0.002675392608,
-  "supply_current_B_exact": "51873/19388930"
+  "resistor_power_W": {
+   "R1": 0.01777402619,
+   "R2": 0.001432154361,
+   "R3": 0.0105335993,
+   "R4": 0.002355341874,
+   "R5": 0.005958330548,
+   "R6": 0.003575814653,
+   "R7": 0.01777402619,
+   "R8": 0.02143338452
+  },
+  "supply_current_A": 0.01616733553,
+  "supply_current_B": 0.01616733553,
+  "supply_current_B_exact": "1097455/67881006"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 9.0
+   "volts": 5.0
   },
+  "bypass": null,
   "circuit_id": "c0102",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "1.8kΩ",
-    "label_style": "kohm",
-    "value": 1800
+    "label": "68 Ω",
+    "label_style": "plain",
+    "value": 68
    },
    "R2": {
     "kind": "R",
-    "label": "1500 Ω",
-    "label_style": "plain",
-    "value": 1500
+    "label": "1k",
+    "label_style": "rkm",
+    "value": 1000
    },
    "R3": {
     "kind": "R",
-    "label": "180R",
-    "label_style": "rkm",
-    "value": 180
+    "label": "47 Ω",
+    "label_style": "plain",
+    "value": 47
    },
    "R4": {
     "kind": "R",
-    "label": "560 Ω",
+    "label": "33 Ω",
     "label_style": "plain",
-    "value": 560
+    "value": 33
    },
    "R5": {
     "kind": "R",
-    "label": "270 Ω",
-    "label_style": "plain",
-    "value": 270
+    "label": "100Ω",
+    "label_style": "kohm",
+    "value": 100
    },
    "R6": {
     "kind": "R",
-    "label": "2.2kΩ",
-    "label_style": "kohm",
-    "value": 2200
+    "label": "68 Ω",
+    "label_style": "plain",
+    "value": 68
    },
    "R7": {
     "kind": "R",
-    "label": "1200 Ω",
-    "label_style": "plain",
-    "value": 1200
+    "label": "68R",
+    "label_style": "rkm",
+    "value": 68
    },
-   "S1": {
-    "closed": true,
-    "kind": "SW"
+   "R8": {
+    "kind": "R",
+    "label": "82 Ω",
+    "label_style": "plain",
+    "value": 82
    }
   },
   "family": "bridge",
   "has_distractor": false,
+  "low_ohm": true,
   "n_components": 8,
   "profile": "resistive",
   "tier": "L3",
@@ -216,11 +230,11 @@
      "t": "B"
     },
     {
-     "n": "S1",
+     "n": "R7",
      "t": "L"
     },
     {
-     "n": "R7",
+     "n": "R8",
      "t": "L"
     }
    ],
@@ -229,9 +243,12 @@
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Serif",
-  "fontsize": 13,
-  "lw": 2.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": true,
   "scan": false,
   "sketch": false
  },

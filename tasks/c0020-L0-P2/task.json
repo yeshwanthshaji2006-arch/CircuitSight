@@ -1,6 +1,6 @@
 {
- "answer": 1200,
- "answer_display": "1200",
+ "answer": 390,
+ "answer_display": "390",
  "answer_type": "float",
  "category": "perception",
  "choices": null,
@@ -8,16 +8,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 1,
-  "min_font_px": 14.444444444444445,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "8e31795ac7be3712f6f759f3a9db225b7a75aff9acad895b5a38ce974c95bb33",
+ "image_sha256": "243e70e78f8e8d1dc6c1b26d4fa8dfd9dc26d84def6bfd0a8e255fadf84d4aec",
  "image_size": [
   1024,
-  310
+  306
  ],
  "layout": {
   "mirror": false,
@@ -35,7 +35,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 9.0
+   "value": 12.0
   },
   {
    "closed": false,
@@ -51,7 +51,7 @@
    "n1": 2,
    "n2": 0,
    "name": "R1",
-   "value": 1200.0
+   "value": 390.0
   }
  ],
  "perception_partner": null,
@@ -68,22 +68,26 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 8.9999892e-09,
-  "supply_current_B": 8.9999892e-09,
-  "supply_current_B_exact": "9/1000001200"
+  "resistor_power_W": {
+   "R1": 5.61599562e-14
+  },
+  "supply_current_A": 1.199999532e-08,
+  "supply_current_B": 1.199999532e-08,
+  "supply_current_B_exact": "6/500000195"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 9.0
+   "volts": 12.0
   },
+  "bypass": null,
   "circuit_id": "c0020",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "1k2",
+    "label": "390R",
     "label_style": "rkm",
-    "value": 1200
+    "value": 390
    },
    "S1": {
     "closed": false,
@@ -92,6 +96,7 @@
   },
   "family": "series",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 2,
   "profile": "led",
   "tier": "L1",
@@ -111,9 +116,12 @@
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Sans Mono",
-  "fontsize": 13,
-  "lw": 2.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },
@@ -123,7 +131,7 @@
   "abs": 1e-06,
   "rel": 0.0
  },
- "twin_group": null,
+ "twin_group": "c0020-P2",
  "unit": "ohm",
  "valid_labels": null,
  "variant": "L0"

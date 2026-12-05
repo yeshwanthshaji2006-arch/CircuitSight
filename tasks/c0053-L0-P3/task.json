@@ -1,6 +1,6 @@
 {
- "answer": "parallel",
- "answer_display": "parallel",
+ "answer": "neither",
+ "answer_display": "neither",
  "answer_type": "enum",
  "category": "perception",
  "choices": [
@@ -12,16 +12,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 2,
-  "min_font_px": 14.444444444444445,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
  "family": "switch_led",
  "image": "image.png",
- "image_sha256": "252a52854d18fbf31662ce25279fd8bb6ec5328e00f10df0b7d0755689c641af",
+ "image_sha256": "357afb7680a0f79413436f2e1b278c11f2db97b9b97f2d28fa9a05d6b3036111",
  "image_size": [
   1024,
-  442
+  418
  ],
  "layout": {
   "mirror": false,
@@ -39,54 +39,54 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 6.0
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 470.0
   },
   {
    "closed": null,
    "kind": "LED",
-   "n1": 1,
-   "n2": 2,
+   "n1": 2,
+   "n2": 3,
    "name": "D1",
    "value": 2.0
   },
   {
    "closed": true,
    "kind": "SW",
-   "n1": 2,
-   "n2": 3,
+   "n1": 3,
+   "n2": 0,
    "name": "S1",
    "value": 0.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 3,
-   "n2": 0,
-   "name": "R1",
-   "value": 330.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
+   "n1": 2,
    "n2": 0,
    "name": "R2",
-   "value": 330.0
+   "value": 270.0
   },
   {
-   "closed": null,
-   "kind": "R",
+   "closed": true,
+   "kind": "SW",
    "n1": 1,
    "n2": 0,
-   "name": "R3",
-   "value": 820.0
+   "name": "S2",
+   "value": 0.0
   }
  ],
  "perception_partner": null,
- "question": "Look at how R2 and R3 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question": "Look at how R1 and R2 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
  "question_key": {
-  "a": "R2",
-  "b": "R3",
+  "a": "R1",
+  "b": "R2",
   "skill": "P3"
  },
  "schema_version": "1.0",
@@ -94,20 +94,21 @@
  "skill": "P3",
  "skill_name": "topology",
  "solver_evidence": {
-  "A_vs_B": "agree",
-  "diode_on": {
-   "D1": true
+  "A_vs_B": "not_applicable_source_shorted",
+  "source_shorted": {
+   "graph": true,
+   "supply_current_A_closed_switches_1mohm": 5000.006757,
+   "tree": true
   },
-  "diode_state_method_A": "iterative",
-  "supply_current_A": 0.03762010347,
-  "supply_current_B": 0.03762010347,
-  "supply_current_B_exact": "509/13530"
+  "supply_current_A": null,
+  "supply_current_B": null
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 6.0
+   "volts": 5.0
   },
+  "bypass": "whole",
   "circuit_id": "c0053",
   "components": {
    "D1": {
@@ -117,29 +118,28 @@
    },
    "R1": {
     "kind": "R",
-    "label": "330R",
+    "label": "470R",
     "label_style": "rkm",
-    "value": 330
+    "value": 470
    },
    "R2": {
     "kind": "R",
-    "label": "330R",
+    "label": "270R",
     "label_style": "rkm",
-    "value": 330
-   },
-   "R3": {
-    "kind": "R",
-    "label": "820R",
-    "label_style": "rkm",
-    "value": 820
+    "value": 270
    },
    "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
     "closed": true,
     "kind": "SW"
    }
   },
   "family": "switch_led",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 5,
   "profile": "led",
   "tier": "L2",
@@ -148,26 +148,36 @@
     {
      "c": [
       {
-       "n": "D1",
-       "t": "L"
-      },
-      {
-       "n": "S1",
-       "t": "L"
-      },
-      {
        "n": "R1",
        "t": "L"
+      },
+      {
+       "c": [
+        {
+         "c": [
+          {
+           "n": "D1",
+           "t": "L"
+          },
+          {
+           "n": "S1",
+           "t": "L"
+          }
+         ],
+         "t": "S"
+        },
+        {
+         "n": "R2",
+         "t": "L"
+        }
+       ],
+       "t": "P"
       }
      ],
      "t": "S"
     },
     {
-     "n": "R2",
-     "t": "L"
-    },
-    {
-     "n": "R3",
+     "n": "S2",
      "t": "L"
     }
    ],
@@ -177,15 +187,18 @@
  "style": {
   "elem_len": 3.5,
   "font": "DejaVu Sans",
-  "fontsize": 13,
-  "lw": 2.0,
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },
  "task_id": "c0053-L0-P3",
  "tier": "L2",
  "tolerance": null,
- "twin_group": "c0053-P3",
+ "twin_group": null,
  "unit": null,
  "valid_labels": null,
  "variant": "L0"

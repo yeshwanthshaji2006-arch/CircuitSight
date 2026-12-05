@@ -74,14 +74,30 @@ def apply_layout(tree, layout: dict):
 FONTS = ["DejaVu Sans", "DejaVu Serif", "DejaVu Sans Mono"]
 
 
+NETLABEL_P = 0.45  # share of L3/L4 circuits drawn with net labels instead of some wires
+
+
 def pick_style(rng: random.Random, tier: str) -> dict:
     """Visual style for a circuit (kept constant across its layout twins)."""
     r = rng.random()
-    return {
-        "lw": rng.choice([1.5, 2.0, 2.5]),
-        "font": rng.choice(FONTS),
-        "fontsize": rng.choice([12, 13, 14]),
+    kicad = 0.27 <= r < 0.47
+    style = {
+        "lw": 1.0 if kicad else rng.choice([1.5, 2.0, 2.5]),
+        "font": "DejaVu Sans" if kicad else rng.choice(FONTS),
+        "fontsize": 11 if kicad else rng.choice([12, 13, 14]),
         "sketch": r < 0.15,                 # hand-drawn look (matplotlib path sketch)
         "scan": 0.15 <= r < 0.27,           # photocopy look: slight blur + grain
+        "kicad": kicad,                     # EDA look: thin coloured lines, small sans font, R1/SW1/BT1 + value
         "elem_len": rng.choice([3.0, 3.0, 3.5]),
     }
+    nl = tier in ("L3", "L4") and rng.random() < NETLABEL_P
+    style["netlabels"] = nl
+    style["net_split"] = nl and rng.random() < 0.6  # also break the drawing into two rows joined by N1
+    return style
+
+
+def style_name(style: dict) -> str:
+    for k in ("kicad", "sketch", "scan"):
+        if style.get(k):
+            return k
+    return "clean"

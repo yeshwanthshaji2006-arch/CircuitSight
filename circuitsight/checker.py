@@ -61,15 +61,19 @@ def parse_number(text: str, unit: str | None):
     return val, (note + conv + (" multi-number" if len(distinct) > 1 else "")).strip(), len(distinct) > 1
 
 
-def parse_enum(text: str):
+def parse_enum(text: str, choices=ENUMS):
+    """Exact-word match against the allowed choices (case-insensitive); returns the choice as spelled
+    in `choices`."""
     t, note = _focus(text)
-    found = re.findall(r"\b(series|parallel|neither)\b", t.lower())
+    canon = {c.lower(): c for c in choices}
+    pat = r"\b(" + "|".join(re.escape(c) for c in canon) + r")\b"
+    found = re.findall(pat, t.lower())
     if not found:
-        found = re.findall(r"\b(series|parallel|neither)\b", (text or "").lower())
+        found = re.findall(pat, (text or "").lower())
         note = (note + " full-text").strip()
     if not found:
         return None, (note + " no-enum").strip()
-    return found[-1], (note + (" multi-enum" if len(set(found)) > 1 else "")).strip()
+    return canon[found[-1]], (note + (" multi-enum" if len(set(found)) > 1 else "")).strip()
 
 
 def parse_labelset(text: str, valid: list[str] | None = None):
@@ -94,7 +98,7 @@ def parse(task: dict, raw: str):
             val = int(round(val))
         return val, note
     if at == "enum":
-        return parse_enum(raw)
+        return parse_enum(raw, task.get("choices") or ENUMS)
     if at == "labelset":
         return parse_labelset(raw, task.get("valid_labels"))
     raise ValueError(at)

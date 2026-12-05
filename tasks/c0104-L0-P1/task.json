@@ -14,7 +14,7 @@
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "03eab813ca1884fd355eb4bc617b3d41e518a1c28f077545c099b1a9e3c06e06",
+ "image_sha256": "750326fb32d912a3cbca613a3f421af3db0f3000e65b077172865eea20e2a1e0",
  "image_size": [
   1024,
   313
@@ -59,13 +59,13 @@
    "n1": 3,
    "n2": 0,
    "name": "R1",
-   "value": 330.0
+   "value": 100.0
   }
  ],
  "perception_partner": null,
- "question": "How many resistors are drawn in this schematic? Count every resistor symbol, including any that is not connected at both ends. Answer with only an integer.",
+ "question": "How many switches are in this schematic? Answer with only an integer.",
  "question_key": {
-  "kind": "R",
+  "kind": "SW",
   "skill": "P1"
  },
  "schema_version": "1.0",
@@ -78,15 +78,22 @@
    "D1": true
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.009090909091,
-  "supply_current_B": 0.009090909091,
-  "supply_current_B_exact": "1/110"
+  "led_current_mA": {
+   "D1": 30.0
+  },
+  "resistor_power_W": {
+   "R1": 0.09
+  },
+  "supply_current_A": 0.03,
+  "supply_current_B": 0.03,
+  "supply_current_B_exact": "3/100"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 5.0
   },
+  "bypass": null,
   "circuit_id": "c0104",
   "components": {
    "D1": {
@@ -96,9 +103,9 @@
    },
    "R1": {
     "kind": "R",
-    "label": "330 Ω",
+    "label": "100 Ω",
     "label_style": "plain",
-    "value": 330
+    "value": 100
    },
    "S1": {
     "closed": true,
@@ -107,6 +114,7 @@
   },
   "family": "series",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 3,
   "profile": "led",
   "tier": "L1",
@@ -132,7 +140,10 @@
   "elem_len": 3.0,
   "font": "DejaVu Serif",
   "fontsize": 14,
+  "kicad": false,
   "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },
@@ -142,7 +153,7 @@
   "abs": 0.0,
   "rel": 0.0
  },
- "twin_group": null,
+ "twin_group": "c0104-P1",
  "unit": null,
  "valid_labels": null,
  "variant": "L0"

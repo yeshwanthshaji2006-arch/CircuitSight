@@ -1,38 +1,39 @@
 {
- "answer": 6.079607993,
- "answer_display": "6.08",
+ "answer": 0.5373229399,
+ "answer_display": "0.5373",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0046",
  "counterfactuals": {
+  "ignored_switch": [
+   0.5373229399
+  ],
   "misread_value": [
-   1.755974693,
-   8.065538026,
-   5.919735404,
-   7.52127654,
-   3.373377017,
-   6.640607731,
-   3.372944824,
-   12.96645029,
-   4.791996749,
-   8.76485828,
-   5.207755181,
-   6.324951891
+   0.0789666,
+   1.280692077,
+   1.239461758,
+   0.08062018322,
+   0.05881143376,
+   2.883204026,
+   0.0692135578,
+   1.660075162,
+   1.356600094,
+   0.07633301736
   ]
  },
  "evidence": {
   "checked": 7,
-  "min_font_px": 13.333333333333334,
+  "min_font_px": 15.555555555555555,
   "problems": [],
   "visible": true
  },
  "family": "ladder",
  "image": "image.png",
- "image_sha256": "bfddd59bf0e5ea6dbc26cd157744bd16b2b82acd971e87eb4b1eb2b83d25f5a2",
+ "image_sha256": "907caf1d9219a17d5ef713f12662b759dae5d4fca186468444f9bde0a9dfdf10",
  "image_size": [
   1024,
-  418
+  501
  ],
  "layout": {
   "mirror": false,
@@ -50,7 +51,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 6.0
+   "value": 5.0
   },
   {
    "closed": null,
@@ -58,7 +59,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 270.0
+   "value": 39.0
   },
   {
    "closed": null,
@@ -66,7 +67,7 @@
    "n1": 2,
    "n2": 0,
    "name": "R2",
-   "value": 18000.0
+   "value": 22.0
   },
   {
    "closed": null,
@@ -74,7 +75,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R3",
-   "value": 100.0
+   "value": 820.0
   },
   {
    "closed": null,
@@ -82,31 +83,31 @@
    "n1": 3,
    "n2": 0,
    "name": "R4",
-   "value": 1000.0
+   "value": 270.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 3,
-   "n2": 4,
+   "n2": 0,
    "name": "R5",
-   "value": 1500.0
+   "value": 100.0
   },
   {
-   "closed": null,
-   "kind": "R",
-   "n1": 4,
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
    "n2": 0,
-   "name": "R6",
-   "value": 330.0
+   "name": "S1",
+   "value": 0.0
   }
  ],
- "perception_partner": "c0046-L0-P1",
- "question": "With the switches exactly as drawn, what is the magnitude of the current through R1, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
+ "perception_partner": "c0046-L0-P3",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R4, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
  "question_key": {
   "quantity": "current",
   "skill": "R2",
-  "target": "R1"
+  "target": "R4"
  },
  "schema_version": "1.0",
  "seed": 42,
@@ -116,114 +117,124 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.006079607993,
-  "supply_current_B": 0.006079607993,
-  "supply_current_B_exact": "53053/8726385"
+  "resistor_power_W": {
+   "R1": 0.2666305998,
+   "R2": 0.1432610603,
+   "R3": 0.003241067419,
+   "R4": 7.795330426e-05,
+   "R5": 0.0002104739215
+  },
+  "supply_current_A": 0.08268423594,
+  "supply_current_B": 0.08268423594,
+  "supply_current_B_exact": "16927001023593/204718600000000"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 6.0
+   "volts": 5.0
   },
+  "bypass": "whole",
   "circuit_id": "c0046",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "270 Ω",
+    "label": "39 Ω",
     "label_style": "plain",
-    "value": 270
+    "value": 39
    },
    "R2": {
     "kind": "R",
-    "label": "18k",
-    "label_style": "rkm",
-    "value": 18000
+    "label": "22Ω",
+    "label_style": "kohm",
+    "value": 22
    },
    "R3": {
+    "kind": "R",
+    "label": "820R",
+    "label_style": "rkm",
+    "value": 820
+   },
+   "R4": {
+    "kind": "R",
+    "label": "270R",
+    "label_style": "rkm",
+    "value": 270
+   },
+   "R5": {
     "kind": "R",
     "label": "100R",
     "label_style": "rkm",
     "value": 100
    },
-   "R4": {
-    "kind": "R",
-    "label": "1000 Ω",
-    "label_style": "plain",
-    "value": 1000
-   },
-   "R5": {
-    "kind": "R",
-    "label": "1k5",
-    "label_style": "rkm",
-    "value": 1500
-   },
-   "R6": {
-    "kind": "R",
-    "label": "330 Ω",
-    "label_style": "plain",
-    "value": 330
+   "S1": {
+    "closed": false,
+    "kind": "SW"
    }
   },
   "family": "ladder",
   "has_distractor": false,
+  "low_ohm": true,
   "n_components": 6,
   "profile": "resistive",
   "tier": "L3",
   "tree": {
    "c": [
     {
-     "n": "R1",
-     "t": "L"
-    },
-    {
      "c": [
       {
-       "n": "R2",
+       "n": "R1",
        "t": "L"
       },
       {
        "c": [
         {
-         "n": "R3",
+         "n": "R2",
          "t": "L"
         },
         {
          "c": [
           {
-           "n": "R4",
+           "n": "R3",
            "t": "L"
           },
           {
            "c": [
             {
-             "n": "R5",
+             "n": "R4",
              "t": "L"
             },
             {
-             "n": "R6",
+             "n": "R5",
              "t": "L"
             }
            ],
-           "t": "S"
+           "t": "P"
           }
          ],
-         "t": "P"
+         "t": "S"
         }
        ],
-       "t": "S"
+       "t": "P"
       }
      ],
-     "t": "P"
+     "t": "S"
+    },
+    {
+     "n": "S1",
+     "t": "L"
     }
    ],
-   "t": "S"
+   "t": "P"
   }
  },
  "style": {
-  "elem_len": 3.5,
-  "font": "DejaVu Serif",
-  "fontsize": 12,
-  "lw": 2.0,
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },

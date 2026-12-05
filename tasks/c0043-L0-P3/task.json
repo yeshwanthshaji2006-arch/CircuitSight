@@ -12,16 +12,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 2,
-  "min_font_px": 13.333333333333334,
+  "min_font_px": 15.555555555555555,
   "problems": [],
   "visible": true
  },
  "family": "series_parallel",
  "image": "image.png",
- "image_sha256": "7c1ce63eac11bce433949c153e91a1f8324dd62d8418c80a3f0f0234ba35bcf4",
+ "image_sha256": "296af3ed61e8d40f1e3ba125b0f1658c06726c2aa72c10b0486f02b91dcdf013",
  "image_size": [
-  1024,
-  614
+  1397,
+  325
  ],
  "layout": {
   "mirror": false,
@@ -39,87 +39,87 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 5.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
-   "n2": 0,
-   "name": "R1",
-   "value": 180.0
+   "value": 12.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 1,
    "n2": 2,
-   "name": "R2",
-   "value": 22000.0
+   "name": "R1",
+   "value": 100.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 2,
    "n2": 3,
-   "name": "R3",
-   "value": 180.0
+   "name": "R2",
+   "value": 100.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 3,
    "n2": 4,
-   "name": "R4",
-   "value": 12000.0
+   "name": "R3",
+   "value": 82.0
   },
   {
-   "closed": false,
-   "kind": "SW",
+   "closed": null,
+   "kind": "R",
    "n1": 4,
-   "n2": 0,
+   "n2": 5,
+   "name": "R4",
+   "value": 390.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 5,
+   "n2": 6,
    "name": "S1",
    "value": 0.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 1,
-   "n2": 0,
+   "n1": 6,
+   "n2": 7,
    "name": "R5",
-   "value": 3900.0
+   "value": 39.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 1,
-   "n2": 5,
+   "n1": 7,
+   "n2": 8,
    "name": "R6",
-   "value": 220.0
+   "value": 39.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 5,
+   "n1": 8,
    "n2": 0,
    "name": "R7",
-   "value": 2200.0
+   "value": 56.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 1,
-   "n2": 6,
+   "n2": 9,
    "name": "R8",
-   "value": 12000.0
+   "value": 120.0
   },
   {
-   "closed": null,
-   "kind": "R",
-   "n1": 6,
+   "closed": true,
+   "kind": "SW",
+   "n1": 9,
    "n2": 0,
-   "name": "R9",
-   "value": 220.0
+   "name": "S2",
+   "value": 0.0
   }
  ],
  "perception_partner": null,
@@ -137,89 +137,99 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.03153511506,
-  "supply_current_B": 0.03153511506,
-  "supply_current_B_exact": "20983520518999/665401742654220"
+  "resistor_power_W": {
+   "R1": 0.02216625926,
+   "R2": 0.02216625926,
+   "R3": 0.01817633259,
+   "R4": 0.08644841111,
+   "R5": 0.008644841111,
+   "R6": 0.008644841111,
+   "R7": 0.01241310519,
+   "R8": 1.2
+  },
+  "supply_current_A": 0.1148883375,
+  "supply_current_B": 0.1148883375,
+  "supply_current_B_exact": "463/4030"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 5.0
+   "volts": 12.0
   },
+  "bypass": null,
   "circuit_id": "c0043",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "180Ω",
-    "label_style": "kohm",
-    "value": 180
+    "label": "100R",
+    "label_style": "rkm",
+    "value": 100
    },
    "R2": {
     "kind": "R",
-    "label": "22kΩ",
-    "label_style": "kohm",
-    "value": 22000
+    "label": "100 Ω",
+    "label_style": "plain",
+    "value": 100
    },
    "R3": {
     "kind": "R",
-    "label": "180 Ω",
-    "label_style": "plain",
-    "value": 180
+    "label": "82Ω",
+    "label_style": "kohm",
+    "value": 82
    },
    "R4": {
     "kind": "R",
-    "label": "12kΩ",
-    "label_style": "kohm",
-    "value": 12000
+    "label": "390 Ω",
+    "label_style": "plain",
+    "value": 390
    },
    "R5": {
     "kind": "R",
-    "label": "3.9kΩ",
+    "label": "39Ω",
     "label_style": "kohm",
-    "value": 3900
+    "value": 39
    },
    "R6": {
     "kind": "R",
-    "label": "220Ω",
-    "label_style": "kohm",
-    "value": 220
+    "label": "39 Ω",
+    "label_style": "plain",
+    "value": 39
    },
    "R7": {
     "kind": "R",
-    "label": "2k2",
-    "label_style": "rkm",
-    "value": 2200
+    "label": "56Ω",
+    "label_style": "kohm",
+    "value": 56
    },
    "R8": {
     "kind": "R",
-    "label": "12k",
-    "label_style": "rkm",
-    "value": 12000
-   },
-   "R9": {
-    "kind": "R",
-    "label": "220R",
-    "label_style": "rkm",
-    "value": 220
+    "label": "120Ω",
+    "label_style": "kohm",
+    "value": 120
    },
    "S1": {
-    "closed": false,
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": true,
     "kind": "SW"
    }
   },
   "family": "series_parallel",
   "has_distractor": false,
+  "low_ohm": true,
   "n_components": 10,
   "profile": "resistive",
   "tier": "L4",
   "tree": {
    "c": [
     {
-     "n": "R1",
-     "t": "L"
-    },
-    {
      "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
       {
        "n": "R2",
        "t": "L"
@@ -235,16 +245,11 @@
       {
        "n": "S1",
        "t": "L"
-      }
-     ],
-     "t": "S"
-    },
-    {
-     "n": "R5",
-     "t": "L"
-    },
-    {
-     "c": [
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      },
       {
        "n": "R6",
        "t": "L"
@@ -263,7 +268,7 @@
        "t": "L"
       },
       {
-       "n": "R9",
+       "n": "S2",
        "t": "L"
       }
      ],
@@ -276,10 +281,13 @@
  "style": {
   "elem_len": 3.0,
   "font": "DejaVu Sans",
-  "fontsize": 12,
-  "lw": 1.5,
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
-  "sketch": false
+  "sketch": true
  },
  "task_id": "c0043-L0-P3",
  "tier": "L4",

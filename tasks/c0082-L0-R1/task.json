@@ -1,0 +1,234 @@
+{
+ "answer": 2644.399732,
+ "answer_display": "2644",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0082",
+ "counterfactuals": {
+  "ignored_switch": [
+   2644.399732
+  ],
+  "misread_value": [
+   3880.954817,
+   1956.055429,
+   3563.884749,
+   1757.623668,
+   3468.219983,
+   1502.3425,
+   4998.553208,
+   1535.109437,
+   2754.030384,
+   2587.636498
+  ]
+ },
+ "evidence": {
+  "checked": 7,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "2187f822ffce253ad0385ad8b7688f8d69f4502213ef9e7f175cb6b48a7fc252",
+ "image_size": [
+  1024,
+  431
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R1",
+   "value": 1800.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 2700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 2,
+   "name": "R3",
+   "value": 4700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 2,
+   "name": "R4",
+   "value": 2200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 1200.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": "c0082-L0-P1",
+ "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "R1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R1",
+ "skill_name": "equivalent_resistance",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.006260256694,
+   "R2": 0.006390856711,
+   "R3": 0.006775554912,
+   "R4": 0.01067463,
+   "R5": 0.0005294716938
+  },
+  "supply_current_A": 0.00340341889,
+  "supply_current_B": 0.00340341889,
+  "supply_current_B_exact": "13419/3942800"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": null,
+  "circuit_id": "c0082",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "1.8kΩ",
+    "label_style": "kohm",
+    "value": 1800
+   },
+   "R2": {
+    "kind": "R",
+    "label": "2k7",
+    "label_style": "rkm",
+    "value": 2700
+   },
+   "R3": {
+    "kind": "R",
+    "label": "4k7",
+    "label_style": "rkm",
+    "value": 4700
+   },
+   "R4": {
+    "kind": "R",
+    "label": "2.2kΩ",
+    "label_style": "kohm",
+    "value": 2200
+   },
+   "R5": {
+    "kind": "R",
+    "label": "1.2kΩ",
+    "label_style": "kohm",
+    "value": 1200
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "bridge",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 6,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "S1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0082-L0-R1",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.01
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

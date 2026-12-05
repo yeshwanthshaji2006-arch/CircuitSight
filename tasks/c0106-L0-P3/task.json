@@ -1,0 +1,221 @@
+{
+ "answer": "neither",
+ "answer_display": "neither",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "series",
+  "parallel",
+  "neither"
+ ],
+ "circuit_id": "c0106",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "486751006235571bb235b20e7c4dcd739517b6aad9fd8cda7dcb25f5ecf9262a",
+ "image_size": [
+  1024,
+  526
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 6.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R1",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 470.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 2,
+   "name": "R3",
+   "value": 47000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 2,
+   "name": "R4",
+   "value": 12000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 1200.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at how R1 and R5 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question_key": {
+  "a": "R1",
+  "b": "R5",
+  "skill": "P3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P3",
+ "skill_name": "topology",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 6.19665036e-06,
+   "R2": 6.22542044e-05,
+   "R3": 0.0007596149532,
+   "R4": 0.002831384275,
+   "R5": 1.780251772e-05
+  },
+  "supply_current_A": 0.0006128754334,
+  "supply_current_B": 0.0006128754334,
+  "supply_current_B_exact": "157671/257264350"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 6.0
+  },
+  "bypass": null,
+  "circuit_id": "c0106",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "100R",
+    "label_style": "rkm",
+    "value": 100
+   },
+   "R2": {
+    "kind": "R",
+    "label": "470R",
+    "label_style": "rkm",
+    "value": 470
+   },
+   "R3": {
+    "kind": "R",
+    "label": "47000 Ω",
+    "label_style": "plain",
+    "value": 47000
+   },
+   "R4": {
+    "kind": "R",
+    "label": "12kΩ",
+    "label_style": "kohm",
+    "value": 12000
+   },
+   "R5": {
+    "kind": "R",
+    "label": "1k2",
+    "label_style": "rkm",
+    "value": 1200
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "bridge",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 6,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "S1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 12,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": true,
+  "netlabels": true,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0106-L0-P3",
+ "tier": "L3",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

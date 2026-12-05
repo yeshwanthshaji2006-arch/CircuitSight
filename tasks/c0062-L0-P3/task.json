@@ -1,6 +1,6 @@
 {
- "answer": "neither",
- "answer_display": "neither",
+ "answer": "series",
+ "answer_display": "series",
  "answer_type": "enum",
  "category": "perception",
  "choices": [
@@ -12,16 +12,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 2,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 13.333333333333334,
   "problems": [],
   "visible": true
  },
  "family": "ladder",
  "image": "image.png",
- "image_sha256": "b4213ab028593900e57e0e730911787c0ff13272edcf1217a40a5250148fbd25",
+ "image_sha256": "8e4df507a4312ff9660d1d635759946528e0e9433165425ed49bdea1ccaf27ec",
  "image_size": [
   1024,
-  423
+  514
  ],
  "layout": {
   "mirror": false,
@@ -39,7 +39,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 6.0
+   "value": 9.0
   },
   {
    "closed": null,
@@ -47,7 +47,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 15000.0
+   "value": 220.0
   },
   {
    "closed": null,
@@ -63,7 +63,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R3",
-   "value": 220.0
+   "value": 470.0
   },
   {
    "closed": null,
@@ -71,7 +71,7 @@
    "n1": 3,
    "n2": 0,
    "name": "R4",
-   "value": 150.0
+   "value": 22000.0
   },
   {
    "closed": null,
@@ -79,7 +79,7 @@
    "n1": 3,
    "n2": 4,
    "name": "R5",
-   "value": 470.0
+   "value": 4700.0
   },
   {
    "closed": null,
@@ -87,14 +87,14 @@
    "n1": 4,
    "n2": 0,
    "name": "R6",
-   "value": 22000.0
+   "value": 180.0
   }
  ],
  "perception_partner": null,
- "question": "Look at how R3 and R5 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question": "Look at how R5 and R6 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
  "question_key": {
-  "a": "R3",
-  "b": "R5",
+  "a": "R5",
+  "b": "R6",
   "skill": "P3"
  },
  "schema_version": "1.0",
@@ -105,56 +105,66 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.0003971761348,
-  "supply_current_B": 0.0003971761348,
-  "supply_current_B_exact": "39133/98528075"
+  "resistor_power_W": {
+   "R1": 0.1336681447,
+   "R2": 0.08530804534,
+   "R3": 0.0003018015534,
+   "R4": 0.0004656154782,
+   "R5": 0.002021660863,
+   "R6": 7.742530963e-05
+  },
+  "supply_current_A": 0.02464918814,
+  "supply_current_B": 0.02464918814,
+  "supply_current_B_exact": "174411/7075730"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 6.0
+   "volts": 9.0
   },
+  "bypass": null,
   "circuit_id": "c0062",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "15000 Ω",
+    "label": "220 Ω",
     "label_style": "plain",
-    "value": 15000
+    "value": 220
    },
    "R2": {
     "kind": "R",
-    "label": "150 Ω",
-    "label_style": "plain",
+    "label": "150R",
+    "label_style": "rkm",
     "value": 150
    },
    "R3": {
     "kind": "R",
-    "label": "220Ω",
+    "label": "470Ω",
     "label_style": "kohm",
-    "value": 220
+    "value": 470
    },
    "R4": {
     "kind": "R",
-    "label": "150Ω",
+    "label": "22kΩ",
     "label_style": "kohm",
-    "value": 150
+    "value": 22000
    },
    "R5": {
     "kind": "R",
-    "label": "470 Ω",
-    "label_style": "plain",
-    "value": 470
+    "label": "4.7kΩ",
+    "label_style": "kohm",
+    "value": 4700
    },
    "R6": {
     "kind": "R",
-    "label": "22k",
-    "label_style": "rkm",
-    "value": 22000
+    "label": "180Ω",
+    "label_style": "kohm",
+    "value": 180
    }
   },
   "family": "ladder",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 6,
   "profile": "resistive",
   "tier": "L3",
@@ -211,10 +221,13 @@
  "style": {
   "elem_len": 3.0,
   "font": "DejaVu Sans",
-  "fontsize": 14,
-  "lw": 1.5,
-  "scan": false,
-  "sketch": true
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": true,
+  "netlabels": true,
+  "scan": true,
+  "sketch": false
  },
  "task_id": "c0062-L0-P3",
  "tier": "L3",

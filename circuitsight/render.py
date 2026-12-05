@@ -132,9 +132,52 @@ class Geo:
         self.leaf(node["n"], p1, p2, label_side=side)
 
 
+def _split_rows(tree):
+    """Split a top-level series string into two rows (second row starts at a real part)."""
+    if tree["t"] != "S":
+        return None
+    kids = tree["c"]
+    real = [i for i, c in enumerate(kids) if c["t"] != "X"]
+    if len(real) < 2:
+        return None
+    k = real[(len(real) + 1) // 2]
+    mk = lambda cs: cs[0] if len(cs) == 1 else {"t": "S", "c": cs}  # noqa: E731
+    return mk(kids[:k]), mk(kids[k:])
+
+
+def _netlabel_layout(g, spec, tree, style):
+    """Net-label drawing: the battery stands alone with VCC / GND flags; the load starts at a VCC flag
+    and ends at a GND symbol. Optionally the load is broken into two rows joined by a matching N1 pair.
+    Only the drawing changes: the netlist (built from the spec) is identical."""
+    x0 = 4.4
+    rows = _split_rows(tree) if style.get("net_split") else None
+    a = rows[0] if rows else tree
+    Wa, Ua, Da = g.measure(a)
+    g.place(a, x0, 0.0)
+    g.add("netflag", (x0, 0.0), (x0, 0.0), text="VCC", dir="left")
+    if rows:
+        b = rows[1]
+        Wb, Ub, Db = g.measure(b)
+        yb = -(Da + Ub + 1.8)
+        g.add("netflag", (x0 + Wa, 0.0), (x0 + Wa, 0.0), text="N1", dir="right")
+        g.place(b, x0, yb)
+        g.add("netflag", (x0, yb), (x0, yb), text="N1", dir="left")
+        g.add("gnd", (x0 + Wb, yb), (x0 + Wb, yb), text="GND", dir="right")
+    else:
+        g.add("gnd", (x0 + Wa, 0.0), (x0 + Wa, 0.0), text="GND", dir="right")
+    yv = -3.0
+    g.add("battery", (0, yv), (0, 0), name=spec["battery"]["name"],
+          text=f"{spec['battery']['volts']:g} V", label_side="left")
+    g.add("netflag", (0, 0), (0, 0), text="VCC", dir="up")
+    g.add("gnd", (0, yv), (0, yv), text="GND", dir="down")
+
+
 def build_primitives(spec, layout, style):
     tree = apply_layout(spec["tree"], layout)
     g = Geo(spec["components"], layout.get("spacing", 1.0), style.get("elem_len", 3.0))
+    if style.get("netlabels"):
+        _netlabel_layout(g, spec, tree, style)
+        return tree, _mirror(g.prims, layout)
     W, U, D = g.measure(tree)
     x0 = 1.5
     g.place(tree, x0, 0.0)
@@ -147,41 +190,82 @@ def build_primitives(spec, layout, style):
     g.add("battery", (0, yb), (0, 0), name=spec["battery"]["name"],
           text=f"{spec['battery']['volts']:g} V", label_side="left")
     g.add("ground", (0, yb), (0, yb))
-    prims = g.prims
+    return tree, _mirror(g.prims, layout)
+
+
+def _mirror(prims, layout):
     if layout.get("mirror"):
+        flip = {"left": "right", "right": "left"}
         for p in prims:
             p["p1"] = (-p["p1"][0], p["p1"][1])
             p["p2"] = (-p["p2"][0], p["p2"][1])
-            if p.get("label_side") == "left":
-                p["label_side"] = "right"
-            elif p.get("label_side") == "right":
-                p["label_side"] = "left"
-    return tree, prims
+            if p.get("label_side") in flip:
+                p["label_side"] = flip[p["label_side"]]
+            if p.get("dir") in flip:
+                p["dir"] = flip[p["dir"]]
+    return prims
 
 
-def _label_text(spec, p):
+# KiCad-like palette (default schematic theme): green wires, maroon symbols, teal text
+KICAD = {"wire": "#009600", "body": "#840000", "text": "#006464"}
+
+
+def _label_text(spec, p, style=None):
+    kicad = bool(style and style.get("kicad"))
     if p["kind"] == "battery":
-        return p["text"]
+        return f"BT1\n{spec['battery']['volts']:g}V" if kicad else p["text"]
     c = spec["components"][p["name"]]
     if c["kind"] == "R":
         return f"{p['name']}\n{c['label']}"
+    if kicad:
+        # reference designator on the first line, value on the second (EDA convention)
+        if c["kind"] == "SW":
+            return f"SW{p['name'][1:]}"
+        return f"{p['name']}\n{'LED' if c['kind'] == 'LED' else '1N4148'}"
     return p["name"]
 
 
-def _draw_element(d, spec, p):
+_DIRS = {"left": (-1, 0), "right": (1, 0), "up": (0, 1), "down": (0, -1)}
+
+
+def _draw_net(d, p, kicad):
+    """Net label flag or ground symbol with its name. Returns the text drawn."""
+    wire = KICAD["wire"] if kicad else "black"
+    txt = KICAD["text"] if kicad else "black"
+    dx, dy = _DIRS[p["dir"]]
+    x, y = p["p1"]
+    q = (x + 0.6 * dx, y + 0.6 * dy)
+    d.add(elm.Line().at(p["p1"]).to(q).color(wire))
+    if p["kind"] == "gnd":  # the ground symbol hangs down from the end of the stub
+        d.add(elm.Ground().at(q).color(wire).label(p["text"], loc="bottom", color=txt))
+        return p["text"]
+    if p["dir"] in ("up", "down"):  # power-rail symbol (bar) with the net name, as EDA tools draw VCC
+        d.add(elm.Vdd().at(q).color(wire).label(p["text"], color=txt))
+        return p["text"]
+    tag = elm.Tag(width=1.5, height=0.62).at(q).color(wire)
+    tag = getattr(tag, p["dir"])()
+    d.add(tag.label(p["text"], loc="center", color=txt))
+    return p["text"]
+
+
+def _draw_element(d, spec, p, style=None):
+    kicad = bool(style and style.get("kicad"))
     k = p["kind"]
     (x1, y1), (x2, y2) = p["p1"], p["p2"]
+    wire = KICAD["wire"] if kicad else "black"
+    if k in ("netflag", "gnd"):
+        return _draw_net(d, p, kicad)
     if k == "wire":
-        d.add(elm.Line().at(p["p1"]).to(p["p2"]))
+        d.add(elm.Line().at(p["p1"]).to(p["p2"]).color(wire))
         return None
     if k == "dot":
-        d.add(elm.Dot().at(p["p1"]))
+        d.add(elm.Dot().at(p["p1"]).color(wire))
         return None
     if k == "odot":
-        d.add(elm.Dot(open=True).at(p["p1"]))
+        d.add(elm.Dot(open=True).at(p["p1"]).color(wire))
         return None
     if k == "ground":
-        d.add(elm.Ground().at(p["p1"]))
+        d.add(elm.Ground().at(p["p1"]).color(wire))
         return None
     flip = False
     # normalise direction: non-vertical parts left->right, vertical parts bottom->top,
@@ -214,8 +298,12 @@ def _draw_element(d, spec, p):
             e = e.reverse()
     else:
         raise ValueError(k)
-    text = _label_text(spec, p)
-    d.add(e.at(a).to(b).label(text, loc=loc))
+    text = _label_text(spec, p, style)
+    if kicad:
+        e = e.color(KICAD["body"])
+        d.add(e.at(a).to(b).label(text, loc=loc, color=KICAD["text"]))
+    else:
+        d.add(e.at(a).to(b).label(text, loc=loc))
     return text
 
 
@@ -229,9 +317,9 @@ def render(spec: dict, layout: dict, style: dict) -> tuple[bytes, dict]:
         d = schemdraw.Drawing(show=False)
         d.config(unit=3, fontsize=style["fontsize"], font=style["font"], lw=style["lw"], margin=0.6)
         for p in prims:
-            text = _draw_element(d, spec, p)
+            text = _draw_element(d, spec, p, style)
             if text is not None:
-                owners[text] = p.get("name") or "V1"
+                owners[text] = ("net:" + text) if p["kind"] in ("netflag", "gnd") else (p.get("name") or "V1")
         sfig = d.draw(show=False)
         fig = sfig.getfig()
         fig.set_dpi(DPI)

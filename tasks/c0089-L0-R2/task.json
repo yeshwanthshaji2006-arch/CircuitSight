@@ -1,15 +1,15 @@
 {
- "answer": 120.0,
- "answer_display": "120",
+ "answer": 17.64705882,
+ "answer_display": "17.65",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0089",
  "counterfactuals": {
   "misread_value": [
-   120.0,
-   12.0,
-   1200.0
+   1.764705882,
+   176.4705882,
+   17.64705882
   ]
  },
  "evidence": {
@@ -20,10 +20,10 @@
  },
  "family": "parallel",
  "image": "image.png",
- "image_sha256": "6b7cced83ba38431992765a49314a859b27f2f72e9dfb9990f699f894e3e5838",
+ "image_sha256": "424f3891c170ce374ccb75b7708336a04fd682b771605cc7a61c40994eb4b046",
  "image_size": [
   1024,
-  516
+  440
  ],
  "layout": {
   "mirror": false,
@@ -49,15 +49,23 @@
    "n1": 1,
    "n2": 0,
    "name": "R1",
-   "value": 470.0
+   "value": 680.0
+  },
+  {
+   "closed": null,
+   "kind": "DIODE",
+   "n1": 1,
+   "n2": 2,
+   "name": "D1",
+   "value": 0.7
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 1,
+   "n1": 2,
    "n2": 0,
    "name": "R2",
-   "value": 470.0
+   "value": 68.0
   },
   {
    "closed": null,
@@ -65,23 +73,15 @@
    "n1": 1,
    "n2": 0,
    "name": "R3",
-   "value": 47000.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
-   "n2": 0,
-   "name": "R4",
-   "value": 100.0
+   "value": 270.0
   }
  ],
- "perception_partner": "c0089-L0-P3",
- "question": "With the switches exactly as drawn, what is the magnitude of the current through R4, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
+ "perception_partner": "c0089-L0-P2",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R1, in milliamperes? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only a number in milliamperes (mA), no units.",
  "question_key": {
   "quantity": "current",
   "skill": "R2",
-  "target": "R4"
+  "target": "R1"
  },
  "schema_version": "1.0",
  "seed": 42,
@@ -89,48 +89,56 @@
  "skill_name": "current_voltage",
  "solver_evidence": {
   "A_vs_B": "agree",
-  "diode_on": {},
+  "diode_on": {
+   "D1": true
+  },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.1713191489,
-  "supply_current_B": 0.1713191489,
-  "supply_current_B_exact": "2013/11750"
+  "resistor_power_W": {
+   "R1": 0.2117647059,
+   "R2": 1.877794118,
+   "R3": 0.5333333333
+  },
+  "supply_current_A": 0.2282679739,
+  "supply_current_B": 0.2282679739,
+  "supply_current_B_exact": "1397/6120"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 12.0
   },
+  "bypass": null,
   "circuit_id": "c0089",
   "components": {
+   "D1": {
+    "kind": "DIODE",
+    "rev": false,
+    "vf": 0.7
+   },
    "R1": {
     "kind": "R",
-    "label": "470R",
+    "label": "680R",
     "label_style": "rkm",
-    "value": 470
+    "value": 680
    },
    "R2": {
     "kind": "R",
-    "label": "470R",
+    "label": "68R",
     "label_style": "rkm",
-    "value": 470
+    "value": 68
    },
    "R3": {
     "kind": "R",
-    "label": "47k",
+    "label": "270R",
     "label_style": "rkm",
-    "value": 47000
-   },
-   "R4": {
-    "kind": "R",
-    "label": "100R",
-    "label_style": "rkm",
-    "value": 100
+    "value": 270
    }
   },
   "family": "parallel",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 4,
-  "profile": "resistive",
+  "profile": "led",
   "tier": "L2",
   "tree": {
    "c": [
@@ -139,15 +147,20 @@
      "t": "L"
     },
     {
-     "n": "R2",
-     "t": "L"
+     "c": [
+      {
+       "n": "D1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      }
+     ],
+     "t": "S"
     },
     {
      "n": "R3",
-     "t": "L"
-    },
-    {
-     "n": "R4",
      "t": "L"
     }
    ],
@@ -156,10 +169,13 @@
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Serif",
+  "font": "DejaVu Sans Mono",
   "fontsize": 12,
-  "lw": 2.5,
-  "scan": true,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
   "sketch": false
  },
  "task_id": "c0089-L0-R2",

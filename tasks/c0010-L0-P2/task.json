@@ -1,6 +1,6 @@
 {
- "answer": 220,
- "answer_display": "220",
+ "answer": 150,
+ "answer_display": "150",
  "answer_type": "float",
  "category": "perception",
  "choices": null,
@@ -8,16 +8,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 1,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 14.444444444444445,
   "problems": [],
   "visible": true
  },
  "family": "switch_led",
  "image": "image.png",
- "image_sha256": "f5bcc89acded1258f8ce1990769c16128cbd77c700744c12c8bf0fddc123e46f",
+ "image_sha256": "5492bd5c12c9c25e7857e406e46a5672ccb2fffa7bf3877e5c3ce36f62340341",
  "image_size": [
   1068,
-  369
+  366
  ],
  "layout": {
   "mirror": false,
@@ -35,7 +35,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 5.0
+   "value": 9.0
   },
   {
    "closed": null,
@@ -43,7 +43,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 1500.0
+   "value": 220.0
   },
   {
    "closed": null,
@@ -51,10 +51,10 @@
    "n1": 2,
    "n2": 3,
    "name": "R2",
-   "value": 220.0
+   "value": 150.0
   },
   {
-   "closed": false,
+   "closed": true,
    "kind": "SW",
    "n1": 3,
    "n2": 4,
@@ -75,10 +75,10 @@
    "n1": 5,
    "n2": 0,
    "name": "R3",
-   "value": 1200.0
+   "value": 47.0
   },
   {
-   "closed": false,
+   "closed": true,
    "kind": "SW",
    "n1": 3,
    "n2": 6,
@@ -88,8 +88,8 @@
   {
    "closed": null,
    "kind": "LED",
-   "n1": 7,
-   "n2": 6,
+   "n1": 6,
+   "n2": 7,
    "name": "D2",
    "value": 2.0
   },
@@ -99,7 +99,7 @@
    "n1": 7,
    "n2": 0,
    "name": "R4",
-   "value": 150.0
+   "value": 68.0
   }
  ],
  "perception_partner": null,
@@ -116,18 +116,29 @@
   "A_vs_B": "agree",
   "diode_on": {
    "D1": true,
-   "D2": false
+   "D2": true
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 5.499982026e-09,
-  "supply_current_B": 5.499982023e-09,
-  "supply_current_B_exact": "220000129/40000154200050040"
+  "led_current_mA": {
+   "D1": 10.40528134,
+   "D2": 7.191885629
+  },
+  "resistor_power_W": {
+   "R1": 0.06812526275,
+   "R2": 0.04644904278,
+   "R3": 0.005088684345,
+   "R4": 0.003517178886
+  },
+  "supply_current_A": 0.01759716697,
+  "supply_current_B": 0.01759716697,
+  "supply_current_B_exact": "805/45746"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 5.0
+   "volts": 9.0
   },
+  "bypass": null,
   "circuit_id": "c0010",
   "components": {
    "D1": {
@@ -137,44 +148,45 @@
    },
    "D2": {
     "kind": "LED",
-    "rev": true,
+    "rev": false,
     "vf": 2.0
    },
    "R1": {
     "kind": "R",
-    "label": "1k5",
-    "label_style": "rkm",
-    "value": 1500
+    "label": "220Ω",
+    "label_style": "kohm",
+    "value": 220
    },
    "R2": {
     "kind": "R",
-    "label": "220R",
-    "label_style": "rkm",
-    "value": 220
+    "label": "150Ω",
+    "label_style": "kohm",
+    "value": 150
    },
    "R3": {
     "kind": "R",
-    "label": "1k2",
-    "label_style": "rkm",
-    "value": 1200
+    "label": "47 Ω",
+    "label_style": "plain",
+    "value": 47
    },
    "R4": {
     "kind": "R",
-    "label": "150 Ω",
+    "label": "68 Ω",
     "label_style": "plain",
-    "value": 150
+    "value": 68
    },
    "S1": {
-    "closed": false,
+    "closed": true,
     "kind": "SW"
    },
    "S2": {
-    "closed": false,
+    "closed": true,
     "kind": "SW"
    }
   },
   "family": "switch_led",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 8,
   "profile": "led",
   "tier": "L3",
@@ -233,9 +245,12 @@
  },
  "style": {
   "elem_len": 3.5,
-  "font": "DejaVu Sans Mono",
-  "fontsize": 14,
+  "font": "DejaVu Serif",
+  "fontsize": 13,
+  "kicad": false,
   "lw": 2.5,
+  "net_split": false,
+  "netlabels": false,
   "scan": true,
   "sketch": false
  },

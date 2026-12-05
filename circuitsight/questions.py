@@ -6,6 +6,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 from . import config as C
+from . import design as D
 
 SKILLS = {
     "P1": ("component_count", "perception"),
@@ -15,7 +16,12 @@ SKILLS = {
     "R2": ("current_voltage", "reasoning"),
     "R3": ("led_logic_state", "reasoning"),
     "R4": ("fault_reversed_led", "reasoning"),
+    "D1": ("led_missing_resistor", "design"),
+    "D2": ("led_overcurrent", "design"),
+    "D3": ("resistor_overpower", "design"),
+    "D4": ("source_short", "design"),
 }
+D_SKILLS = ("D1", "D2", "D3", "D4")
 
 FMT_INT = "Answer with only an integer."
 FMT_OHMS = "Answer with only a number in ohms (for example 4700), no units."
@@ -23,6 +29,8 @@ FMT_MA = "Answer with only a number in milliamperes (mA), no units."
 FMT_V = "Answer with only a number in volts, no units."
 FMT_ENUM = "Answer with exactly one word: series, parallel, or neither."
 FMT_SET = "Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none."
+FMT_RSET = "Answer with only the resistor labels separated by commas (for example: R1, R4), or NONE if there are none."
+FMT_YN = "Answer with exactly one word: YES or NO."
 
 
 # ------------------------------------------------------------------ helpers
@@ -103,8 +111,12 @@ def relation_tree(tree, a, b):
 
 
 # ------------------------------------------------------------------ answers
-def answer_for(key, spec, net, sol):
+def answer_for(key, spec, net, sol, method="primary"):
+    """Reference answer. `method='independent'` uses the second, separately written derivation of the
+    design rules (see design.py); for P/R skills both methods are the same function of the solution."""
     s = key["skill"]
+    if s in D_SKILLS:
+        return design_answer(s, spec, net, sol, method)
     if s == "P1":
         k = key["kind"]
         if k == "SW_CLOSED":
@@ -131,8 +143,28 @@ def answer_for(key, spec, net, sol):
     raise ValueError(s)
 
 
+def design_answer(s, spec, net, sol, method="primary"):
+    indep = method == "independent"
+    if s == "D1":
+        return D.unprotected_leds_tree(spec) if indep else D.unprotected_leds_graph(net)
+    if s == "D2":
+        return D.leds_over_current_indep(net, sol) if indep else D.leds_over_current(spec, sol)
+    if s == "D3":
+        return D.resistors_over_power_indep(net, sol) if indep else D.resistors_over_power(spec, sol)
+    if s == "D4":
+        short = D.source_shorted_tree(spec) if indep else D.source_shorted_graph(net)
+        return "YES" if short else "NO"
+    raise ValueError(s)
+
+
+def is_no_fault(answer):
+    return answer == [] or answer == "NO"
+
+
 def answer_meta(key):
     s = key["skill"]
+    if s == "D4":
+        return {"answer_type": "enum", "unit": None, "tolerance": None, "choices": ["YES", "NO"]}
     if s == "P1":
         return {"answer_type": "int", "unit": None, "tolerance": {"rel": 0.0, "abs": 0.0}}
     if s == "P2":
@@ -183,6 +215,24 @@ def question_text(key, spec):
         return ("Which LEDs are connected backwards, that is, with the anode facing the battery's negative "
                 "side so the battery can never push forward current through them? Plain diodes are not "
                 f"LEDs. {FMT_SET}")
+    if s == "D1":
+        return ("Design review: every LED needs its own current-limiting resistor, that is, a resistor wired "
+                "in series with that LED alone so that it always carries exactly the same current as the LED. "
+                "Ignore the switch positions. Which LEDs have no such resistor? Plain diodes are not LEDs. "
+                f"{FMT_SET}")
+    if s == "D2":
+        return (f"Design review: every LED is rated for a maximum forward current of {C.LED_MAX_MA:g} mA. "
+                f"With the switches exactly as drawn, which LEDs carry more than {C.LED_MAX_MA:g} mA? "
+                f"{C.ASSUMPTIONS_TEXT} Plain diodes are not LEDs. {FMT_SET}")
+    if s == "D3":
+        tail = C.ASSUMPTIONS_TEXT if has_led_or_diode(spec) else (
+            "Assume ideal wires; a closed switch is a wire and an open switch is a break.")
+        return (f"Design review: every resistor is rated {C.R_MAX_W:g} W. With the switches exactly as drawn, "
+                f"which resistors dissipate more than {C.R_MAX_W:g} W? {tail} {FMT_RSET}")
+    if s == "D4":
+        return ("Design review: with the switches exactly as drawn, is there a short circuit across the "
+                "battery, that is, a path from one battery terminal to the other made only of wires and "
+                f"closed switches, with no resistor, LED or diode in it? {FMT_YN}")
     raise ValueError(s)
 
 
@@ -190,7 +240,7 @@ def display(answer, key):
     s = key["skill"]
     if isinstance(answer, list):
         return ", ".join(answer) if answer else "NONE"
-    if s in ("P1", "P2", "P3"):
+    if s in ("P1", "P2", "P3", "D4"):
         return str(answer)
     if s == "R1":
         return f"{answer:.4g}" if answer < 1e5 else f"{answer:.0f}"
@@ -198,13 +248,23 @@ def display(answer, key):
 
 
 # ------------------------------------------------------------------ candidate keys
-def candidate_keys(spec, net, sol) -> dict[str, list[dict]]:
-    """All askable keys per skill for this circuit (unambiguous and well-defined only)."""
+def candidate_keys(spec, net, sol, shorted=False) -> dict[str, list[dict]]:
+    """All askable keys per skill for this circuit (unambiguous and well-defined only).
+    A circuit whose source is shorted has no finite solution: only perception, D1 and D4 apply."""
     out = {k: [] for k in SKILLS}
     rs = comps_of(spec, "R", include_stub=False)
     all_rs = comps_of(spec, "R")
     leds = comps_of(spec, "LED")
     sws = comps_of(spec, "SW")
+    if leds:
+        out["D1"].append({"skill": "D1"})
+    if sws:
+        out["D4"].append({"skill": "D4"})
+    if not shorted:
+        if leds and not D.d2_ambiguous(spec, sol):
+            out["D2"].append({"skill": "D2"})
+        if not D.d3_ambiguous(spec, sol):
+            out["D3"].append({"skill": "D3"})
     out["P1"].append({"skill": "P1", "kind": "R"})
     if leds:
         out["P1"].append({"skill": "P1", "kind": "LED"})
@@ -218,6 +278,8 @@ def candidate_keys(spec, net, sol) -> dict[str, list[dict]]:
             rg = relation_graph(net, a, b)
             if rg == relation_tree(spec["tree"], a, b):
                 out["P3"].append({"skill": "P3", "a": a, "b": b, "_rel": rg})
+    if shorted:
+        return out
     if not has_led_or_diode(spec) and sol["supply_current"] > 1e-6:
         out["R1"].append({"skill": "R1"})
     for r in all_rs:

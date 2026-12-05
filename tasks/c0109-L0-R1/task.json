@@ -1,34 +1,35 @@
 {
- "answer": 238.4264812,
- "answer_display": "238.4",
+ "answer": 35.64850849,
+ "answer_display": "35.65",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0109",
  "counterfactuals": {
+  "ignored_switch": [
+   35.64850849
+  ],
   "misread_value": [
-   303.5670657,
-   75.79107892,
-   337.8803778,
-   130.8886267,
-   305.7027772,
-   221.002059,
-   386.5448182,
-   49.34471803
+   43.38081531,
+   12.81202658,
+   37.10010237,
+   25.62310638,
+   112.3251169,
+   4.5549573
   ]
  },
  "evidence": {
   "checked": 5,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
  "family": "parallel",
  "image": "image.png",
- "image_sha256": "91cb72634dd2ca360bbc53cec987bdac307653c51a108381bfeb39b3b174d708",
+ "image_sha256": "1753b0d4fbcf93aab982d9efae4bbc4f9a42aca530e3865deda37d3b17e2536f",
  "image_size": [
   1024,
-  423
+  494
  ],
  "layout": {
   "mirror": false,
@@ -46,7 +47,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 9.0
+   "value": 12.0
   },
   {
    "closed": null,
@@ -54,34 +55,34 @@
    "n1": 1,
    "n2": 0,
    "name": "R1",
-   "value": 1000.0
+   "value": 180.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 1,
-   "n2": 2,
+   "n2": 0,
    "name": "R2",
-   "value": 560.0
+   "value": 820.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 2,
+   "n1": 1,
    "n2": 0,
    "name": "R3",
-   "value": 150.0
+   "value": 47.0
   },
   {
-   "closed": null,
-   "kind": "R",
+   "closed": false,
+   "kind": "SW",
    "n1": 1,
    "n2": 0,
-   "name": "R4",
-   "value": 560.0
+   "name": "S1",
+   "value": 0.0
   }
  ],
- "perception_partner": "c0109-L0-P3",
+ "perception_partner": "c0109-L0-P1",
  "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
  "question_key": {
   "skill": "R1"
@@ -94,44 +95,49 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.03774748491,
-  "supply_current_B": 0.03774748491,
-  "supply_current_B_exact": "37521/994000"
+  "resistor_power_W": {
+   "R1": 0.8,
+   "R2": 0.1756097561,
+   "R3": 3.063829787
+  },
+  "supply_current_A": 0.3366199739,
+  "supply_current_B": 0.3366199739,
+  "supply_current_B_exact": "486500017343/1445250000000"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 9.0
+   "volts": 12.0
   },
+  "bypass": "whole",
   "circuit_id": "c0109",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "1k",
-    "label_style": "rkm",
-    "value": 1000
+    "label": "180 Ω",
+    "label_style": "plain",
+    "value": 180
    },
    "R2": {
     "kind": "R",
-    "label": "560R",
-    "label_style": "rkm",
-    "value": 560
+    "label": "820 Ω",
+    "label_style": "plain",
+    "value": 820
    },
    "R3": {
     "kind": "R",
-    "label": "150R",
-    "label_style": "rkm",
-    "value": 150
+    "label": "47 Ω",
+    "label_style": "plain",
+    "value": 47
    },
-   "R4": {
-    "kind": "R",
-    "label": "560R",
-    "label_style": "rkm",
-    "value": 560
+   "S1": {
+    "closed": false,
+    "kind": "SW"
    }
   },
   "family": "parallel",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 4,
   "profile": "led",
   "tier": "L2",
@@ -142,20 +148,15 @@
      "t": "L"
     },
     {
-     "c": [
-      {
-       "n": "R2",
-       "t": "L"
-      },
-      {
-       "n": "R3",
-       "t": "L"
-      }
-     ],
-     "t": "S"
+     "n": "R2",
+     "t": "L"
     },
     {
-     "n": "R4",
+     "n": "R3",
+     "t": "L"
+    },
+    {
+     "n": "S1",
      "t": "L"
     }
    ],
@@ -163,10 +164,13 @@
   }
  },
  "style": {
-  "elem_len": 3.5,
-  "font": "DejaVu Sans Mono",
-  "fontsize": 14,
-  "lw": 1.5,
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },

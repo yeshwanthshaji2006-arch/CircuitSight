@@ -52,8 +52,23 @@ def check_visibility(meta: dict, required: list[str]) -> dict:
             "checked": len(required), "min_font_px": min((lab["font_px"] for lab in labels), default=0)}
 
 
+def netlabels_ok(meta: dict) -> dict:
+    """Every net name must appear on at least two labels (a net label only means something if its
+    partner is drawn too), and every one of them must pass the visibility check."""
+    from collections import Counter
+    cnt = Counter(lab["owner"] for lab in meta["labels"] if lab["owner"].startswith("net:"))
+    problems = [f"{o}: drawn {n}x, needs a matching partner" for o, n in sorted(cnt.items()) if n < 2]
+    vis = check_visibility(meta, sorted(cnt))
+    return {"ok": not problems and vis["visible"], "nets": dict(sorted(cnt.items())),
+            "problems": problems + vis["problems"]}
+
+
 def all_labels_ok(meta: dict) -> dict:
-    return check_visibility(meta, sorted({lab["owner"] for lab in meta["labels"]}))
+    out = check_visibility(meta, sorted({lab["owner"] for lab in meta["labels"]}))
+    nl = netlabels_ok(meta)
+    if not nl["ok"]:
+        out = {**out, "visible": False, "problems": sorted(set(out["problems"] + nl["problems"]))}
+    return out
 
 
 # ------------------------------------------------------------------ OCR
@@ -72,7 +87,8 @@ def ocr_names(png: bytes) -> set[str]:
     img = Image.open(io.BytesIO(png)).convert("L")
     img = img.resize((img.width * 2, img.height * 2))
     txt = pytesseract.image_to_string(img, config="--psm 11")
-    return {f"{a.upper()}{b}" for a, b in re.findall(r"\b([RDSrds])\s?(\d{1,2})\b", txt)}
+    found = re.findall(r"\b(SW|sw|[RDSrds])\s?(\d{1,2})\b", txt)
+    return {f"{a.upper()[0]}{b}" for a, b in found}  # KiCad style writes switches as SW1
 
 
 def ocr_check(png: bytes, names: list[str]) -> dict:

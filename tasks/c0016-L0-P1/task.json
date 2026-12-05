@@ -1,0 +1,160 @@
+{
+ "answer": 2,
+ "answer_display": "2",
+ "answer_type": "int",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0016",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "ede993632e41cda6c31b6cee015d848f1f604bac0cb29cc37da843b5002904c0",
+ "image_size": [
+  1024,
+  313
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "DIODE",
+   "n1": 1,
+   "n2": 2,
+   "name": "D1",
+   "value": 0.7
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R2",
+   "value": 120.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "How many resistors are drawn in this schematic? Count every resistor symbol, including any that is not connected at both ends. Answer with only an integer.",
+ "question_key": {
+  "kind": "R",
+  "skill": "P1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P1",
+ "skill_name": "component_count",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.02772433679,
+   "R2": 0.008530565167
+  },
+  "supply_current_A": 0.008431372549,
+  "supply_current_B": 0.008431372549,
+  "supply_current_B_exact": "43/5100"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "bypass": null,
+  "circuit_id": "c0016",
+  "components": {
+   "D1": {
+    "kind": "DIODE",
+    "rev": false,
+    "vf": 0.7
+   },
+   "R1": {
+    "kind": "R",
+    "label": "390Ω",
+    "label_style": "kohm",
+    "value": 390
+   },
+   "R2": {
+    "kind": "R",
+    "label": "120Ω",
+    "label_style": "kohm",
+    "value": 120
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 3,
+  "profile": "led",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "D1",
+     "t": "L"
+    },
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0016-L0-P1",
+ "tier": "L1",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

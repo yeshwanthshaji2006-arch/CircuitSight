@@ -1,0 +1,302 @@
+{
+ "answer": [
+  "D1"
+ ],
+ "answer_display": "D1",
+ "answer_type": "labelset",
+ "category": "design",
+ "choices": null,
+ "circuit_id": "c0075",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 11,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "0b575654be956076eb751e52fe3ac6b16d3a8051b2a3782fc9e1d421573329f9",
+ "image_size": [
+  1448,
+  450
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 68.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 33.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R3",
+   "value": 150.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 4,
+   "n2": 5,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 5,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 4,
+   "n2": 6,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R4",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 0,
+   "name": "S3",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 0,
+   "n2": 8,
+   "name": "R5",
+   "value": 4700.0
+  }
+ ],
+ "perception_partner": "c0075-L0-P2",
+ "question": "Design review: every LED needs its own current-limiting resistor, that is, a resistor wired in series with that LED alone so that it always carries exactly the same current as the LED. Ignore the switch positions. Which LEDs have no such resistor? Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
+ "question_key": {
+  "skill": "D1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "D1",
+ "skill_name": "led_missing_resistor",
+ "solver_evidence": {
+  "A_vs_B": "not_applicable_source_shorted",
+  "source_shorted": {
+   "graph": true,
+   "supply_current_A_closed_switches_1mohm": 9000.027888,
+   "tree": true
+  },
+  "supply_current_A": null,
+  "supply_current_B": null
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": "whole",
+  "circuit_id": "c0075",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "68 Ω",
+    "label_style": "plain",
+    "value": 68
+   },
+   "R2": {
+    "kind": "R",
+    "label": "33R",
+    "label_style": "rkm",
+    "value": 33
+   },
+   "R3": {
+    "kind": "R",
+    "label": "150 Ω",
+    "label_style": "plain",
+    "value": 150
+   },
+   "R4": {
+    "kind": "R",
+    "label": "120R",
+    "label_style": "rkm",
+    "value": 120
+   },
+   "R5": {
+    "kind": "R",
+    "label": "4.7kΩ",
+    "label_style": "kohm",
+    "stub": true,
+    "value": 4700
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S3": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": true,
+  "low_ohm": false,
+  "n_components": 10,
+  "profile": "led",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "R1",
+         "t": "L"
+        },
+        {
+         "n": "R2",
+         "t": "L"
+        },
+        {
+         "n": "R3",
+         "t": "L"
+        },
+        {
+         "c": [
+          {
+           "c": [
+            {
+             "n": "S1",
+             "t": "L"
+            },
+            {
+             "n": "D1",
+             "t": "L"
+            }
+           ],
+           "t": "S"
+          },
+          {
+           "c": [
+            {
+             "n": "S2",
+             "t": "L"
+            },
+            {
+             "n": "R4",
+             "t": "L"
+            },
+            {
+             "n": "D2",
+             "t": "L"
+            }
+           ],
+           "t": "S"
+          }
+         ],
+         "t": "P"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "n": "S3",
+       "t": "L"
+      }
+     ],
+     "t": "P"
+    },
+    {
+     "n": "R5",
+     "t": "X"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": true,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0075-L0-D1",
+ "tier": "L4",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": [
+  "D1",
+  "D2"
+ ],
+ "variant": "L0"
+}

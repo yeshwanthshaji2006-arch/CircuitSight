@@ -1,24 +1,24 @@
 {
- "answer": 0.1400509651,
- "answer_display": "0.1401",
+ "answer": 4.427801677,
+ "answer_display": "4.428",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0018",
  "counterfactuals": {
   "misread_value": [
-   0.01509259432,
-   0.8139892218,
-   0.3505295061,
-   0.01999417481,
-   0.1116135663,
-   0.1437125368,
-   0.01827399278,
-   0.4198107373,
-   0.1405235893,
-   0.1399941006,
-   0.142809897,
-   0.1207375221
+   0.481126127,
+   24.63990583,
+   2.181229316,
+   4.93621008,
+   4.530833504,
+   4.147060916,
+   4.497608899,
+   4.403410526,
+   4.42815602,
+   4.426562021,
+   4.428029766,
+   4.427740806
   ]
  },
  "evidence": {
@@ -29,7 +29,7 @@
  },
  "family": "ladder",
  "image": "image.png",
- "image_sha256": "698caed734b4a34250195918aef0fc3266797207ef4332fa4823be6ca65b47c7",
+ "image_sha256": "657f6308b267f27dd64649eb31a81e60d65877c152678e42e218c1e04df62953",
  "image_size": [
   1024,
   423
@@ -58,7 +58,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 10000.0
+   "value": 1200.0
   },
   {
    "closed": null,
@@ -66,7 +66,7 @@
    "n1": 2,
    "n2": 0,
    "name": "R2",
-   "value": 1200.0
+   "value": 120.0
   },
   {
    "closed": null,
@@ -74,7 +74,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R3",
-   "value": 120.0
+   "value": 3300.0
   },
   {
    "closed": null,
@@ -82,7 +82,7 @@
    "n1": 3,
    "n2": 0,
    "name": "R4",
-   "value": 3300.0
+   "value": 820.0
   },
   {
    "closed": null,
@@ -90,7 +90,7 @@
    "n1": 3,
    "n2": 4,
    "name": "R5",
-   "value": 820.0
+   "value": 39000.0
   },
   {
    "closed": null,
@@ -98,15 +98,15 @@
    "n1": 4,
    "n2": 0,
    "name": "R6",
-   "value": 39000.0
+   "value": 6800.0
   }
  ],
- "perception_partner": "c0018-L0-P1",
- "question": "With the switches exactly as drawn, what is the magnitude of the current through R4, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
+ "perception_partner": "c0018-L0-P2",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R2, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
  "question_key": {
   "quantity": "current",
   "skill": "R2",
-  "target": "R4"
+  "target": "R2"
  },
  "schema_version": "1.0",
  "seed": 42,
@@ -116,56 +116,66 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.0005519632927,
-  "supply_current_B": 0.0005519632927,
-  "supply_current_B_exact": "42801/77543200"
+  "resistor_power_W": {
+   "R1": 0.02492190312,
+   "R2": 0.002352651323,
+   "R3": 5.527189418e-05,
+   "R4": 1.325533409e-05,
+   "R5": 2.020869093e-07,
+   "R6": 3.523566623e-08
+  },
+  "supply_current_A": 0.004557219832,
+  "supply_current_B": 0.004557219832,
+  "supply_current_B_exact": "492491/108068300"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 6.0
   },
+  "bypass": null,
   "circuit_id": "c0018",
   "components": {
    "R1": {
-    "kind": "R",
-    "label": "10k",
-    "label_style": "rkm",
-    "value": 10000
-   },
-   "R2": {
     "kind": "R",
     "label": "1k2",
     "label_style": "rkm",
     "value": 1200
    },
-   "R3": {
+   "R2": {
     "kind": "R",
     "label": "120 Ω",
     "label_style": "plain",
     "value": 120
    },
-   "R4": {
+   "R3": {
     "kind": "R",
     "label": "3k3",
     "label_style": "rkm",
     "value": 3300
    },
-   "R5": {
+   "R4": {
     "kind": "R",
     "label": "820Ω",
     "label_style": "kohm",
     "value": 820
    },
-   "R6": {
+   "R5": {
     "kind": "R",
     "label": "39000 Ω",
     "label_style": "plain",
     "value": 39000
+   },
+   "R6": {
+    "kind": "R",
+    "label": "6.8kΩ",
+    "label_style": "kohm",
+    "value": 6800
    }
   },
   "family": "ladder",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 6,
   "profile": "resistive",
   "tier": "L3",
@@ -220,11 +230,14 @@
   }
  },
  "style": {
-  "elem_len": 3.5,
-  "font": "DejaVu Sans",
+  "elem_len": 3.0,
+  "font": "DejaVu Sans Mono",
   "fontsize": 14,
+  "kicad": false,
   "lw": 1.5,
-  "scan": false,
+  "net_split": false,
+  "netlabels": false,
+  "scan": true,
   "sketch": false
  },
  "task_id": "c0018-L0-R2",

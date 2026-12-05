@@ -1,0 +1,146 @@
+{
+ "answer": [],
+ "answer_display": "NONE",
+ "answer_type": "labelset",
+ "category": "design",
+ "choices": null,
+ "circuit_id": "c0116",
+ "counterfactuals": {
+  "ignored_switch": [
+   [
+    "R1"
+   ],
+   []
+  ],
+  "misread_value": [
+   []
+  ]
+ },
+ "evidence": {
+  "checked": 3,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "ac09cb72a175c776e2872280baa373a3a58cd1e2722cdaede340cda355608e03",
+ "image_size": [
+  1024,
+  306
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0116-mp",
+ "minimal_pair_role": "base",
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 2,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R1",
+   "value": 220.0
+  }
+ ],
+ "perception_partner": "c0116-L0-P2",
+ "question": "Design review: every resistor is rated 0.25 W. With the switches exactly as drawn, which resistors dissipate more than 0.25 W? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only the resistor labels separated by commas (for example: R1, R4), or NONE if there are none.",
+ "question_key": {
+  "skill": "D3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "D3",
+ "skill_name": "resistor_overpower",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 3.167998606e-14
+  },
+  "supply_current_A": 1.199999736e-08,
+  "supply_current_B": 1.199999736e-08,
+  "supply_current_B_exact": "3/250000055"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "bypass": null,
+  "circuit_id": "c0116",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "220 Ω",
+    "label_style": "plain",
+    "value": 220
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 2,
+  "profile": "led",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "S1",
+     "t": "L"
+    },
+    {
+     "n": "R1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0116-L0-D3",
+ "tier": "L1",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": [
+  "R1"
+ ],
+ "variant": "L0"
+}

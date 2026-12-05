@@ -83,6 +83,24 @@ def text_only_sample(tasks, k=100, seed=42):
     return sorted(pick, key=lambda t: t["task_id"])
 
 
+def stratified_sample(tasks, n, seed=42):
+    """Seeded sample with the SAME number of tasks per skill (for a model whose daily quota cannot
+    cover the full set). Base drawings first; twins / pair variants only if a skill runs short."""
+    by = defaultdict(list)
+    for t in tasks:
+        by[t["skill"]].append(t)
+    k = max(1, n // max(1, len(by)))
+    out = []
+    for sk in sorted(by):
+        rng = random.Random(f"strat|{seed}|{sk}")
+        base = sorted((t for t in by[sk] if t["variant"] == "L0"), key=lambda t: t["task_id"])
+        rest = sorted((t for t in by[sk] if t["variant"] != "L0"), key=lambda t: t["task_id"])
+        rng.shuffle(base)
+        rng.shuffle(rest)
+        out.extend((base + rest)[:k])
+    return sorted(out, key=lambda t: t["task_id"])
+
+
 def render_key(task):
     """Hash of everything that defines the image (circuit, layout, style), not of the PNG bytes.
 
@@ -239,17 +257,25 @@ def _write(rows, out_dir, name):
 
 
 def run(tasks_dir="tasks", out_dir="results", models="all", limit=0, text_only=False, offline=False,
-        workers=4, sample=100, log=print):
+        workers=4, sample=100, stratified=0, log=print):
     load_dotenv()
     cfg = load_models()
     all_tasks = load_tasks(tasks_dir)
-    tasks = text_only_sample(all_tasks, sample) if text_only else select_tasks(all_tasks, limit)
+    if text_only:
+        tasks = text_only_sample(all_tasks, sample)
+        selection = f"text-only seeded sample of {len(tasks)} base drawings"
+    elif stratified:
+        tasks = stratified_sample(all_tasks, stratified)
+        selection = f"seeded stratified sample, {len(tasks)} tasks, equal per skill"
+    else:
+        tasks = select_tasks(all_tasks, limit)
+        selection = "full benchmark" if not limit else f"first ~{limit} tasks (whole circuits, seeded order)"
     if text_only and limit:
         tasks = tasks[:limit]
     prior = make_prior(all_tasks)
     wanted = None if models == "all" else set(models.split(","))
     run_log = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "tasks": len(tasks), "text_only": text_only,
-               "offline": offline, "models": []}
+               "offline": offline, "selection": selection, "models": []}
     log(f"evaluating {len(tasks)} tasks ({'TEXT ONLY, seeded sample of base drawings' if text_only else 'with images'}"
         f"{', offline/cache only' if offline else ''})")
     todo = []
@@ -279,11 +305,22 @@ def run(tasks_dir="tasks", out_dir="results", models="all", limit=0, text_only=F
             results[name] = fu.result()
     for m in todo:
         if results.get(m["name"]):
-            run_log["models"].append(results[m["name"]])
+            run_log["models"].append({**results[m["name"]], "selection": selection, "time": run_log["time"]})
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "run_log_textonly.json" if text_only else "run_log.json"), "w",
-              encoding="utf-8", newline="\n") as f:
-        json.dump(run_log, f, indent=1)
+    # merge with earlier runs: one entry per model, the latest run of that model wins
+    path = os.path.join(out_dir, "run_log_textonly.json" if text_only else "run_log.json")
+    merged = {}
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            try:
+                merged = {e["model"]: e for e in json.load(f).get("models", []) if "model" in e}
+            except (ValueError, AttributeError):
+                merged = {}
+    for e in run_log["models"]:
+        merged[e["model"]] = e
+    out = {**run_log, "models": [merged[k] for k in sorted(merged)]}
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(out, f, indent=1)
     return run_log
 
 
@@ -297,10 +334,12 @@ def main(argv=None):
     ap.add_argument("--text-only", action="store_true", help="leak check: send questions without images")
     ap.add_argument("--sample", type=int, default=100,
                     help="text-only: seeded random sample size of base-drawing tasks (0 = all)")
+    ap.add_argument("--stratified", type=int, default=0,
+                    help="evaluate a seeded sample of ~N tasks with an equal number per skill (quota-limited models)")
     ap.add_argument("--offline", action="store_true", help="never call APIs; use cached responses only")
     ap.add_argument("--workers", type=int, default=4, help="parallel requests for models WITHOUT an rpm limit")
     a = ap.parse_args(argv)
-    run(a.tasks, a.out, a.models, a.limit, a.text_only, a.offline, a.workers, a.sample)
+    run(a.tasks, a.out, a.models, a.limit, a.text_only, a.offline, a.workers, a.sample, a.stratified)
 
 
 if __name__ == "__main__":

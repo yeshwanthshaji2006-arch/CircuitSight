@@ -1,0 +1,346 @@
+{
+ "answer": 100,
+ "answer_display": "100",
+ "answer_type": "float",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0131",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "f59b6ca453669cd1cd5d8cfe6e19b7cce276c3340200379702afd056579c103f",
+ "image_size": [
+  1287,
+  551
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R3",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 5,
+   "name": "R4",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 5,
+   "n2": 6,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 6,
+   "n2": 7,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 0,
+   "name": "R5",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 8,
+   "n2": 5,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 8,
+   "n2": 9,
+   "name": "R6",
+   "value": 680.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 9,
+   "n2": 0,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 5,
+   "n2": 10,
+   "name": "D3",
+   "value": 2.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 10,
+   "n2": 0,
+   "name": "S3",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the resistance of R2, in ohms? Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "P2",
+  "target": "R2"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P2",
+ "skill_name": "value_reading",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true,
+   "D2": false,
+   "D3": false
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 3.797465367,
+   "D2": -3.025313592e-06,
+   "D3": 1.512657825e-06
+  },
+  "resistor_power_W": {
+   "R1": 0.002163116652,
+   "R2": 0.001442077768,
+   "R3": 0.0,
+   "R4": 0.003893609974,
+   "R5": 0.003893600669,
+   "R6": 6.223715184e-15
+  },
+  "supply_current_A": 0.003797469905,
+  "supply_current_B": 0.003797469905,
+  "supply_current_B_exact": "1000001355000153/263333582600015912"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "bypass": null,
+  "circuit_id": "c0131",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "D3": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "150 Ω",
+    "label_style": "plain",
+    "value": 150
+   },
+   "R2": {
+    "kind": "R",
+    "label": "100R",
+    "label_style": "rkm",
+    "value": 100
+   },
+   "R3": {
+    "kind": "R",
+    "label": "120 Ω",
+    "label_style": "plain",
+    "stub": true,
+    "value": 120
+   },
+   "R4": {
+    "kind": "R",
+    "label": "270Ω",
+    "label_style": "kohm",
+    "value": 270
+   },
+   "R5": {
+    "kind": "R",
+    "label": "270R",
+    "label_style": "rkm",
+    "value": 270
+   },
+   "R6": {
+    "kind": "R",
+    "label": "680R",
+    "label_style": "rkm",
+    "value": 680
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S3": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": true,
+  "low_ohm": false,
+  "n_components": 12,
+  "profile": "led",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "n": "R3",
+     "t": "X"
+    },
+    {
+     "n": "R4",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "D1",
+         "t": "L"
+        },
+        {
+         "n": "S1",
+         "t": "L"
+        },
+        {
+         "n": "R5",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "D2",
+         "t": "L"
+        },
+        {
+         "n": "R6",
+         "t": "L"
+        },
+        {
+         "n": "S2",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "D3",
+         "t": "L"
+        },
+        {
+         "n": "S3",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      }
+     ],
+     "t": "P"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0131-L0-P2",
+ "tier": "L4",
+ "tolerance": {
+  "abs": 1e-06,
+  "rel": 0.0
+ },
+ "twin_group": "c0131-P2",
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

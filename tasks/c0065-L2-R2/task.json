@@ -1,37 +1,36 @@
 {
- "answer": 5.0,
- "answer_display": "5",
+ "answer": 8.712487899,
+ "answer_display": "8.712",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0065",
  "counterfactuals": {
-  "ignored_switch": [
-   5.0
-  ],
   "misread_value": [
-   5.0,
-   0.5,
-   50.0
+   8.712487899,
+   6.766917293,
+   8.970397688,
+   0.8970397688,
+   67.66917293
   ]
  },
  "evidence": {
   "checked": 5,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
  "family": "parallel",
  "image": "image.png",
- "image_sha256": "f23e5895f267c3b05e7b40abb29348c5f3268a2f79a9e667e5b9bccc97ca3506",
+ "image_sha256": "680eaa9264aace7c66bc3b0b3d01f43b43e6a0734baed909ca2aa8e055ff3b4b",
  "image_size": [
   1024,
-  432
+  322
  ],
  "layout": {
   "mirror": false,
   "parallel": true,
-  "perm_seed": "c0065-v2-1",
+  "perm_seed": "c0065-v2-0",
   "series": true,
   "spacing": 1.25,
   "variant": 2
@@ -52,41 +51,41 @@
    "closed": null,
    "kind": "R",
    "n1": 1,
-   "n2": 0,
-   "name": "R2",
-   "value": 1800.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
-   "n2": 0,
-   "name": "R1",
-   "value": 6800.0
-  },
-  {
-   "closed": true,
-   "kind": "SW",
-   "n1": 1,
    "n2": 2,
-   "name": "S1",
-   "value": 0.0
+   "name": "R3",
+   "value": 33.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 2,
    "n2": 0,
-   "name": "R3",
-   "value": 47000.0
+   "name": "R4",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R1",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R2",
+   "value": 1000.0
   }
  ],
- "perception_partner": "c0065-L2-P3",
- "question": "With the switches exactly as drawn, what is the magnitude of the current through R2, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
+ "perception_partner": "c0065-L2-P1",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R3, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
  "question_key": {
   "quantity": "current",
   "skill": "R2",
-  "target": "R2"
+  "target": "R3"
  },
  "schema_version": "1.0",
  "seed": 42,
@@ -96,54 +95,69 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.006515018773,
-  "supply_current_B": 0.006515018773,
-  "supply_current_B_exact": "10411/1598000"
+  "resistor_power_W": {
+   "R1": 0.00774872449,
+   "R2": 0.06457270408,
+   "R3": 0.002504945698,
+   "R4": 0.0759074454
+  },
+  "supply_current_A": 0.01674820219,
+  "supply_current_B": 0.01674820219,
+  "supply_current_B_exact": "19377/1156960"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 9.0
   },
+  "bypass": null,
   "circuit_id": "c0065",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "6800 Ω",
-    "label_style": "plain",
-    "value": 6800
+    "label": "120R",
+    "label_style": "rkm",
+    "value": 120
    },
    "R2": {
     "kind": "R",
-    "label": "1800 Ω",
-    "label_style": "plain",
-    "value": 1800
+    "label": "1k",
+    "label_style": "rkm",
+    "value": 1000
    },
    "R3": {
     "kind": "R",
-    "label": "47000 Ω",
-    "label_style": "plain",
-    "value": 47000
+    "label": "33R",
+    "label_style": "rkm",
+    "value": 33
    },
-   "S1": {
-    "closed": true,
-    "kind": "SW"
+   "R4": {
+    "kind": "R",
+    "label": "1k",
+    "label_style": "rkm",
+    "value": 1000
    }
   },
   "family": "parallel",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 4,
-  "profile": "resistive",
+  "profile": "led",
   "tier": "L2",
   "tree": {
    "c": [
     {
-     "n": "R1",
-     "t": "L"
-    },
-    {
-     "n": "R2",
-     "t": "L"
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      }
+     ],
+     "t": "S"
     },
     {
      "c": [
@@ -152,7 +166,7 @@
        "t": "L"
       },
       {
-       "n": "S1",
+       "n": "R4",
        "t": "L"
       }
      ],
@@ -164,9 +178,12 @@
  },
  "style": {
   "elem_len": 3.5,
-  "font": "DejaVu Serif",
-  "fontsize": 14,
-  "lw": 1.5,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },

@@ -33,6 +33,15 @@ ABS_FLOOR_V = 0.01   # absolute floor when the reference voltage is ~0 V
 AGREE_REL = 1e-6
 AGREE_ABS = 1e-9
 
+# Design-review ratings (stated verbatim in the D-question text)
+LED_MAX_MA = 20.0        # D2: LED current rating
+R_MAX_W = 0.25           # D3: resistor power rating
+# Ambiguity guards: a D2 / D3 question is not asked when any part is this close to its rating,
+# so a fault verdict never hinges on rounding.
+D2_AMBIG_MA = (17.0, 23.0)
+D3_AMBIG_W = (0.21, 0.29)
+SHORT_CHECK_OHMS = 1e-3  # closed switches as 1 mOhm in the short-circuit cross-check solve
+
 ASSUMPTIONS_TEXT = (
     "Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an "
     "open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward "

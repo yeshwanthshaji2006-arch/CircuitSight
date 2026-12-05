@@ -1,0 +1,302 @@
+{
+ "answer": 93064.91902,
+ "answer_display": "9.306e+04",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0047",
+ "counterfactuals": {
+  "misread_value": [
+   516064.919,
+   50764.91902,
+   93064.91902,
+   93221.63445,
+   92911.26625,
+   93283.56172,
+   92933.91303,
+   93159.59622,
+   93033.32567,
+   93148.13065,
+   93014.42744,
+   93068.51584,
+   93059.67147,
+   444064.919,
+   57964.91902,
+   154264.919,
+   86944.91902
+  ],
+  "used_distractor": [
+   93454.91902
+  ]
+ },
+ "evidence": {
+  "checked": 10,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "90e6df60a5891984c29e8fcb54a5970b30d69ecd9bfa63680e6d60a54c6bb3f7",
+ "image_size": [
+  1156,
+  447
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 6.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 47000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 5,
+   "name": "R3",
+   "value": 470.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 6,
+   "name": "R4",
+   "value": 330.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 4,
+   "name": "R5",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 4,
+   "name": "R6",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R7",
+   "value": 330.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 7,
+   "name": "R8",
+   "value": 39000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 0,
+   "name": "R9",
+   "value": 6800.0
+  }
+ ],
+ "perception_partner": "c0047-L0-P2",
+ "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "R1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R1",
+ "skill_name": "equivalent_resistance",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.0001953567183,
+   "R2": 0.0,
+   "R3": 3.941446227e-07,
+   "R4": 4.161739554e-07,
+   "R5": 1.203426731e-07,
+   "R6": 1.596400366e-07,
+   "R7": 1.084149138e-08,
+   "R8": 0.0001621045109,
+   "R9": 2.826437626e-05
+  },
+  "supply_current_A": 6.447112471e-05,
+  "supply_current_B": 6.447112471e-05,
+  "supply_current_B_exact": "17412/270074395"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 6.0
+  },
+  "bypass": null,
+  "circuit_id": "c0047",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "47000 Ω",
+    "label_style": "plain",
+    "value": 47000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "390 Ω",
+    "label_style": "plain",
+    "stub": true,
+    "value": 390
+   },
+   "R3": {
+    "kind": "R",
+    "label": "470 Ω",
+    "label_style": "plain",
+    "value": 470
+   },
+   "R4": {
+    "kind": "R",
+    "label": "330R",
+    "label_style": "rkm",
+    "value": 330
+   },
+   "R5": {
+    "kind": "R",
+    "label": "100R",
+    "label_style": "rkm",
+    "value": 100
+   },
+   "R6": {
+    "kind": "R",
+    "label": "180R",
+    "label_style": "rkm",
+    "value": 180
+   },
+   "R7": {
+    "kind": "R",
+    "label": "330Ω",
+    "label_style": "kohm",
+    "value": 330
+   },
+   "R8": {
+    "kind": "R",
+    "label": "39000 Ω",
+    "label_style": "plain",
+    "value": 39000
+   },
+   "R9": {
+    "kind": "R",
+    "label": "6k8",
+    "label_style": "rkm",
+    "value": 6800
+   }
+  },
+  "family": "bridge",
+  "has_distractor": true,
+  "low_ohm": false,
+  "n_components": 9,
+  "profile": "resistive",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "X"
+    },
+    {
+     "c": [
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      },
+      {
+       "n": "R6",
+       "t": "L"
+      },
+      {
+       "n": "R7",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "R8",
+     "t": "L"
+    },
+    {
+     "n": "R9",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 12,
+  "kicad": false,
+  "lw": 1.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0047-L0-R1",
+ "tier": "L4",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.01
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

@@ -10,6 +10,8 @@ Checks (all written to validation/validation_report.md):
   5. layout twins share one answer; minimal pairs have different answers
   6. determinism: regenerating with the same seed reproduces the manifest digest exactly
   7. ngspice (Solver C) cross-check on every task netlist, when ngspice is installed
+  3b. every label (component names, values, net labels) of every image is visible, and every net
+      label has its matching partner (re-checked on a fresh render)
 """
 from __future__ import annotations
 
@@ -23,11 +25,27 @@ from collections import Counter, defaultdict
 
 import jsonschema
 
+from . import design as D
 from . import factory
 from . import questions as Q
 from . import solver_mna, solver_spice, solver_sympy
+from .evidence import all_labels_ok
 from .render import render
 from .solve import compare
+
+
+def rederive(task):
+    """Re-derive the answer offline from the stored netlist, two independent ways.
+    Normal circuits: Solver A + independent rule code, Solver B + primary rule code.
+    Shorted circuits (no finite solution): wiring-graph and structure-tree derivations.
+    Returns ([(method, answer)], (ra, rb) or None)."""
+    net, spec, key = task["netlist"], task["spec"], task["question_key"]
+    if D.source_shorted_graph(net):
+        return [(f"shorted-{m}", factory._round_answer(Q.answer_for(key, spec, net, None, m)))
+                for m in ("primary", "independent")], None
+    ra, rb = solver_mna.solve(net), solver_sympy.solve(net)
+    return [("A", factory._round_answer(Q.answer_for(key, spec, net, ra, "independent"))),
+            ("B", factory._round_answer(Q.answer_for(key, spec, net, rb, "primary")))], (ra, rb)
 
 
 def load_tasks(tasks_dir="tasks"):
@@ -73,36 +91,44 @@ def run(tasks_dir="tasks", out_dir="validation", regen=True, solver_study=0, log
     log(f"[2] image hashes: {len(tasks) - len(hash_err)}/{len(tasks)} match")
 
     # 3 image consistency (one render per unique image)
-    seen, incons = {}, []
+    seen, incons, label_bad, n_net = {}, [], [], 0
     for t in tasks:
         k = t["image_sha256"]
         if k in seen:
             continue
-        png = render(t["spec"], t["layout"], t["style"])[0]
+        png, meta = render(t["spec"], t["layout"], t["style"])
         seen[k] = png == read_png(tasks_dir, t)
         if not seen[k]:
             incons.append(t["task_id"])
+        vis = all_labels_ok(meta)
+        if not vis["visible"]:
+            label_bad.append((t["task_id"], vis["problems"][:3]))
+        n_net += bool(t["style"].get("netlabels"))
     res["images_rerendered"] = len(seen)
     res["image_inconsistent"] = incons
+    res["labels_not_visible"] = label_bad
+    res["netlabel_images"] = n_net
     log(f"[3] image consistency (re-render == stored): {len(seen) - len(incons)}/{len(seen)}")
+    log(f"[3b] every label visible + net labels paired: {len(seen) - len(label_bad)}/{len(seen)} images "
+        f"({n_net} with net labels)")
 
     # 4 offline answer re-derivation with both solvers
-    ans_err, ab_err = [], []
+    ans_err, ab_err, n_short = [], [], 0
     for t in tasks:
-        net = t["netlist"]
-        ra, rb = solver_mna.solve(net), solver_sympy.solve(net)
-        if compare(ra, rb):
+        answers, sols = rederive(t)
+        if sols is None:
+            n_short += 1
+        elif compare(*sols):
             ab_err.append(t["task_id"])
-        key = t["question_key"]
-        for r in (ra, rb):
-            a = factory._round_answer(Q.answer_for(key, t["spec"], net, r))
+        for method, a in answers:
             if not factory.answers_equal(a, t["answer"]) and not _close_enough(a, t):
-                ans_err.append((t["task_id"], r["solver"], a, t["answer"]))
+                ans_err.append((t["task_id"], method, a, t["answer"]))
+    res["shorted_circuit_tasks"] = n_short
     res["answer_rederived_ok"] = len(tasks) - len({x[0] for x in ans_err})
     res["answer_errors"] = ans_err[:20]
     res["solver_ab_disagree"] = ab_err
-    log(f"[4] answers re-derived from netlist by A and B: {res['answer_rederived_ok']}/{len(tasks)}; "
-        f"A/B disagreements: {len(ab_err)}")
+    log(f"[4] answers re-derived from netlist two independent ways: {res['answer_rederived_ok']}/{len(tasks)}; "
+        f"A/B disagreements: {len(ab_err)}; shorted-source tasks (graph + tree): {n_short}")
 
     # 5 twins and minimal pairs
     twins, pairs = defaultdict(list), defaultdict(list)
@@ -147,7 +173,8 @@ def run(tasks_dir="tasks", out_dir="validation", regen=True, solver_study=0, log
         from .solve import solve_checked
         nets = {}
         for t in tasks:
-            nets[json.dumps(t["netlist"], sort_keys=True)] = t["netlist"]
+            if not D.source_shorted_graph(t["netlist"]):  # no finite solution to compare
+                nets[json.dumps(t["netlist"], sort_keys=True)] = t["netlist"]
         c = Counter()
         bad = []
         for k, net in nets.items():
@@ -166,12 +193,18 @@ def run(tasks_dir="tasks", out_dir="validation", regen=True, solver_study=0, log
     if solver_study:
         from .validate_solvers import run as study
         res["solver_study"] = study(solver_study, 42, out_dir)
-        log(f"[8] solver study: {res['solver_study']['agree']}/{solver_study} random circuits A=B")
+        ss = res['solver_study']
+        log(f"[8] solver study: {ss['agree']}/{ss['solvable']} solvable random circuits A=B; "
+            f"{ss['shorted_confirmed']}/{ss['shorted']} shorted sources confirmed")
 
     res["seconds"] = round(time.time() - t0, 1)
     res["all_passed"] = (not schema_err and not hash_err and not incons and not ans_err and not ab_err
+                         and not label_bad
                          and not twin_bad and not pair_bad
-                         and (res["determinism"] == "skipped" or res["determinism"]["identical"]))
+                         and (res["determinism"] == "skipped" or res["determinism"]["identical"])
+                         and (not solver_study or (res["solver_study"]["disagree"] == 0
+                                                   and res["solver_study"]["shorted_confirmed"]
+                                                   == res["solver_study"]["shorted"])))
     with open(os.path.join(out_dir, "validation_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(res, f, indent=1, default=str)
     write_md(res, os.path.join(out_dir, "validation_report.md"))
@@ -198,7 +231,12 @@ def write_md(r, path):
         f"| 2 | Stored image hash matches task.json | {r['tasks'] - len(r['hash_mismatch'])}/{r['tasks']} |",
         f"| 3 | Image consistency: re-render from netlist == stored PNG | "
         f"{r['images_rerendered'] - len(r['image_inconsistent'])}/{r['images_rerendered']} unique images |",
-        f"| 4 | Answer re-derived offline by Solver A and Solver B | {r['answer_rederived_ok']}/{r['tasks']} |",
+        f"| 3b | Every label visible (names, values, net labels) and every net label paired | "
+        f"{r['images_rerendered'] - len(r['labels_not_visible'])}/{r['images_rerendered']} images "
+        f"({r['netlabel_images']} drawn with net labels) |",
+        f"| 4 | Answer re-derived offline two independent ways (Solver A + independent rule code, Solver B + "
+        f"primary rule code; graph + tree for the {r['shorted_circuit_tasks']} shorted-source tasks) | "
+        f"{r['answer_rederived_ok']}/{r['tasks']} |",
         f"| 5a | Layout twins: same answer, different image | {r['twin_groups'] - len(r['twin_bad'])}/{r['twin_groups']} groups |",
         f"| 5b | Minimal pairs: answer changes | {r['pair_groups'] - len(r['pair_bad'])}/{r['pair_groups']} pairs |",
         f"| 6 | Determinism: regenerate from seed, compare every file hash | {det_txt} |",
@@ -206,7 +244,8 @@ def write_md(r, path):
     ]
     if r.get("solver_study"):
         s = r["solver_study"]
-        lines.append(f"| 8 | Solver study on fresh random circuits (A vs B) | {s['agree']}/{s['n']} agree |")
+        lines.append(f"| 8 | Solver study on {s['n']} fresh random circuits (A vs B) | {s['agree']}/{s['solvable']} solvable circuits agree; "
+                     f"{s['shorted_confirmed']}/{s['shorted']} shorted sources confirmed by graph + tree + 1 mOhm solve |")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
 
@@ -221,10 +260,11 @@ def samples_main(argv=None):
     tasks = load_tasks(a.tasks)
     os.makedirs(a.out, exist_ok=True)
     chosen, seen = [], set()
-    for want in ("sketch", "scan", "twin", "mp"):
+    for want in ("sketch", "scan", "kicad", "netlabels", "twin", "mp", "D4"):
         for t in tasks:
-            hit = (want in ("sketch", "scan") and t["style"][want]) or (want == "twin" and t["twin_group"]) \
-                or (want == "mp" and t["minimal_pair_group"])
+            hit = (want in ("sketch", "scan", "kicad", "netlabels") and t["style"].get(want)) \
+                or (want == "twin" and t["twin_group"]) or (want == "mp" and t["minimal_pair_group"]) \
+                or (want == "D4" and t["skill"] == "D4" and t["answer"] == "YES")
             if hit and t["image_sha256"] not in seen and len([c for c in chosen if c[1] == want]) < 2:
                 chosen.append((t, want)); seen.add(t["image_sha256"])
     by_tier = defaultdict(list)

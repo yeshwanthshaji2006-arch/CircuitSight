@@ -10,16 +10,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 9,
-  "min_font_px": 14.444444444444445,
+  "min_font_px": 13.333333333333334,
   "problems": [],
   "visible": true
  },
  "family": "series_parallel",
  "image": "image.png",
- "image_sha256": "682b232edf472a1107d66039b965958a5b2404f7b809e4182b9374984d775530",
+ "image_sha256": "d560879b6897e1010adadae59a17ba5fc3a0e850ec169b4ab483e8bd33edb882",
  "image_size": [
-  1114,
-  442
+  1230,
+  381
  ],
  "layout": {
   "mirror": false,
@@ -45,7 +45,7 @@
    "n1": 1,
    "n2": 0,
    "name": "R1",
-   "value": 330.0
+   "value": 100.0
   },
   {
    "closed": null,
@@ -53,7 +53,7 @@
    "n1": 1,
    "n2": 0,
    "name": "R2",
-   "value": 2200.0
+   "value": 680.0
   },
   {
    "closed": true,
@@ -69,7 +69,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R3",
-   "value": 390.0
+   "value": 120.0
   },
   {
    "closed": null,
@@ -77,7 +77,7 @@
    "n1": 3,
    "n2": 4,
    "name": "R4",
-   "value": 270.0
+   "value": 82.0
   },
   {
    "closed": null,
@@ -101,7 +101,7 @@
    "n1": 6,
    "n2": 0,
    "name": "R5",
-   "value": 150.0
+   "value": 47.0
   }
  ],
  "perception_partner": "c0114-L0-P1",
@@ -120,15 +120,26 @@
    "D2": false
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.04181819312,
-  "supply_current_B": 0.04181819312,
-  "supply_current_B_exact": "4600004969/110000089100"
+  "led_current_mA": {
+   "D2": -1.129999719e-05
+  },
+  "resistor_power_W": {
+   "R1": 1.44,
+   "R2": 0.2117647059,
+   "R3": 1.532279237e-14,
+   "R4": 1.047057479e-14,
+   "R5": 6.001427011e-15
+  },
+  "supply_current_A": 0.1376470701,
+  "supply_current_B": 0.1376470701,
+  "supply_current_B_exact": "58500019369/425000105825"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 12.0
   },
+  "bypass": null,
   "circuit_id": "c0114",
   "components": {
    "D1": {
@@ -143,33 +154,33 @@
    },
    "R1": {
     "kind": "R",
-    "label": "330Ω",
+    "label": "100Ω",
     "label_style": "kohm",
-    "value": 330
+    "value": 100
    },
    "R2": {
     "kind": "R",
-    "label": "2200 Ω",
+    "label": "680 Ω",
     "label_style": "plain",
-    "value": 2200
+    "value": 680
    },
    "R3": {
     "kind": "R",
-    "label": "390 Ω",
+    "label": "120 Ω",
     "label_style": "plain",
-    "value": 390
+    "value": 120
    },
    "R4": {
     "kind": "R",
-    "label": "270Ω",
+    "label": "82Ω",
     "label_style": "kohm",
-    "value": 270
+    "value": 82
    },
    "R5": {
     "kind": "R",
-    "label": "150R",
+    "label": "47R",
     "label_style": "rkm",
-    "value": 150
+    "value": 47
    },
    "S1": {
     "closed": true,
@@ -178,6 +189,7 @@
   },
   "family": "series_parallel",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 8,
   "profile": "led",
   "tier": "L3",
@@ -228,14 +240,17 @@
   "elem_len": 3.0,
   "font": "DejaVu Serif",
   "fontsize": 13,
+  "kicad": false,
   "lw": 1.5,
+  "net_split": true,
+  "netlabels": true,
   "scan": false,
   "sketch": false
  },
  "task_id": "c0114-L0-R4",
  "tier": "L3",
  "tolerance": null,
- "twin_group": "c0114-R4",
+ "twin_group": null,
  "unit": null,
  "valid_labels": [
   "D1",

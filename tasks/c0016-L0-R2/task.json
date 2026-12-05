@@ -1,14 +1,14 @@
 {
- "answer": 3.245283019,
- "answer_display": "3.245",
+ "answer": 3.288235294,
+ "answer_display": "3.288",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0016",
  "counterfactuals": {
   "misread_value": [
-   4.16464891,
-   1.011764706
+   4.171641791,
+   1.054716981
   ]
  },
  "evidence": {
@@ -19,7 +19,7 @@
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "a87dcaa3cb4700528754fee7b71e07d8b27c527ae0698d376a5ae1db50a58d9e",
+ "image_sha256": "ede993632e41cda6c31b6cee015d848f1f604bac0cb29cc37da843b5002904c0",
  "image_size": [
   1024,
   313
@@ -56,7 +56,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R1",
-   "value": 1200.0
+   "value": 390.0
   },
   {
    "closed": null,
@@ -64,10 +64,10 @@
    "n1": 3,
    "n2": 0,
    "name": "R2",
-   "value": 390.0
+   "value": 120.0
   }
  ],
- "perception_partner": "c0016-L0-P2",
+ "perception_partner": "c0016-L0-P1",
  "question": "With the switches exactly as drawn, what is the magnitude of the voltage across R1, in volts? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only a number in volts, no units.",
  "question_key": {
   "quantity": "voltage",
@@ -84,15 +84,20 @@
    "D1": true
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.002704402516,
-  "supply_current_B": 0.002704402516,
-  "supply_current_B_exact": "43/15900"
+  "resistor_power_W": {
+   "R1": 0.02772433679,
+   "R2": 0.008530565167
+  },
+  "supply_current_A": 0.008431372549,
+  "supply_current_B": 0.008431372549,
+  "supply_current_B_exact": "43/5100"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 5.0
   },
+  "bypass": null,
   "circuit_id": "c0016",
   "components": {
    "D1": {
@@ -102,19 +107,20 @@
    },
    "R1": {
     "kind": "R",
-    "label": "1.2kΩ",
-    "label_style": "kohm",
-    "value": 1200
-   },
-   "R2": {
-    "kind": "R",
     "label": "390Ω",
     "label_style": "kohm",
     "value": 390
+   },
+   "R2": {
+    "kind": "R",
+    "label": "120Ω",
+    "label_style": "kohm",
+    "value": 120
    }
   },
   "family": "series",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 3,
   "profile": "led",
   "tier": "L1",
@@ -140,7 +146,10 @@
   "elem_len": 3.0,
   "font": "DejaVu Sans",
   "fontsize": 14,
+  "kicad": false,
   "lw": 2.5,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },

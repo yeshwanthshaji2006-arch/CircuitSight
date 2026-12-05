@@ -1,0 +1,269 @@
+{
+ "answer": 2,
+ "answer_display": "2",
+ "answer_type": "int",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0054",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "bedcff425d5121fc107ec673c5c2ba1773bfd35d13192e08acadb91443878d29",
+ "image_size": [
+  1024,
+  440
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 220.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 82.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 3,
+   "n2": 4,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 0,
+   "n2": 4,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 5,
+   "name": "R3",
+   "value": 68.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 5,
+   "n2": 6,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 6,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 0,
+   "name": "S3",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "How many LEDs (light-emitting diodes) are in this schematic? Answer with only an integer.",
+ "question_key": {
+  "kind": "LED",
+  "skill": "P1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P1",
+ "skill_name": "component_count",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": false,
+   "D2": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": -3.837837625e-06,
+   "D2": 27.02702389
+  },
+  "resistor_power_W": {
+   "R1": 0.1607012502,
+   "R2": 0.0598977387,
+   "R3": 0.0496712814
+  },
+  "supply_current_A": 0.02702703973,
+  "supply_current_B": 0.02702703973,
+  "supply_current_B_exact": "312500164250007701/11562500641750000000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "bypass": "whole",
+  "circuit_id": "c0054",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "220R",
+    "label_style": "rkm",
+    "value": 220
+   },
+   "R2": {
+    "kind": "R",
+    "label": "82Ω",
+    "label_style": "kohm",
+    "value": 82
+   },
+   "R3": {
+    "kind": "R",
+    "label": "68 Ω",
+    "label_style": "plain",
+    "value": 68
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S3": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 8,
+  "profile": "led",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "c": [
+        {
+         "c": [
+          {
+           "n": "S1",
+           "t": "L"
+          },
+          {
+           "n": "D1",
+           "t": "L"
+          }
+         ],
+         "t": "S"
+        },
+        {
+         "c": [
+          {
+           "n": "R3",
+           "t": "L"
+          },
+          {
+           "n": "S2",
+           "t": "L"
+          },
+          {
+           "n": "D2",
+           "t": "L"
+          }
+         ],
+         "t": "S"
+        }
+       ],
+       "t": "P"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "n": "S3",
+     "t": "L"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0054-L0-P1",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

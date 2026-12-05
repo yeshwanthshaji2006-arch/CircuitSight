@@ -1,0 +1,298 @@
+{
+ "answer": "neither",
+ "answer_display": "neither",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "series",
+  "parallel",
+  "neither"
+ ],
+ "circuit_id": "c0091",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "ae48c4e89111d370722dd471189228277dbe52def9af2efdfce2a01506e5a3c0",
+ "image_size": [
+  1024,
+  513
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 470.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R3",
+   "value": 3300.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 6,
+   "name": "R4",
+   "value": 560.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 7,
+   "name": "R5",
+   "value": 680.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 5,
+   "name": "R6",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 5,
+   "name": "R7",
+   "value": 470.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R8",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 8,
+   "name": "R9",
+   "value": 330.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 5,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at how R1 and R6 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question_key": {
+  "a": "R1",
+  "b": "R6",
+  "skill": "P3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P3",
+ "skill_name": "topology",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.002474579987,
+   "R2": 0.004317352318,
+   "R3": 0.01737471055,
+   "R4": 0.0007455800514,
+   "R5": 0.0008848332574,
+   "R6": 0.0006752726824,
+   "R7": 0.00101952745,
+   "R8": 4.301591578e-05,
+   "R9": 0.0
+  },
+  "supply_current_A": 0.002294572684,
+  "supply_current_B": 0.002294572684,
+  "supply_current_B_exact": "172782/75300295"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "bypass": null,
+  "circuit_id": "c0091",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "470R",
+    "label_style": "rkm",
+    "value": 470
+   },
+   "R2": {
+    "kind": "R",
+    "label": "820 Ω",
+    "label_style": "plain",
+    "value": 820
+   },
+   "R3": {
+    "kind": "R",
+    "label": "3.3kΩ",
+    "label_style": "kohm",
+    "value": 3300
+   },
+   "R4": {
+    "kind": "R",
+    "label": "560 Ω",
+    "label_style": "plain",
+    "value": 560
+   },
+   "R5": {
+    "kind": "R",
+    "label": "680R",
+    "label_style": "rkm",
+    "value": 680
+   },
+   "R6": {
+    "kind": "R",
+    "label": "1000 Ω",
+    "label_style": "plain",
+    "value": 1000
+   },
+   "R7": {
+    "kind": "R",
+    "label": "470Ω",
+    "label_style": "kohm",
+    "value": 470
+   },
+   "R8": {
+    "kind": "R",
+    "label": "390R",
+    "label_style": "rkm",
+    "value": 390
+   },
+   "R9": {
+    "kind": "R",
+    "label": "330R",
+    "label_style": "rkm",
+    "stub": true,
+    "value": 330
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "bridge",
+  "has_distractor": true,
+  "low_ohm": false,
+  "n_components": 10,
+  "profile": "resistive",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "n": "R3",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      },
+      {
+       "n": "R6",
+       "t": "L"
+      },
+      {
+       "n": "R7",
+       "t": "L"
+      },
+      {
+       "n": "R8",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "R9",
+     "t": "X"
+    },
+    {
+     "n": "S1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Serif",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": true,
+  "netlabels": true,
+  "scan": false,
+  "sketch": true
+ },
+ "task_id": "c0091-L0-P3",
+ "tier": "L4",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

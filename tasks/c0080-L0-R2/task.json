@@ -1,16 +1,14 @@
 {
- "answer": 7.246376812,
- "answer_display": "7.246",
+ "answer": 3.440366972,
+ "answer_display": "3.44",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0080",
  "counterfactuals": {
   "misread_value": [
-   1.872659176,
-   10.16260163,
-   1.016260163,
-   18.72659176
+   0.9036144578,
+   4.783163265
   ]
  },
  "evidence": {
@@ -21,7 +19,7 @@
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "dceeba801c83f80a82d184466b0b34729eaeea53274cadce0e9ab7b203d5ed34",
+ "image_sha256": "a217cd0b8fcc134ffeb228b07ff8ce14485e64dc60529580e45cbc6cf6c46429",
  "image_size": [
   1024,
   313
@@ -32,8 +30,8 @@
   "spacing": 1.0,
   "variant": 0
  },
- "minimal_pair_group": null,
- "minimal_pair_role": null,
+ "minimal_pair_group": "c0080-mp",
+ "minimal_pair_role": "base",
  "mutation": null,
  "netlist": [
   {
@@ -50,7 +48,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 220.0
+   "value": 68.0
   },
   {
    "closed": null,
@@ -58,15 +56,15 @@
    "n1": 2,
    "n2": 0,
    "name": "R2",
-   "value": 470.0
+   "value": 150.0
   }
  ],
- "perception_partner": "c0080-L0-P3",
- "question": "With the switches exactly as drawn, what is the magnitude of the current through R1, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
+ "perception_partner": "c0080-L0-P2",
+ "question": "With the switches exactly as drawn, what is the magnitude of the voltage across R2, in volts? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in volts, no units.",
  "question_key": {
-  "quantity": "current",
+  "quantity": "voltage",
   "skill": "R2",
-  "target": "R1"
+  "target": "R2"
  },
  "schema_version": "1.0",
  "seed": 42,
@@ -76,32 +74,38 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.007246376812,
-  "supply_current_B": 0.007246376812,
-  "supply_current_B_exact": "1/138"
+  "resistor_power_W": {
+   "R1": 0.03577139971,
+   "R2": 0.07890749937
+  },
+  "supply_current_A": 0.02293577982,
+  "supply_current_B": 0.02293577982,
+  "supply_current_B_exact": "5/218"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 5.0
   },
+  "bypass": null,
   "circuit_id": "c0080",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "220R",
+    "label": "68R",
     "label_style": "rkm",
-    "value": 220
+    "value": 68
    },
    "R2": {
     "kind": "R",
-    "label": "470R",
+    "label": "150R",
     "label_style": "rkm",
-    "value": 470
+    "value": 150
    }
   },
   "family": "series",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 2,
   "profile": "led",
   "tier": "L1",
@@ -123,7 +127,10 @@
   "elem_len": 3.5,
   "font": "DejaVu Serif",
   "fontsize": 14,
+  "kicad": false,
   "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },
@@ -133,8 +140,8 @@
   "abs": 0.01,
   "rel": 0.02
  },
- "twin_group": "c0080-R2",
- "unit": "mA",
+ "twin_group": null,
+ "unit": "V",
  "valid_labels": null,
  "variant": "L0"
 }

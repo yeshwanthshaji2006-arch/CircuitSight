@@ -8,25 +8,24 @@
  "choices": null,
  "circuit_id": "c0006",
  "counterfactuals": {
-  "missed_orientation": [
+  "ignored_switch": [
    [
-    "D1",
-    "D2"
+    "D1"
    ]
   ]
  },
  "evidence": {
   "checked": 9,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 14.444444444444445,
   "problems": [],
   "visible": true
  },
  "family": "series_parallel",
  "image": "image.png",
- "image_sha256": "b93458fdfece2c7d4ff827a2ed2510807291918df497a9bdf1efb05b9a8b8fe7",
+ "image_sha256": "dfea1916b40a06a1fd92578cabb49d9ed7c5c47acc270488cbdf5d4c8bede876",
  "image_size": [
-  1070,
-  467
+  1066,
+  344
  ],
  "layout": {
   "mirror": false,
@@ -34,8 +33,8 @@
   "spacing": 1.0,
   "variant": 0
  },
- "minimal_pair_group": null,
- "minimal_pair_role": null,
+ "minimal_pair_group": "c0006-mp",
+ "minimal_pair_role": "base",
  "mutation": null,
  "netlist": [
   {
@@ -44,7 +43,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 5.0
+   "value": 9.0
   },
   {
    "closed": null,
@@ -52,7 +51,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 330.0
+   "value": 39.0
   },
   {
    "closed": null,
@@ -60,7 +59,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R2",
-   "value": 270.0
+   "value": 82.0
   },
   {
    "closed": null,
@@ -68,7 +67,7 @@
    "n1": 3,
    "n2": 4,
    "name": "R3",
-   "value": 120.0
+   "value": 680.0
   },
   {
    "closed": null,
@@ -76,7 +75,7 @@
    "n1": 4,
    "n2": 5,
    "name": "R4",
-   "value": 120.0
+   "value": 150.0
   },
   {
    "closed": null,
@@ -87,31 +86,31 @@
    "value": 2.0
   },
   {
+   "closed": false,
+   "kind": "SW",
+   "n1": 3,
+   "n2": 6,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
    "closed": null,
    "kind": "R",
-   "n1": 1,
-   "n2": 6,
+   "n1": 6,
+   "n2": 7,
    "name": "R5",
-   "value": 1500.0
-  },
-  {
-   "closed": null,
-   "kind": "LED",
-   "n1": 0,
-   "n2": 6,
-   "name": "D2",
-   "value": 2.0
+   "value": 270.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 1,
+   "n1": 7,
    "n2": 0,
    "name": "R6",
-   "value": 680.0
+   "value": 82.0
   }
  ],
- "perception_partner": "c0006-L0-P3",
+ "perception_partner": "c0006-L0-P1",
  "question": "With the switches exactly as drawn, which LEDs are lit? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
  "question_key": {
   "skill": "R3"
@@ -123,19 +122,30 @@
  "solver_evidence": {
   "A_vs_B": "agree",
   "diode_on": {
-   "D1": true,
-   "D2": false
+   "D1": true
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.01092437475,
-  "supply_current_B": 0.01092437475,
-  "supply_current_B_exact": "260000509/23800035700"
+  "led_current_mA": {
+   "D1": 7.360671944
+  },
+  "resistor_power_W": {
+   "R1": 0.002113004823,
+   "R2": 0.00444272809,
+   "R3": 0.0368420542,
+   "R4": 0.00812692372,
+   "R5": 1.775564178e-14,
+   "R6": 5.392454171e-15
+  },
+  "supply_current_A": 0.007360680053,
+  "supply_current_B": 0.007360680053,
+  "supply_current_B_exact": "3500004967/475500217591"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 5.0
+   "volts": 9.0
   },
+  "bypass": null,
   "circuit_id": "c0006",
   "components": {
    "D1": {
@@ -143,106 +153,114 @@
     "rev": false,
     "vf": 2.0
    },
-   "D2": {
-    "kind": "LED",
-    "rev": true,
-    "vf": 2.0
-   },
    "R1": {
     "kind": "R",
-    "label": "330 Ω",
-    "label_style": "plain",
-    "value": 330
+    "label": "39R",
+    "label_style": "rkm",
+    "value": 39
    },
    "R2": {
     "kind": "R",
-    "label": "270Ω",
+    "label": "82Ω",
     "label_style": "kohm",
-    "value": 270
+    "value": 82
    },
    "R3": {
-    "kind": "R",
-    "label": "120R",
-    "label_style": "rkm",
-    "value": 120
-   },
-   "R4": {
-    "kind": "R",
-    "label": "120 Ω",
-    "label_style": "plain",
-    "value": 120
-   },
-   "R5": {
-    "kind": "R",
-    "label": "1k5",
-    "label_style": "rkm",
-    "value": 1500
-   },
-   "R6": {
     "kind": "R",
     "label": "680R",
     "label_style": "rkm",
     "value": 680
+   },
+   "R4": {
+    "kind": "R",
+    "label": "150 Ω",
+    "label_style": "plain",
+    "value": 150
+   },
+   "R5": {
+    "kind": "R",
+    "label": "270 Ω",
+    "label_style": "plain",
+    "value": 270
+   },
+   "R6": {
+    "kind": "R",
+    "label": "82 Ω",
+    "label_style": "plain",
+    "value": 82
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
    }
   },
   "family": "series_parallel",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 8,
   "profile": "led",
   "tier": "L3",
   "tree": {
    "c": [
     {
-     "c": [
-      {
-       "n": "R1",
-       "t": "L"
-      },
-      {
-       "n": "R2",
-       "t": "L"
-      },
-      {
-       "n": "R3",
-       "t": "L"
-      },
-      {
-       "n": "R4",
-       "t": "L"
-      },
-      {
-       "n": "D1",
-       "t": "L"
-      }
-     ],
-     "t": "S"
-    },
-    {
-     "c": [
-      {
-       "n": "R5",
-       "t": "L"
-      },
-      {
-       "n": "D2",
-       "t": "L"
-      }
-     ],
-     "t": "S"
-    },
-    {
-     "n": "R6",
+     "n": "R1",
      "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "R3",
+         "t": "L"
+        },
+        {
+         "n": "R4",
+         "t": "L"
+        },
+        {
+         "n": "D1",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "S1",
+         "t": "L"
+        },
+        {
+         "n": "R5",
+         "t": "L"
+        },
+        {
+         "n": "R6",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      }
+     ],
+     "t": "P"
     }
    ],
-   "t": "P"
+   "t": "S"
   }
  },
  "style": {
   "elem_len": 3.5,
-  "font": "DejaVu Serif",
-  "fontsize": 14,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "kicad": false,
   "lw": 1.5,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },
@@ -252,8 +270,7 @@
  "twin_group": null,
  "unit": null,
  "valid_labels": [
-  "D1",
-  "D2"
+  "D1"
  ],
  "variant": "L0"
 }

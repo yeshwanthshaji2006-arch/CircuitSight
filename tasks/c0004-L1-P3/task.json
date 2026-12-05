@@ -1,0 +1,164 @@
+{
+ "answer": "series",
+ "answer_display": "series",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "series",
+  "parallel",
+  "neither"
+ ],
+ "circuit_id": "c0004",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "008f62dbac7b3e705224a12f5cbc301a0518cd83633747d75af26e53ef4b19f5",
+ "image_size": [
+  1024,
+  306
+ ],
+ "layout": {
+  "mirror": true,
+  "parallel": true,
+  "perm_seed": "c0004-v1-0",
+  "series": false,
+  "spacing": 1.0,
+  "variant": 1
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 56.0
+  },
+  {
+   "closed": null,
+   "kind": "DIODE",
+   "n1": 2,
+   "n2": 3,
+   "name": "D1",
+   "value": 0.7
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R2",
+   "value": 33.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at how R1 and R2 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question_key": {
+  "a": "R1",
+  "b": "R2",
+  "skill": "P3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P3",
+ "skill_name": "topology",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.4870395152,
+   "R2": 0.2870054286
+  },
+  "supply_current_A": 0.09325842697,
+  "supply_current_B": 0.09325842697,
+  "supply_current_B_exact": "83/890"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": null,
+  "circuit_id": "c0004",
+  "components": {
+   "D1": {
+    "kind": "DIODE",
+    "rev": false,
+    "vf": 0.7
+   },
+   "R1": {
+    "kind": "R",
+    "label": "56R",
+    "label_style": "rkm",
+    "value": 56
+   },
+   "R2": {
+    "kind": "R",
+    "label": "33R",
+    "label_style": "rkm",
+    "value": 33
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 3,
+  "profile": "led",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "D1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0004-L1-P3",
+ "tier": "L1",
+ "tolerance": null,
+ "twin_group": "c0004-P3",
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L1"
+}

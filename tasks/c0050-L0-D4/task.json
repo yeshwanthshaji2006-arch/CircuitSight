@@ -1,0 +1,239 @@
+{
+ "answer": "YES",
+ "answer_display": "YES",
+ "answer_type": "enum",
+ "category": "design",
+ "choices": [
+  "YES",
+  "NO"
+ ],
+ "circuit_id": "c0050",
+ "counterfactuals": {
+  "ignored_switch": [
+   "YES",
+   "NO"
+  ]
+ },
+ "evidence": {
+  "checked": 8,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "2c98b4f1d35a8f4700e36cd9a1016d6af1ccebf102d1d543df3267d1dd19c262",
+ "image_size": [
+  1024,
+  509
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0050-mp",
+ "minimal_pair_role": "base",
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R1",
+   "value": 33000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 10000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 2,
+   "name": "R3",
+   "value": 3900.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 2,
+   "name": "R4",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 120.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 0,
+   "name": "S2",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": "c0050-L0-P1",
+ "question": "Design review: with the switches exactly as drawn, is there a short circuit across the battery, that is, a path from one battery terminal to the other made only of wires and closed switches, with no resistor, LED or diode in it? Answer with exactly one word: YES or NO.",
+ "question_key": {
+  "skill": "D4"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "D4",
+ "skill_name": "source_short",
+ "solver_evidence": {
+  "A_vs_B": "not_applicable_source_shorted",
+  "source_shorted": {
+   "graph": true,
+   "supply_current_A_closed_switches_1mohm": 12000.0,
+   "tree": true
+  },
+  "supply_current_A": null,
+  "supply_current_B": null
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "bypass": "whole",
+  "circuit_id": "c0050",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "33k",
+    "label_style": "rkm",
+    "value": 33000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "10kΩ",
+    "label_style": "kohm",
+    "value": 10000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "3900 Ω",
+    "label_style": "plain",
+    "value": 3900
+   },
+   "R4": {
+    "kind": "R",
+    "label": "100 Ω",
+    "label_style": "plain",
+    "value": 100
+   },
+   "R5": {
+    "kind": "R",
+    "label": "120R",
+    "label_style": "rkm",
+    "value": 120
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "bridge",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 7,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "R1",
+         "t": "L"
+        },
+        {
+         "n": "R2",
+         "t": "L"
+        },
+        {
+         "n": "R3",
+         "t": "L"
+        },
+        {
+         "n": "R4",
+         "t": "L"
+        },
+        {
+         "n": "R5",
+         "t": "L"
+        }
+       ],
+       "t": "B"
+      },
+      {
+       "n": "S1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "n": "S2",
+     "t": "L"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0050-L0-D4",
+ "tier": "L3",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

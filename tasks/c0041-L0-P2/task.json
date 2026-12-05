@@ -1,0 +1,175 @@
+{
+ "answer": 820,
+ "answer_display": "820",
+ "answer_type": "float",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0041",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "280cae704838fa75bd4b04811adbf26077b9dc95c30b903ca247e5665e46d0fb",
+ "image_size": [
+  1024,
+  324
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 2,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 0,
+   "n2": 3,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 0,
+   "name": "S2",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the resistance of R1, in ohms? Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "P2",
+  "target": "R1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P2",
+ "skill_name": "value_reading",
+ "solver_evidence": {
+  "A_vs_B": "not_applicable_source_shorted",
+  "source_shorted": {
+   "graph": true,
+   "supply_current_A_closed_switches_1mohm": 5000.0,
+   "tree": true
+  },
+  "supply_current_A": null,
+  "supply_current_B": null
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "bypass": "whole",
+  "circuit_id": "c0041",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "820 Ω",
+    "label_style": "plain",
+    "value": 820
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 4,
+  "profile": "led",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "S1",
+       "t": "L"
+      },
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "D1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "n": "S2",
+     "t": "L"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Serif",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0041-L0-P2",
+ "tier": "L2",
+ "tolerance": {
+  "abs": 1e-06,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

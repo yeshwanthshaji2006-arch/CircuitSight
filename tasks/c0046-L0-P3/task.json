@@ -1,0 +1,236 @@
+{
+ "answer": "parallel",
+ "answer_display": "parallel",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "series",
+  "parallel",
+  "neither"
+ ],
+ "circuit_id": "c0046",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "ladder",
+ "image": "image.png",
+ "image_sha256": "907caf1d9219a17d5ef713f12662b759dae5d4fca186468444f9bde0a9dfdf10",
+ "image_size": [
+  1024,
+  501
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 39.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 22.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R3",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R4",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R5",
+   "value": 100.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at how R4 and R5 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question_key": {
+  "a": "R4",
+  "b": "R5",
+  "skill": "P3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P3",
+ "skill_name": "topology",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.2666305998,
+   "R2": 0.1432610603,
+   "R3": 0.003241067419,
+   "R4": 7.795330426e-05,
+   "R5": 0.0002104739215
+  },
+  "supply_current_A": 0.08268423594,
+  "supply_current_B": 0.08268423594,
+  "supply_current_B_exact": "16927001023593/204718600000000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "bypass": "whole",
+  "circuit_id": "c0046",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "39 Ω",
+    "label_style": "plain",
+    "value": 39
+   },
+   "R2": {
+    "kind": "R",
+    "label": "22Ω",
+    "label_style": "kohm",
+    "value": 22
+   },
+   "R3": {
+    "kind": "R",
+    "label": "820R",
+    "label_style": "rkm",
+    "value": 820
+   },
+   "R4": {
+    "kind": "R",
+    "label": "270R",
+    "label_style": "rkm",
+    "value": 270
+   },
+   "R5": {
+    "kind": "R",
+    "label": "100R",
+    "label_style": "rkm",
+    "value": 100
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "family": "ladder",
+  "has_distractor": false,
+  "low_ohm": true,
+  "n_components": 6,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "c": [
+        {
+         "n": "R2",
+         "t": "L"
+        },
+        {
+         "c": [
+          {
+           "n": "R3",
+           "t": "L"
+          },
+          {
+           "c": [
+            {
+             "n": "R4",
+             "t": "L"
+            },
+            {
+             "n": "R5",
+             "t": "L"
+            }
+           ],
+           "t": "P"
+          }
+         ],
+         "t": "S"
+        }
+       ],
+       "t": "P"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "n": "S1",
+     "t": "L"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0046-L0-P3",
+ "tier": "L3",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

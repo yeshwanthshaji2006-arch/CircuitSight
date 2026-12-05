@@ -1,6 +1,6 @@
 {
- "answer": "parallel",
- "answer_display": "parallel",
+ "answer": "neither",
+ "answer_display": "neither",
  "answer_type": "enum",
  "category": "perception",
  "choices": [
@@ -12,16 +12,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 2,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
  "family": "parallel",
  "image": "image.png",
- "image_sha256": "e338dc33dfc7f9219fd1db4a5f9993abe4e173542a1964ea95499baa13a06c57",
+ "image_sha256": "e2f2ab33942aa8417fb6b4b805a42ed5a2012dfa047721a6c12780d85e06b09e",
  "image_size": [
   1024,
-  543
+  362
  ],
  "layout": {
   "mirror": false,
@@ -39,31 +39,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 6.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
-   "n2": 0,
-   "name": "R1",
-   "value": 220.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
-   "n2": 0,
-   "name": "R2",
-   "value": 100.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
-   "n2": 0,
-   "name": "R3",
-   "value": 120.0
+   "value": 5.0
   },
   {
    "closed": null,
@@ -78,15 +54,39 @@
    "kind": "R",
    "n1": 2,
    "n2": 0,
-   "name": "R4",
-   "value": 180.0
+   "name": "R1",
+   "value": 820.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 3,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 3,
+   "n2": 4,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R2",
+   "value": 1000.0
   }
  ],
  "perception_partner": null,
- "question": "Look at how R2 and R3 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question": "Look at how R1 and R2 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
  "question_key": {
-  "a": "R2",
-  "b": "R3",
+  "a": "R1",
+  "b": "R2",
   "skill": "P3"
  },
  "schema_version": "1.0",
@@ -96,18 +96,28 @@
  "solver_evidence": {
   "A_vs_B": "agree",
   "diode_on": {
-   "D1": true
+   "D1": true,
+   "D2": true
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.1594949495,
-  "supply_current_B": 0.1594949495,
-  "supply_current_B_exact": "1579/9900"
+  "led_current_mA": {
+   "D1": 3.658536585,
+   "D2": 2.999997e-06
+  },
+  "resistor_power_W": {
+   "R1": 0.01097560976,
+   "R2": 8.999982e-15
+  },
+  "supply_current_A": 0.003658539585,
+  "supply_current_B": 0.003658539585,
+  "supply_current_B_exact": "150000273/41000041000"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 6.0
+   "volts": 5.0
   },
+  "bypass": null,
   "circuit_id": "c0033",
   "components": {
    "D1": {
@@ -115,50 +125,36 @@
     "rev": false,
     "vf": 2.0
    },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
    "R1": {
     "kind": "R",
-    "label": "220R",
-    "label_style": "rkm",
-    "value": 220
+    "label": "820Ω",
+    "label_style": "kohm",
+    "value": 820
    },
    "R2": {
     "kind": "R",
-    "label": "100R",
-    "label_style": "rkm",
-    "value": 100
+    "label": "1kΩ",
+    "label_style": "kohm",
+    "value": 1000
    },
-   "R3": {
-    "kind": "R",
-    "label": "120R",
-    "label_style": "rkm",
-    "value": 120
-   },
-   "R4": {
-    "kind": "R",
-    "label": "180R",
-    "label_style": "rkm",
-    "value": 180
+   "S1": {
+    "closed": false,
+    "kind": "SW"
    }
   },
   "family": "parallel",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 5,
   "profile": "led",
   "tier": "L2",
   "tree": {
    "c": [
-    {
-     "n": "R1",
-     "t": "L"
-    },
-    {
-     "n": "R2",
-     "t": "L"
-    },
-    {
-     "n": "R3",
-     "t": "L"
-    },
     {
      "c": [
       {
@@ -166,7 +162,24 @@
        "t": "L"
       },
       {
-       "n": "R4",
+       "n": "R1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "c": [
+      {
+       "n": "S1",
+       "t": "L"
+      },
+      {
+       "n": "D2",
+       "t": "L"
+      },
+      {
+       "n": "R2",
        "t": "L"
       }
      ],
@@ -178,10 +191,13 @@
  },
  "style": {
   "elem_len": 3.5,
-  "font": "DejaVu Serif",
-  "fontsize": 14,
-  "lw": 1.5,
-  "scan": true,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
   "sketch": false
  },
  "task_id": "c0033-L0-P3",

@@ -1,42 +1,42 @@
 {
- "tasks": 479,
+ "tasks": 524,
  "models": {
   "baseline-random": {
    "overall": {
-    "n": 479,
-    "accuracy": 0.142,
+    "n": 524,
+    "accuracy": 0.1546,
     "ci95": [
-     0.1127,
-     0.1733
+     0.124,
+     0.1851
     ]
    },
    "by_skill": {
     "P1": {
-     "n": 78,
-     "accuracy": 0.1282,
+     "n": 61,
+     "accuracy": 0.0984,
      "ci95": [
-      0.0513,
-      0.2051
+      0.0328,
+      0.1803
      ]
     },
     "P2": {
-     "n": 74,
-     "accuracy": 0.0135,
+     "n": 69,
+     "accuracy": 0.0,
      "ci95": [
       0.0,
-      0.0405
+      0.0
      ]
     },
     "P3": {
-     "n": 68,
-     "accuracy": 0.3235,
+     "n": 62,
+     "accuracy": 0.3226,
      "ci95": [
-      0.2059,
-      0.4412
+      0.2097,
+      0.4355
      ]
     },
     "R1": {
-     "n": 82,
+     "n": 58,
      "accuracy": 0.0,
      "ci95": [
       0.0,
@@ -44,452 +44,869 @@
      ]
     },
     "R2": {
-     "n": 82,
-     "accuracy": 0.0122,
+     "n": 78,
+     "accuracy": 0.0256,
      "ci95": [
       0.0,
-      0.0366
+      0.0641
      ]
     },
     "R3": {
-     "n": 48,
-     "accuracy": 0.3333,
+     "n": 30,
+     "accuracy": 0.3,
      "ci95": [
-      0.2083,
-      0.4583
+      0.1333,
+      0.4667
      ]
     },
     "R4": {
-     "n": 47,
-     "accuracy": 0.383,
+     "n": 37,
+     "accuracy": 0.2703,
      "ci95": [
-      0.2553,
-      0.5319
+      0.1351,
+      0.4324
+     ]
+    },
+    "D1": {
+     "n": 23,
+     "accuracy": 0.087,
+     "ci95": [
+      0.0,
+      0.2174
+     ]
+    },
+    "D2": {
+     "n": 27,
+     "accuracy": 0.2963,
+     "ci95": [
+      0.1481,
+      0.4815
+     ]
+    },
+    "D3": {
+     "n": 44,
+     "accuracy": 0.1364,
+     "ci95": [
+      0.0455,
+      0.25
+     ]
+    },
+    "D4": {
+     "n": 35,
+     "accuracy": 0.5143,
+     "ci95": [
+      0.3429,
+      0.6857
      ]
     }
    },
    "by_tier": {
     "L1": {
-     "n": 115,
-     "accuracy": 0.1391,
+     "n": 122,
+     "accuracy": 0.123,
      "ci95": [
-      0.0783,
-      0.2087
+      0.0656,
+      0.1803
      ]
     },
     "L2": {
-     "n": 128,
-     "accuracy": 0.2266,
+     "n": 148,
+     "accuracy": 0.1622,
      "ci95": [
-      0.1562,
-      0.3047
+      0.1014,
+      0.223
      ]
     },
     "L3": {
-     "n": 113,
-     "accuracy": 0.115,
+     "n": 123,
+     "accuracy": 0.187,
      "ci95": [
-      0.0619,
-      0.177
+      0.122,
+      0.2602
      ]
     },
     "L4": {
-     "n": 123,
-     "accuracy": 0.0813,
+     "n": 131,
+     "accuracy": 0.145,
      "ci95": [
-      0.0325,
-      0.1301
+      0.084,
+      0.2061
      ]
     }
    },
    "by_category": {
     "perception": {
-     "n": 220,
-     "accuracy": 0.15,
+     "n": 192,
+     "accuracy": 0.1354,
      "ci95": [
-      0.1045,
-      0.2
+      0.0885,
+      0.1823
      ]
     },
     "reasoning": {
-     "n": 259,
-     "accuracy": 0.1351,
+     "n": 203,
+     "accuracy": 0.1034,
      "ci95": [
-      0.0965,
-      0.1776
+      0.064,
+      0.1478
+     ]
+    },
+    "design": {
+     "n": 129,
+     "accuracy": 0.2636,
+     "ci95": [
+      0.186,
+      0.3411
+     ]
+    }
+   },
+   "gap": {
+    "perception_minus_reasoning": 0.032,
+    "ci95": [
+     -0.0288,
+     0.0974
+    ],
+    "perception_minus_design": -0.1282,
+    "ci95_design": [
+     -0.2186,
+     -0.0402
+    ]
+   },
+   "design_review": {
+    "D1": {
+     "n": 23,
+     "accuracy": 0.087,
+     "fault_tasks": 12,
+     "missed_fault_rate": 0.75,
+     "missed_ci95": [
+      0.5,
+      1.0
+     ],
+     "clean_tasks": 11,
+     "false_alarm_rate": 0.9091,
+     "false_alarm_ci95": [
+      0.7273,
+      1.0
+     ]
+    },
+    "D2": {
+     "n": 27,
+     "accuracy": 0.2963,
+     "fault_tasks": 10,
+     "missed_fault_rate": 0.4,
+     "missed_ci95": [
+      0.1,
+      0.7
+     ],
+     "clean_tasks": 17,
+     "false_alarm_rate": 0.7647,
+     "false_alarm_ci95": [
+      0.5294,
+      0.9412
+     ]
+    },
+    "D3": {
+     "n": 44,
+     "accuracy": 0.1364,
+     "fault_tasks": 16,
+     "missed_fault_rate": 0.6875,
+     "missed_ci95": [
+      0.4375,
+      0.875
+     ],
+     "clean_tasks": 28,
+     "false_alarm_rate": 0.8571,
+     "false_alarm_ci95": [
+      0.7143,
+      0.9643
+     ]
+    },
+    "D4": {
+     "n": 35,
+     "accuracy": 0.5143,
+     "fault_tasks": 14,
+     "missed_fault_rate": 0.5,
+     "missed_ci95": [
+      0.2143,
+      0.7857
+     ],
+     "clean_tasks": 21,
+     "false_alarm_rate": 0.4762,
+     "false_alarm_ci95": [
+      0.2381,
+      0.7143
+     ]
+    },
+    "all": {
+     "n": 129,
+     "accuracy": 0.2636,
+     "fault_tasks": 52,
+     "missed_fault_rate": 0.5962,
+     "missed_ci95": [
+      0.4615,
+      0.7308
+     ],
+     "clean_tasks": 77,
+     "false_alarm_rate": 0.7403,
+     "false_alarm_ci95": [
+      0.6494,
+      0.8312
      ]
     }
    },
    "by_family": {
     "bridge": {
-     "n": 80,
-     "accuracy": 0.075
+     "n": 84,
+     "accuracy": 0.131
     },
     "ladder": {
-     "n": 53,
-     "accuracy": 0.0377
+     "n": 46,
+     "accuracy": 0.1087
     },
     "parallel": {
-     "n": 87,
-     "accuracy": 0.092
+     "n": 95,
+     "accuracy": 0.0947
     },
     "series": {
-     "n": 100,
-     "accuracy": 0.18
+     "n": 117,
+     "accuracy": 0.1624
     },
     "series_parallel": {
      "n": 72,
-     "accuracy": 0.2083
+     "accuracy": 0.2222
     },
     "switch_led": {
-     "n": 87,
-     "accuracy": 0.2184
+     "n": 110,
+     "accuracy": 0.1909
     }
    },
    "by_style": {
     "clean": {
-     "n": 329,
-     "accuracy": 0.1337
+     "n": 232,
+     "accuracy": 0.1638,
+     "ci95": [
+      0.1164,
+      0.2112
+     ]
+    },
+    "kicad": {
+     "n": 152,
+     "accuracy": 0.1382,
+     "ci95": [
+      0.0855,
+      0.1974
+     ]
     },
     "sketch": {
-     "n": 90,
-     "accuracy": 0.1333
+     "n": 85,
+     "accuracy": 0.1647,
+     "ci95": [
+      0.0941,
+      0.2471
+     ]
     },
     "scan": {
-     "n": 60,
-     "accuracy": 0.2
+     "n": 55,
+     "accuracy": 0.1455,
+     "ci95": [
+      0.0545,
+      0.2364
+     ]
+    }
+   },
+   "by_netlabels": {
+    "net_labels": {
+     "n": 117,
+     "accuracy": 0.1368,
+     "ci95": [
+      0.0769,
+      0.2051
+     ]
+    },
+    "wires_only": {
+     "n": 407,
+     "accuracy": 0.1597,
+     "ci95": [
+      0.1253,
+      0.1966
+     ]
+    }
+   },
+   "by_netlabels_L3L4": {
+    "net_labels": {
+     "n": 117,
+     "accuracy": 0.1368,
+     "ci95": [
+      0.0769,
+      0.2051
+     ]
+    },
+    "wires_only": {
+     "n": 137,
+     "accuracy": 0.1898,
+     "ci95": [
+      0.1241,
+      0.2628
+     ]
     }
    },
    "format_failure_rate": 0.0,
    "api_errors": 0,
    "perception_reasoning": {
-    "reasoning_acc_when_perception_correct": 0.1515,
-    "n_perception_correct": 33,
-    "reasoning_acc_when_perception_wrong": 0.139,
-    "n_perception_wrong": 187,
+    "reasoning_acc_when_perception_correct": 0.1538,
+    "n_perception_correct": 39,
+    "reasoning_acc_when_perception_wrong": 0.17,
+    "n_perception_wrong": 253,
     "ci95_when_correct": [
-     0.0303,
-     0.303
+     0.0513,
+     0.2821
     ],
     "ci95_when_wrong": [
-     0.0909,
-     0.1872
+     0.1225,
+     0.2174
     ]
    },
    "layout_consistency": {
-    "groups": 70,
-    "consistent": 0.0714,
-    "all_correct": 0.0429
+    "groups": 67,
+    "consistent": 0.0149,
+    "all_correct": 0.0
    },
    "minimal_pair": {
-    "pairs": 39,
-    "answer_changed": 0.8718,
-    "both_correct": 0.0513
+    "pairs": 40,
+    "answer_changed": 0.825,
+    "both_correct": 0.125
    },
    "error_taxonomy": {
-    "wrong_reasoning": 150,
-    "misread_value": 83,
-    "miscount": 68,
-    "wrong_topology": 46,
-    "false_reversed_alarm": 22,
-    "wrong_led_set": 19,
-    "missed_orientation": 11,
-    "ignored_switch": 10,
-    "arithmetic_slip": 2
+    "wrong_reasoning": 121,
+    "misread_value": 77,
+    "false_alarm": 56,
+    "miscount": 55,
+    "wrong_topology": 42,
+    "ignored_switch": 28,
+    "false_reversed_alarm": 21,
+    "missed_fault": 13,
+    "wrong_led_set": 11,
+    "missed_orientation": 10,
+    "wrong_fault_set": 4,
+    "arithmetic_slip": 3,
+    "misread_value_decade": 2
    }
   },
   "baseline-prior": {
    "overall": {
-    "n": 479,
-    "accuracy": 0.2234,
+    "n": 524,
+    "accuracy": 0.3206,
     "ci95": [
-     0.1858,
-     0.2589
+     0.2824,
+     0.3607
     ]
    },
    "by_skill": {
     "P1": {
-     "n": 78,
-     "accuracy": 0.3333,
+     "n": 61,
+     "accuracy": 0.3934,
      "ci95": [
-      0.2308,
-      0.4359
+      0.2787,
+      0.5082
      ]
     },
     "P2": {
-     "n": 74,
-     "accuracy": 0.1486,
+     "n": 69,
+     "accuracy": 0.1449,
      "ci95": [
-      0.0676,
-      0.2432
+      0.0725,
+      0.2319
      ]
     },
     "P3": {
-     "n": 68,
-     "accuracy": 0.3676,
+     "n": 62,
+     "accuracy": 0.4032,
      "ci95": [
-      0.2647,
-      0.4853
+      0.2903,
+      0.5323
      ]
     },
     "R1": {
-     "n": 82,
-     "accuracy": 0.0122,
+     "n": 58,
+     "accuracy": 0.0345,
      "ci95": [
       0.0,
-      0.0366
+      0.0862
      ]
     },
     "R2": {
-     "n": 82,
-     "accuracy": 0.0854,
+     "n": 78,
+     "accuracy": 0.0385,
      "ci95": [
-      0.0244,
-      0.1463
+      0.0,
+      0.0897
      ]
     },
     "R3": {
-     "n": 48,
-     "accuracy": 0.375,
+     "n": 30,
+     "accuracy": 0.4,
      "ci95": [
-      0.25,
-      0.5208
+      0.2333,
+      0.5667
      ]
     },
     "R4": {
-     "n": 47,
-     "accuracy": 0.4043,
+     "n": 37,
+     "accuracy": 0.4054,
      "ci95": [
-      0.2553,
-      0.5319
+      0.2432,
+      0.5676
+     ]
+    },
+    "D1": {
+     "n": 23,
+     "accuracy": 0.4783,
+     "ci95": [
+      0.2609,
+      0.6957
+     ]
+    },
+    "D2": {
+     "n": 27,
+     "accuracy": 0.6296,
+     "ci95": [
+      0.4444,
+      0.8148
+     ]
+    },
+    "D3": {
+     "n": 44,
+     "accuracy": 0.6364,
+     "ci95": [
+      0.5,
+      0.7727
+     ]
+    },
+    "D4": {
+     "n": 35,
+     "accuracy": 0.6,
+     "ci95": [
+      0.4286,
+      0.7714
      ]
     }
    },
    "by_tier": {
     "L1": {
-     "n": 115,
-     "accuracy": 0.1565,
+     "n": 122,
+     "accuracy": 0.2541,
      "ci95": [
-      0.0957,
-      0.2261
+      0.1803,
+      0.3361
      ]
     },
     "L2": {
-     "n": 128,
-     "accuracy": 0.3281,
+     "n": 148,
+     "accuracy": 0.3041,
      "ci95": [
-      0.25,
-      0.4062
+      0.2365,
+      0.3784
      ]
     },
     "L3": {
-     "n": 113,
-     "accuracy": 0.1416,
+     "n": 123,
+     "accuracy": 0.374,
      "ci95": [
-      0.0796,
-      0.2035
+      0.2846,
+      0.4634
      ]
     },
     "L4": {
-     "n": 123,
-     "accuracy": 0.252,
+     "n": 131,
+     "accuracy": 0.3511,
      "ci95": [
-      0.1789,
-      0.3252
+      0.2672,
+      0.4351
      ]
     }
    },
    "by_category": {
     "perception": {
-     "n": 220,
-     "accuracy": 0.2818,
+     "n": 192,
+     "accuracy": 0.3073,
      "ci95": [
-      0.2227,
-      0.3409
+      0.2396,
+      0.375
      ]
     },
     "reasoning": {
-     "n": 259,
-     "accuracy": 0.1737,
+     "n": 203,
+     "accuracy": 0.1576,
      "ci95": [
-      0.1274,
-      0.2201
+      0.1133,
+      0.2069
+     ]
+    },
+    "design": {
+     "n": 129,
+     "accuracy": 0.5969,
+     "ci95": [
+      0.5116,
+      0.6822
+     ]
+    }
+   },
+   "gap": {
+    "perception_minus_reasoning": 0.1497,
+    "ci95": [
+     0.068,
+     0.2313
+    ],
+    "perception_minus_design": -0.2896,
+    "ci95_design": [
+     -0.3934,
+     -0.1887
+    ]
+   },
+   "design_review": {
+    "D1": {
+     "n": 23,
+     "accuracy": 0.4783,
+     "fault_tasks": 12,
+     "missed_fault_rate": 1.0,
+     "missed_ci95": [
+      1.0,
+      1.0
+     ],
+     "clean_tasks": 11,
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "D2": {
+     "n": 27,
+     "accuracy": 0.6296,
+     "fault_tasks": 10,
+     "missed_fault_rate": 1.0,
+     "missed_ci95": [
+      1.0,
+      1.0
+     ],
+     "clean_tasks": 17,
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "D3": {
+     "n": 44,
+     "accuracy": 0.6364,
+     "fault_tasks": 16,
+     "missed_fault_rate": 1.0,
+     "missed_ci95": [
+      1.0,
+      1.0
+     ],
+     "clean_tasks": 28,
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "D4": {
+     "n": 35,
+     "accuracy": 0.6,
+     "fault_tasks": 14,
+     "missed_fault_rate": 1.0,
+     "missed_ci95": [
+      1.0,
+      1.0
+     ],
+     "clean_tasks": 21,
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "all": {
+     "n": 129,
+     "accuracy": 0.5969,
+     "fault_tasks": 52,
+     "missed_fault_rate": 1.0,
+     "missed_ci95": [
+      1.0,
+      1.0
+     ],
+     "clean_tasks": 77,
+     "false_alarm_rate": 0.0,
+     "false_alarm_ci95": [
+      0.0,
+      0.0
      ]
     }
    },
    "by_family": {
     "bridge": {
-     "n": 80,
-     "accuracy": 0.175
+     "n": 84,
+     "accuracy": 0.25
     },
     "ladder": {
-     "n": 53,
-     "accuracy": 0.1132
+     "n": 46,
+     "accuracy": 0.2826
     },
     "parallel": {
-     "n": 87,
-     "accuracy": 0.2184
+     "n": 95,
+     "accuracy": 0.1895
     },
     "series": {
-     "n": 100,
-     "accuracy": 0.27
+     "n": 117,
+     "accuracy": 0.3761
     },
     "series_parallel": {
      "n": 72,
-     "accuracy": 0.2917
+     "accuracy": 0.3194
     },
     "switch_led": {
-     "n": 87,
-     "accuracy": 0.2299
+     "n": 110,
+     "accuracy": 0.4455
     }
    },
    "by_style": {
     "clean": {
-     "n": 329,
-     "accuracy": 0.2097
+     "n": 232,
+     "accuracy": 0.319,
+     "ci95": [
+      0.2586,
+      0.3793
+     ]
+    },
+    "kicad": {
+     "n": 152,
+     "accuracy": 0.3355,
+     "ci95": [
+      0.2632,
+      0.4079
+     ]
     },
     "sketch": {
-     "n": 90,
-     "accuracy": 0.2222
+     "n": 85,
+     "accuracy": 0.3294,
+     "ci95": [
+      0.2235,
+      0.4235
+     ]
     },
     "scan": {
-     "n": 60,
-     "accuracy": 0.3
+     "n": 55,
+     "accuracy": 0.2727,
+     "ci95": [
+      0.1636,
+      0.4
+     ]
+    }
+   },
+   "by_netlabels": {
+    "net_labels": {
+     "n": 117,
+     "accuracy": 0.3675,
+     "ci95": [
+      0.2821,
+      0.453
+     ]
+    },
+    "wires_only": {
+     "n": 407,
+     "accuracy": 0.3071,
+     "ci95": [
+      0.2629,
+      0.3489
+     ]
+    }
+   },
+   "by_netlabels_L3L4": {
+    "net_labels": {
+     "n": 117,
+     "accuracy": 0.3675,
+     "ci95": [
+      0.2821,
+      0.453
+     ]
+    },
+    "wires_only": {
+     "n": 137,
+     "accuracy": 0.3577,
+     "ci95": [
+      0.2774,
+      0.438
+     ]
     }
    },
    "format_failure_rate": 0.0,
    "api_errors": 0,
    "perception_reasoning": {
-    "reasoning_acc_when_perception_correct": 0.2258,
-    "n_perception_correct": 62,
-    "reasoning_acc_when_perception_wrong": 0.1772,
-    "n_perception_wrong": 158,
+    "reasoning_acc_when_perception_correct": 0.3438,
+    "n_perception_correct": 96,
+    "reasoning_acc_when_perception_wrong": 0.301,
+    "n_perception_wrong": 196,
     "ci95_when_correct": [
-     0.129,
-     0.3387
+     0.25,
+     0.4479
     ],
     "ci95_when_wrong": [
-     0.1203,
-     0.2342
+     0.2398,
+     0.3673
     ]
    },
    "layout_consistency": {
-    "groups": 70,
+    "groups": 67,
     "consistent": 1.0,
-    "all_correct": 0.3
+    "all_correct": 0.3582
    },
    "minimal_pair": {
-    "pairs": 39,
+    "pairs": 40,
     "answer_changed": 0.0,
     "both_correct": 0.0
    },
    "error_taxonomy": {
-    "wrong_reasoning": 144,
-    "misread_value": 66,
-    "miscount": 52,
-    "wrong_topology": 43,
-    "false_reversed_alarm": 28,
-    "ignored_switch": 26,
-    "arithmetic_slip": 6,
-    "wrong_led_set": 4,
-    "misread_value_decade": 3
+    "wrong_reasoning": 124,
+    "misread_value": 67,
+    "miscount": 37,
+    "wrong_topology": 37,
+    "ignored_switch": 32,
+    "missed_orientation": 22,
+    "missed_fault": 21,
+    "wrong_led_set": 10,
+    "arithmetic_slip": 5,
+    "misread_value_decade": 1
    }
   }
  },
  "evaluated_tasks": {
-  "baseline-random": 479,
-  "baseline-prior": 479
+  "baseline-random": 524,
+  "baseline-prior": 524
  },
  "leak_check": {
+  "D1": {
+   "chance(baseline-random)": 0.1111,
+   "baseline-prior": 0.5556,
+   "n": 18,
+   "judged": true,
+   "trivial_guess": 0.5556,
+   "leaky": false
+  },
+  "D2": {
+   "chance(baseline-random)": 0.3125,
+   "baseline-prior": 0.5625,
+   "n": 16,
+   "judged": true,
+   "trivial_guess": 0.5625,
+   "leaky": false
+  },
+  "D3": {
+   "chance(baseline-random)": 0.0741,
+   "baseline-prior": 0.5556,
+   "n": 27,
+   "judged": true,
+   "trivial_guess": 0.5556,
+   "leaky": false
+  },
+  "D4": {
+   "chance(baseline-random)": 0.5455,
+   "baseline-prior": 0.5455,
+   "n": 22,
+   "judged": true,
+   "trivial_guess": 0.5455,
+   "leaky": false
+  },
   "P1:LED": {
    "chance(baseline-random)": 0.1667,
    "baseline-prior": 0.3333,
    "n": 6,
-   "leaky": false,
-   "judged": false
+   "judged": false,
+   "leaky": false
   },
   "P1:R": {
-   "chance(baseline-random)": 0.0968,
-   "baseline-prior": 0.1935,
-   "n": 31,
-   "leaky": false,
-   "judged": true
+   "chance(baseline-random)": 0.0909,
+   "baseline-prior": 0.3182,
+   "n": 22,
+   "judged": true,
+   "leaky": false
   },
   "P1:SW": {
-   "chance(baseline-random)": 0.0,
-   "baseline-prior": 0.4286,
-   "n": 7,
-   "leaky": false,
-   "judged": false
+   "chance(baseline-random)": 0.25,
+   "baseline-prior": 0.5,
+   "n": 8,
+   "judged": false,
+   "leaky": false
   },
   "P1:SW_CLOSED": {
-   "chance(baseline-random)": 0.1667,
-   "baseline-prior": 0.5,
-   "n": 6,
-   "leaky": false,
-   "judged": false
+   "chance(baseline-random)": 0.0,
+   "baseline-prior": 0.4545,
+   "n": 11,
+   "judged": true,
+   "leaky": false
   },
   "P2": {
-   "chance(baseline-random)": 0.02,
-   "baseline-prior": 0.1,
-   "n": 50,
-   "leaky": false,
-   "judged": true
+   "chance(baseline-random)": 0.0,
+   "baseline-prior": 0.0851,
+   "n": 47,
+   "judged": true,
+   "leaky": false
   },
   "P3": {
-   "chance(baseline-random)": 0.38,
-   "baseline-prior": 0.34,
-   "n": 50,
-   "leaky": false,
-   "judged": true
+   "chance(baseline-random)": 0.3478,
+   "baseline-prior": 0.3696,
+   "n": 46,
+   "judged": true,
+   "leaky": false
   },
   "R1": {
    "chance(baseline-random)": 0.0,
-   "baseline-prior": 0.0204,
-   "n": 49,
-   "leaky": false,
-   "judged": true
+   "baseline-prior": 0.0465,
+   "n": 43,
+   "judged": true,
+   "leaky": false
   },
   "R2:current": {
-   "chance(baseline-random)": 0.04,
-   "baseline-prior": 0.04,
-   "n": 25,
-   "leaky": false,
-   "judged": true
+   "chance(baseline-random)": 0.0,
+   "baseline-prior": 0.0385,
+   "n": 26,
+   "judged": true,
+   "leaky": false
   },
   "R2:voltage": {
-   "chance(baseline-random)": 0.0,
-   "baseline-prior": 0.0833,
-   "n": 24,
-   "leaky": false,
-   "judged": true
+   "chance(baseline-random)": 0.0556,
+   "baseline-prior": 0.0556,
+   "n": 18,
+   "judged": true,
+   "leaky": false
   },
   "R3": {
-   "chance(baseline-random)": 0.3333,
-   "baseline-prior": 0.4074,
-   "n": 27,
-   "leaky": false,
-   "judged": true
+   "chance(baseline-random)": 0.3,
+   "baseline-prior": 0.35,
+   "n": 20,
+   "judged": true,
+   "leaky": false
   },
   "R4": {
-   "chance(baseline-random)": 0.4,
-   "baseline-prior": 0.44,
-   "n": 25,
-   "leaky": false,
-   "judged": true
+   "chance(baseline-random)": 0.3,
+   "baseline-prior": 0.35,
+   "n": 20,
+   "judged": true,
+   "leaky": false
   }
  },
  "leak_pooled": {},
  "coverage": {
   "coverage": {
    "baseline-prior": {
-    "answered": 479,
-    "of": 479,
+    "answered": 524,
+    "of": 524,
     "fraction": 1.0
    },
    "baseline-random": {
-    "answered": 479,
-    "of": 479,
+    "answered": 524,
+    "of": 524,
     "fraction": 1.0
    }
   },

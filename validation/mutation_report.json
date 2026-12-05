@@ -1,94 +1,112 @@
 {
- "tasks": 479,
+ "tasks": 524,
  "answers": {
   "by_type": {
    "add_label": {
-    "caught": 77,
-    "total": 77
+    "caught": 124,
+    "total": 124
    },
    "div10_decade": {
-    "caught": 238,
-    "total": 238
+    "caught": 205,
+    "total": 205
    },
    "drop_label": {
-    "caught": 59,
-    "total": 59
+    "caught": 78,
+    "total": 78
    },
    "just_outside_tolerance": {
-    "caught": 238,
-    "total": 238
+    "caught": 205,
+    "total": 205
    },
    "minus_10pct": {
-    "caught": 238,
-    "total": 238
+    "caught": 205,
+    "total": 205
    },
    "minus_one": {
-    "caught": 78,
-    "total": 78
+    "caught": 61,
+    "total": 61
    },
    "none_instead": {
-    "caught": 59,
-    "total": 59
-   },
-   "plus_10pct": {
-    "caught": 238,
-    "total": 238
-   },
-   "plus_one": {
     "caught": 78,
     "total": 78
+   },
+   "plus_10pct": {
+    "caught": 205,
+    "total": 205
+   },
+   "plus_one": {
+    "caught": 61,
+    "total": 61
    },
    "swap_label": {
     "caught": 41,
     "total": 41
+   },
+   "wrong_enum_NO": {
+    "caught": 14,
+    "total": 14
+   },
+   "wrong_enum_YES": {
+    "caught": 21,
+    "total": 21
    },
    "wrong_enum_neither": {
     "caught": 43,
     "total": 43
    },
    "wrong_enum_parallel": {
-    "caught": 50,
-    "total": 50
+    "caught": 44,
+    "total": 44
    },
    "wrong_enum_series": {
-    "caught": 43,
-    "total": 43
+    "caught": 37,
+    "total": 37
    },
    "x10_decade": {
-    "caught": 238,
-    "total": 238
+    "caught": 205,
+    "total": 205
    }
   },
-  "caught": 1718,
-  "total": 1718,
+  "caught": 1627,
+  "total": 1627,
   "misses": [],
   "positive_controls": {
-   "accepted": 1196,
-   "total": 1196
+   "accepted": 1253,
+   "total": 1253
   }
  },
  "images": {
   "images": 60,
   "by_type": {
+   "erase_net_label": {
+    "caught": 5,
+    "total": 5,
+    "localized_to_label": 5
+   },
    "erase_value_label": {
     "caught": 60,
     "total": 60,
     "localized_to_label": 60
    },
    "flip_switch_in_image_only": {
-    "caught": 24,
-    "total": 24,
+    "caught": 27,
+    "total": 27,
+    "localized_to_label": null
+   },
+   "net_labels_replaced_by_wires": {
+    "caught": 6,
+    "total": 6,
     "localized_to_label": null
    },
    "reverse_led_in_image_only": {
-    "caught": 21,
-    "total": 21,
+    "caught": 12,
+    "total": 12,
     "localized_to_label": null
    },
    "swap_two_value_labels": {
-    "caught": 56,
-    "total": 56,
-    "localized_to_label": 56
+    "caught": 54,
+    "total": 54,
+    "localized_to_label": 54
    },
    "wrong_value_label": {
     "caught": 60,
@@ -96,41 +114,89 @@
     "localized_to_label": 60
    }
   },
-  "caught": 221,
-  "total": 221,
+  "caught": 224,
+  "total": 224,
   "misses": []
  },
  "solver_bugs": {
   "parallel_pair_treated_as_series": {
-   "applicable": 72,
-   "affected": 72,
-   "caught": 72
+   "applicable": 44,
+   "affected": 44,
+   "caught": 44
   },
   "switch_states_inverted": {
-   "applicable": 121,
-   "affected": 121,
-   "caught": 121
+   "applicable": 116,
+   "crashed_buggy_solver": 20,
+   "affected": 111,
+   "caught": 111,
+   "no_effect": 5
   },
   "resistor_stamp_doubled_conductance": {
-   "applicable": 240,
-   "affected": 185,
-   "caught": 185,
-   "no_effect": 55
+   "applicable": 203,
+   "affected": 160,
+   "caught": 160,
+   "no_effect": 43
   },
   "led_forward_drop_1p8V_instead_of_2V": {
-   "applicable": 90,
-   "affected": 44,
-   "caught": 44,
-   "no_effect": 46
+   "applicable": 72,
+   "no_effect": 38,
+   "affected": 34,
+   "caught": 34
   }
  },
  "task_tampering": {
-  "clean_total": 479,
-  "clean_pass": 479,
-  "answer_tampered_total": 479,
-  "answer_tampered_caught": 479,
-  "netlist_tampered_total": 479,
-  "netlist_tampered_caught": 479
+  "clean_total": 524,
+  "clean_pass": 524,
+  "answer_tampered_total": 524,
+  "answer_tampered_caught": 524,
+  "netlist_tampered_total": 524,
+  "netlist_tampered_caught": 524
+ },
+ "design_bugs": {
+  "D1:any_resistor_counts_as_limiting": {
+   "applicable": 23,
+   "no_effect": 11,
+   "affected": 12,
+   "caught": 12
+  },
+  "D1:series_test_merges_3way_nodes": {
+   "applicable": 23,
+   "no_effect": 20,
+   "affected": 3,
+   "caught": 3
+  },
+  "D2:reverse_current_counted": {
+   "applicable": 27,
+   "no_effect": 27
+  },
+  "D2:threshold_compared_in_amps": {
+   "applicable": 27,
+   "no_effect": 17,
+   "affected": 10,
+   "caught": 10
+  },
+  "D3:power_as_I_times_R": {
+   "applicable": 44,
+   "affected": 27,
+   "caught": 27,
+   "no_effect": 17
+  },
+  "D3:unit_slip_mA_and_10x_rating": {
+   "applicable": 44,
+   "no_effect": 29,
+   "affected": 15,
+   "caught": 15
+  },
+  "D4:direct_switch_only": {
+   "applicable": 35,
+   "no_effect": 35
+  },
+  "D4:ignores_switch_positions": {
+   "applicable": 35,
+   "no_effect": 28,
+   "affected": 7,
+   "caught": 7
+  }
  },
  "all_caught": true
 }

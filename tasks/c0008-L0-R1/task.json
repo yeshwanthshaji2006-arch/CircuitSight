@@ -1,32 +1,32 @@
 {
- "answer": 502.1538462,
- "answer_display": "502.2",
+ "answer": 160.9035409,
+ "answer_display": "160.9",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0008",
  "counterfactuals": {
   "misread_value": [
-   554.3478261,
-   494.4462279,
-   655.4042553,
-   208.1632653,
-   1497.247706,
-   65.67404427
+   178.6324786,
+   158.2574308,
+   211.7392046,
+   66.34920635,
+   470.8110039,
+   21.22061192
   ]
  },
  "evidence": {
   "checked": 4,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
  "family": "parallel",
  "image": "image.png",
- "image_sha256": "1e75656dd53942069addba3a260ae2faf99a80875d77d2da134ecbb11e162814",
+ "image_sha256": "2ef62de3fd942484fcbf5ca0a5730d2e322fa62a541590f3f9e893f2f2f82f60",
  "image_size": [
   1024,
-  325
+  318
  ],
  "layout": {
   "mirror": false,
@@ -52,7 +52,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 120.0
+   "value": 39.0
   },
   {
    "closed": null,
@@ -60,7 +60,7 @@
    "n1": 2,
    "n2": 0,
    "name": "R2",
-   "value": 1800.0
+   "value": 560.0
   },
   {
    "closed": null,
@@ -68,10 +68,10 @@
    "n1": 1,
    "n2": 0,
    "name": "R3",
-   "value": 680.0
+   "value": 220.0
   }
  ],
- "perception_partner": "c0008-L0-P1",
+ "perception_partner": "c0008-L0-P3",
  "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
  "question_key": {
   "skill": "R1"
@@ -84,38 +84,45 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.009957107843,
-  "supply_current_B": 0.009957107843,
-  "supply_current_B_exact": "65/6528"
+  "resistor_power_W": {
+   "R1": 0.002717383731,
+   "R2": 0.03901884331,
+   "R3": 0.1136363636
+  },
+  "supply_current_A": 0.03107451814,
+  "supply_current_B": 0.03107451814,
+  "supply_current_B_exact": "819/26356"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 5.0
   },
+  "bypass": null,
   "circuit_id": "c0008",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "120R",
+    "label": "39R",
     "label_style": "rkm",
-    "value": 120
+    "value": 39
    },
    "R2": {
     "kind": "R",
-    "label": "1k8",
+    "label": "560R",
     "label_style": "rkm",
-    "value": 1800
+    "value": 560
    },
    "R3": {
     "kind": "R",
-    "label": "680R",
+    "label": "220R",
     "label_style": "rkm",
-    "value": 680
+    "value": 220
    }
   },
   "family": "parallel",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 3,
   "profile": "led",
   "tier": "L1",
@@ -143,10 +150,13 @@
   }
  },
  "style": {
-  "elem_len": 3.0,
-  "font": "DejaVu Sans Mono",
-  "fontsize": 14,
-  "lw": 2.5,
+  "elem_len": 3.5,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },

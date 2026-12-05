@@ -1,58 +1,106 @@
 {
  "seed": 42,
- "n_circuits_requested": 150,
- "seconds": 91.0,
- "tasks": 479,
+ "n_circuits_requested": 140,
+ "seconds": 84.0,
+ "tasks": 524,
  "by_skill": {
-  "P1": 78,
-  "P2": 74,
-  "P3": 68,
-  "R1": 82,
-  "R2": 82,
-  "R3": 48,
-  "R4": 47
+  "D1": 23,
+  "D2": 27,
+  "D3": 44,
+  "D4": 35,
+  "P1": 61,
+  "P2": 69,
+  "P3": 62,
+  "R1": 58,
+  "R2": 78,
+  "R3": 30,
+  "R4": 37
  },
  "by_tier": {
-  "L1": 115,
-  "L2": 128,
-  "L3": 113,
-  "L4": 123
+  "L1": 122,
+  "L2": 148,
+  "L3": 123,
+  "L4": 131
  },
  "by_family": {
-  "bridge": 80,
-  "ladder": 53,
-  "parallel": 87,
-  "series": 100,
+  "bridge": 84,
+  "ladder": 46,
+  "parallel": 95,
+  "series": 117,
   "series_parallel": 72,
-  "switch_led": 87
+  "switch_led": 110
  },
  "by_category": {
-  "perception": 220,
-  "reasoning": 259
+  "design": 129,
+  "perception": 192,
+  "reasoning": 203
  },
  "by_answer_type": {
-  "enum": 68,
-  "float": 238,
-  "int": 78,
-  "labelset": 95
+  "enum": 97,
+  "float": 205,
+  "int": 61,
+  "labelset": 161
  },
- "twin_groups": 70,
- "minimal_pair_groups": 39,
- "unique_images": 259,
+ "twin_groups": 67,
+ "minimal_pair_groups": 40,
+ "unique_images": 232,
+ "by_style": {
+  "clean": 232,
+  "kicad": 152,
+  "scan": 55,
+  "sketch": 85
+ },
+ "by_netlabels": {
+  "net_labels": 117,
+  "wires_only": 407
+ },
+ "design_balance": {
+  "D1": {
+   "no_fault": 11,
+   "fault": 12
+  },
+  "D2": {
+   "no_fault": 17,
+   "fault": 10
+  },
+  "D3": {
+   "no_fault": 28,
+   "fault": 16
+  },
+  "D4": {
+   "no_fault": 21,
+   "fault": 14
+  }
+ },
  "stats": {
-  "circuits_accepted": 150,
-  "circuits_attempted": 152,
-  "evidence_checked": 150,
-  "evidence_passed": 150,
-  "minimal_pair_not_found": 3,
-  "minimal_pairs": 39,
-  "mp_change_value": 23,
-  "mp_flip_switch": 7,
-  "mp_reverse_led": 9,
-  "reject_led_near_threshold": 2,
-  "solver_agree": 152,
-  "solver_pairs_checked": 152,
-  "twin_images": 70
+  "circuits_accepted": 140,
+  "circuits_attempted": 143,
+  "circuits_bare_led": 13,
+  "circuits_bypass_switch": 33,
+  "circuits_kicad": 36,
+  "circuits_netlabels": 34,
+  "circuits_shorted": 13,
+  "evidence_checked": 140,
+  "evidence_passed": 140,
+  "minimal_pair_not_found": 2,
+  "minimal_pairs": 40,
+  "mp_add_resistor": 1,
+  "mp_change_value": 15,
+  "mp_flip_switch": 11,
+  "mp_reverse_led": 13,
+  "mp_skill_D1": 1,
+  "mp_skill_D2": 3,
+  "mp_skill_D3": 3,
+  "mp_skill_D4": 5,
+  "mp_skill_R1": 9,
+  "mp_skill_R2": 6,
+  "mp_skill_R3": 6,
+  "mp_skill_R4": 7,
+  "reject_unrealistic_current": 3,
+  "shorted_attempted": 13,
+  "solver_agree": 130,
+  "solver_pairs_checked": 130,
+  "twin_images": 52
  },
  "solver_agreement_rate": 1.0,
  "solver_drop_rate": 0.0,

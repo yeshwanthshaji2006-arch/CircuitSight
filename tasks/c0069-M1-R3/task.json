@@ -1,0 +1,223 @@
+{
+ "answer": [
+  "D2"
+ ],
+ "answer_display": "D2",
+ "answer_type": "labelset",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0069",
+ "counterfactuals": {
+  "missed_orientation": [
+   [
+    "D1",
+    "D2"
+   ]
+  ]
+ },
+ "evidence": {
+  "checked": 6,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "parallel",
+ "image": "image.png",
+ "image_sha256": "f5526bd7c89f7cfe08f40612ef2a398f15b7e1287c264ab193a958be813e88c2",
+ "image_size": [
+  1024,
+  464
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0069-mp",
+ "minimal_pair_role": "variant",
+ "mutation": {
+  "target": "D1",
+  "to_reversed": true,
+  "type": "reverse_led"
+ },
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 47.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 0,
+   "n2": 2,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R2",
+   "value": 47.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 3,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R3",
+   "value": 56.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "With the switches exactly as drawn, which LEDs are lit? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
+ "question_key": {
+  "skill": "R3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R3",
+ "skill_name": "led_logic_state",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": false,
+   "D2": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": -4.999999765e-06,
+   "D2": 63.82978723
+  },
+  "resistor_power_W": {
+   "R1": 1.17499989e-15,
+   "R2": 0.1914893617,
+   "R3": 0.4464285714
+  },
+  "supply_current_A": 0.1531155065,
+  "supply_current_B": 0.1531155065,
+  "supply_current_B_exact": "403000032101/2632000123704"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "bypass": null,
+  "circuit_id": "c0069",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "47Ω",
+    "label_style": "kohm",
+    "value": 47
+   },
+   "R2": {
+    "kind": "R",
+    "label": "47Ω",
+    "label_style": "kohm",
+    "value": 47
+   },
+   "R3": {
+    "kind": "R",
+    "label": "56Ω",
+    "label_style": "kohm",
+    "value": 56
+   }
+  },
+  "family": "parallel",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 5,
+  "profile": "led",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "D1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "c": [
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "D2",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "n": "R3",
+     "t": "L"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 1.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0069-M1-R3",
+ "tier": "L2",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": [
+  "D1",
+  "D2"
+ ],
+ "variant": "M1"
+}

@@ -1,6 +1,6 @@
 {
- "answer": 0,
- "answer_display": "0",
+ "answer": 1,
+ "answer_display": "1",
  "answer_type": "int",
  "category": "perception",
  "choices": null,
@@ -8,16 +8,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 1,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 13.333333333333334,
   "problems": [],
   "visible": true
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "fa7fa5fdb848da7f14acc376afb5ca3b248e84b88d1c304629fb27816b246926",
+ "image_sha256": "3d3d4aa0315d7c533ac2880011dbc268bd9acc14e7cdeec8598d4ae8088ad848",
  "image_size": [
   1024,
-  313
+  308
  ],
  "layout": {
   "mirror": false,
@@ -37,53 +37,53 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 9.0
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R3",
+   "value": 82.0
   },
   {
    "closed": null,
    "kind": "DIODE",
-   "n1": 2,
-   "n2": 1,
+   "n1": 4,
+   "n2": 3,
    "name": "D1",
    "value": 0.7
   },
   {
-   "closed": null,
-   "kind": "LED",
-   "n1": 2,
-   "n2": 3,
-   "name": "D2",
-   "value": 2.0
-  },
-  {
-   "closed": false,
+   "closed": true,
    "kind": "SW",
-   "n1": 3,
-   "n2": 4,
+   "n1": 4,
+   "n2": 5,
    "name": "S1",
    "value": 0.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 4,
-   "n2": 5,
-   "name": "R2",
-   "value": 120.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
    "n1": 5,
    "n2": 0,
-   "name": "R1",
-   "value": 470.0
+   "name": "R2",
+   "value": 330.0
   }
  ],
  "perception_partner": null,
- "question": "How many switches in this schematic are drawn in the closed position? Answer with only an integer.",
+ "question": "How many switches are in this schematic? Answer with only an integer.",
  "question_key": {
-  "kind": "SW_CLOSED",
+  "kind": "SW",
   "skill": "P1"
  },
  "schema_version": "1.0",
@@ -93,19 +93,24 @@
  "solver_evidence": {
   "A_vs_B": "agree",
   "diode_on": {
-   "D1": false,
-   "D2": true
+   "D1": false
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 3.499998968e-09,
-  "supply_current_B": 3.499998968e-09,
-  "supply_current_B_exact": "1/285714370"
+  "resistor_power_W": {
+   "R1": 1.727998161e-14,
+   "R2": 4.751994944e-14,
+   "R3": 1.180798744e-14
+  },
+  "supply_current_A": 1.199999365e-08,
+  "supply_current_B": 1.199999362e-08,
+  "supply_current_B_exact": "3/250000133"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 9.0
+   "volts": 12.0
   },
+  "bypass": null,
   "circuit_id": "c0037",
   "components": {
    "D1": {
@@ -113,45 +118,39 @@
     "rev": true,
     "vf": 0.7
    },
-   "D2": {
-    "kind": "LED",
-    "rev": false,
-    "vf": 2.0
-   },
    "R1": {
-    "kind": "R",
-    "label": "470Ω",
-    "label_style": "kohm",
-    "value": 470
-   },
-   "R2": {
     "kind": "R",
     "label": "120Ω",
     "label_style": "kohm",
     "value": 120
    },
+   "R2": {
+    "kind": "R",
+    "label": "330Ω",
+    "label_style": "kohm",
+    "value": 330
+   },
+   "R3": {
+    "kind": "R",
+    "label": "82Ω",
+    "label_style": "kohm",
+    "value": 82
+   },
    "S1": {
-    "closed": false,
+    "closed": true,
     "kind": "SW"
    }
   },
   "family": "series",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 5,
   "profile": "led",
   "tier": "L2",
   "tree": {
    "c": [
     {
-     "n": "D1",
-     "t": "L"
-    },
-    {
      "n": "R1",
-     "t": "L"
-    },
-    {
-     "n": "S1",
      "t": "L"
     },
     {
@@ -159,7 +158,15 @@
      "t": "L"
     },
     {
-     "n": "D2",
+     "n": "D1",
+     "t": "L"
+    },
+    {
+     "n": "S1",
+     "t": "L"
+    },
+    {
+     "n": "R3",
      "t": "L"
     }
    ],
@@ -168,9 +175,12 @@
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Serif",
-  "fontsize": 14,
-  "lw": 2.0,
+  "font": "DejaVu Sans",
+  "fontsize": 12,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },

@@ -2,7 +2,7 @@ import json
 import os
 import random
 
-from circuitsight import factory, layouts, netlist as NL, questions as Q, solver_sympy
+from circuitsight import design as D, factory, layouts, netlist as NL, questions as Q, solver_sympy
 from circuitsight.render import render
 
 
@@ -46,6 +46,8 @@ def test_topology_graph_matches_tree_definition():
 def test_layout_twins_preserve_answers():
     for i in range(20):
         spec = NL.generate_spec(random.Random(f"tw-{i}"), ["L2", "L3", "L4"][i % 3], f"c{i:04d}")
+        if D.source_shorted_graph(NL.to_netlist(spec)):
+            continue  # shorted source: no finite solution to compare (covered in test_design.py)
         base = solver_sympy.solve(NL.to_netlist(spec))
         for lay in layouts.twin_layouts(spec["tree"], spec["circuit_id"], 2):
             net2 = NL.to_netlist({**spec, "tree": layouts.apply_layout(spec["tree"], lay)})

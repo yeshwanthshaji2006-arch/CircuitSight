@@ -1,0 +1,142 @@
+{
+ "answer": [],
+ "answer_display": "NONE",
+ "answer_type": "labelset",
+ "category": "design",
+ "choices": null,
+ "circuit_id": "c0132",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 3,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "d19640f3e8d5f0312176d3209c743bf45a5e14621126b81cb18ae129ae08ae10",
+ "image_size": [
+  1024,
+  306
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 0,
+   "n2": 2,
+   "name": "D1",
+   "value": 2.0
+  }
+ ],
+ "perception_partner": "c0132-L0-P2",
+ "question": "Design review: every LED needs its own current-limiting resistor, that is, a resistor wired in series with that LED alone so that it always carries exactly the same current as the LED. Ignore the switch positions. Which LEDs have no such resistor? Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
+ "question_key": {
+  "skill": "D1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "D1",
+ "skill_name": "led_missing_resistor",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": false
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": -1.19999988e-05
+  },
+  "resistor_power_W": {
+   "R1": 1.439999712e-14
+  },
+  "supply_current_A": 1.19999988e-08,
+  "supply_current_B": 1.19999988e-08,
+  "supply_current_B_exact": "3/250000025"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "bypass": null,
+  "circuit_id": "c0132",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "100Ω",
+    "label_style": "kohm",
+    "value": 100
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 2,
+  "profile": "led",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "D1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0132-L0-D1",
+ "tier": "L1",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": [
+  "D1"
+ ],
+ "variant": "L0"
+}

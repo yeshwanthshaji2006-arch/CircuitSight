@@ -7,6 +7,8 @@ A. Answer mutations      -> the answer checker must mark every corrupted answer 
 B. Image mutations       -> the image-vs-netlist consistency check must flag every altered image
 C. Solver bug injection  -> the Solver A vs Solver B agreement gate must fail
 D. Task-file tampering   -> offline re-derivation / spec-netlist consistency must flag the file
+E. Design-rule bugs      -> a bug injected into the primary derivation of a design-review rule (D1-D4)
+                            must be caught by the independent derivation
 """
 from __future__ import annotations
 
@@ -19,6 +21,8 @@ from collections import Counter, defaultdict
 
 from PIL import Image, ImageDraw
 
+from . import config as C
+from . import design as D
 from . import factory
 from . import layouts as LY
 from . import netlist as NL
@@ -28,7 +32,7 @@ from .checker import grade
 from .evidence import image_diff
 from .render import render
 from .solve import compare
-from .validate import load_tasks, read_png
+from .validate import load_tasks, read_png, rederive
 
 
 # ------------------------------------------------------------------ A. answers
@@ -140,6 +144,12 @@ def image_mutations(task, png):
         s2 = copy.deepcopy(spec)
         s2["components"][leds[0]]["rev"] = not s2["components"][leds[0]]["rev"]
         out.append(("reverse_led_in_image_only", render(s2, layout, style)[0], leds[0]))
+    nets = sorted({lab["owner"] for lab in meta["labels"] if lab["owner"].startswith("net:N")})
+    if nets:
+        out.append(("erase_net_label", erase_label(png, meta, nets[0]), nets[0]))
+    if style.get("netlabels"):
+        # same circuit drawn with plain wires instead of net labels: must not pass as the stored image
+        out.append(("net_labels_replaced_by_wires", render(spec, layout, {**style, "netlabels": False})[0], None))
     return out, meta
 
 
@@ -159,7 +169,8 @@ def run_image_mutations(tasks, tasks_dir, max_images):
             d = image_diff(fresh, bad_png, meta["labels"])
             if not d["consistent"]:
                 caught[name] += 1
-                if name in ("erase_value_label", "wrong_value_label", "swap_two_value_labels") and target in d["regions"]:
+                if name in ("erase_value_label", "wrong_value_label", "swap_two_value_labels", "erase_net_label") \
+                        and target in d["regions"]:
                     localized[name] += 1
             else:
                 misses.append((t["task_id"], name))
@@ -213,7 +224,8 @@ def bug_stamp_half(net):
 def run_solver_bugs(tasks):
     nets = {}
     for t in tasks:
-        nets[json.dumps(t["netlist"], sort_keys=True)] = t["netlist"]
+        if not D.source_shorted_graph(t["netlist"]):  # shorted sources have no solution to perturb
+            nets[json.dumps(t["netlist"], sort_keys=True)] = t["netlist"]
     out = {}
     bugs = {
         "parallel_pair_treated_as_series": lambda n: (bug_parallel_as_series(n), 1.0),
@@ -256,9 +268,8 @@ def spec_netlist_consistent(task):
 
 
 def answer_consistent(task):
-    sol = solver_sympy.solve(task["netlist"])
-    a = factory._round_answer(Q.answer_for(task["question_key"], task["spec"], task["netlist"], sol))
-    return factory.answers_equal(a, task["answer"])
+    answers, _ = rederive(task)
+    return all(factory.answers_equal(a, task["answer"]) for _m, a in answers)
 
 
 def run_task_tampering(tasks):
@@ -270,8 +281,11 @@ def run_task_tampering(tasks):
         # 1. tamper with the stored answer
         t1 = copy.deepcopy(t)
         a = t1["answer"]
-        t1["answer"] = (a * 1.1 + 1) if isinstance(a, (int, float)) else (
-            ["D9"] if isinstance(a, list) else ("neither" if a != "neither" else "series"))
+        if a in ("YES", "NO"):
+            t1["answer"] = "NO" if a == "YES" else "YES"
+        else:
+            t1["answer"] = (a * 1.1 + 1) if isinstance(a, (int, float)) else (
+                ["D9"] if isinstance(a, list) else ("neither" if a != "neither" else "series"))
         c["answer_tampered_total"] += 1
         c["answer_tampered_caught"] += not answer_consistent(t1)
         # 2. tamper with one resistor value in the netlist only
@@ -281,6 +295,91 @@ def run_task_tampering(tasks):
         c["netlist_tampered_total"] += 1
         c["netlist_tampered_caught"] += not spec_netlist_consistent(t2)
     return dict(c)
+
+
+# ------------------------------------------------------------------ E. design-rule bugs
+def _bug_d1_merge_3way(task, sol):
+    return D.unprotected_leds_graph(task["netlist"], max_degree=3)  # off-by-one in the series test
+
+
+def _bug_d1_any_resistor(task, sol):
+    has_r = any(e["kind"] == "R" for e in D.prune_dangling(task["netlist"]))
+    return [] if has_r else D.unprotected_leds_graph(task["netlist"])  # 'a resistor somewhere' protects all
+
+
+def _bug_d2_amps_vs_ma(task, sol):
+    return sorted((n for n, c in task["spec"]["components"].items()
+                   if c["kind"] == "LED" and sol["current"][n] > C.LED_MAX_MA), key=D._lab)  # 20 A, not 20 mA
+
+
+def _bug_d2_counts_reverse(task, sol):
+    return sorted((n for n, c in task["spec"]["components"].items()
+                   if c["kind"] == "LED" and abs(sol["current"][n]) > C.LED_MAX_MA / 1000), key=D._lab)
+
+
+def _bug_d3_forgot_square(task, sol):
+    return sorted((n for n, c in task["spec"]["components"].items()
+                   if c["kind"] == "R" and abs(sol["current"][n]) * c["value"] > C.R_MAX_W), key=D._lab)  # I*R
+
+
+def _bug_d3_milliamps(task, sol):
+    return sorted((n for n, c in task["spec"]["components"].items()
+                   if c["kind"] == "R" and (1000 * sol["current"][n]) ** 2 * c["value"] / 1e6 > C.R_MAX_W * 10),
+                  key=D._lab)  # unit slip: mA^2 * ohm / 1e6 against a 10x rating
+
+
+def _bug_d4_all_switches_closed(task, sol):
+    net = copy.deepcopy(task["netlist"])
+    for e in net:
+        if e["kind"] == "SW":
+            e["closed"] = True
+    return "YES" if D.source_shorted_graph(net) else "NO"  # ignores the drawn switch positions
+
+
+def _bug_d4_direct_only(task, sol):
+    direct = any(e["kind"] == "SW" and e["closed"] and {e["n1"], e["n2"]} == {0, 1} for e in task["netlist"])
+    return "YES" if direct else "NO"  # only looks for a switch straight across the battery
+
+
+DESIGN_BUGS = {
+    "D1": {"series_test_merges_3way_nodes": _bug_d1_merge_3way, "any_resistor_counts_as_limiting": _bug_d1_any_resistor},
+    "D2": {"threshold_compared_in_amps": _bug_d2_amps_vs_ma, "reverse_current_counted": _bug_d2_counts_reverse},
+    "D3": {"power_as_I_times_R": _bug_d3_forgot_square, "unit_slip_mA_and_10x_rating": _bug_d3_milliamps},
+    "D4": {"ignores_switch_positions": _bug_d4_all_switches_closed, "direct_switch_only": _bug_d4_direct_only},
+}
+
+
+def run_design_bugs(tasks):
+    """For each design-review task, swap the primary derivation for a buggy one. A bug that changes the
+    answer must be caught by disagreement with the independent derivation."""
+    out = {}
+    for t in tasks:
+        s = t["skill"]
+        if s not in DESIGN_BUGS:
+            continue
+        net, spec = t["netlist"], t["spec"]
+        shorted = D.source_shorted_graph(net)
+        sol_b = None if shorted else solver_sympy.solve(net)
+        sol_a = None if shorted else solver_mna.solve(net)
+        if shorted and s in ("D2", "D3"):
+            continue
+        correct = Q.answer_for(t["question_key"], spec, net, sol_b)
+        indep = Q.answer_for(t["question_key"], spec, net, sol_a, method="independent")
+        for name, bug in DESIGN_BUGS[s].items():
+            c = out.setdefault(f"{s}:{name}", Counter())
+            c["applicable"] += 1
+            try:
+                buggy = bug(t, sol_b)
+            except Exception:  # noqa: BLE001
+                c["affected"] += 1
+                c["caught"] += 1
+                continue
+            if buggy == correct:
+                c["no_effect"] += 1
+                continue
+            c["affected"] += 1
+            c["caught"] += buggy != indep
+    return {k: dict(v) for k, v in sorted(out.items())}
 
 
 # ------------------------------------------------------------------ report
@@ -296,17 +395,23 @@ def run(tasks_dir="tasks", out_dir="validation", max_images=60, log=print):
     for k, v in Cc.items():
         log(f"[C] {k}: caught {v.get('caught', 0)}/{v.get('affected', 0)} affected "
             f"(applicable {v.get('applicable', 0)}, no effect {v.get('no_effect', 0)})")
-    D = run_task_tampering(tasks)
-    log(f"[D] answer tampering caught {D['answer_tampered_caught']}/{D['answer_tampered_total']}; "
-        f"netlist tampering caught {D['netlist_tampered_caught']}/{D['netlist_tampered_total']}; "
-        f"clean tasks passing {D['clean_pass']}/{D['clean_total']}")
-    res = {"tasks": len(tasks), "answers": A, "images": B, "solver_bugs": Cc, "task_tampering": D}
+    Dt = run_task_tampering(tasks)
+    log(f"[D] answer tampering caught {Dt['answer_tampered_caught']}/{Dt['answer_tampered_total']}; "
+        f"netlist tampering caught {Dt['netlist_tampered_caught']}/{Dt['netlist_tampered_total']}; "
+        f"clean tasks passing {Dt['clean_pass']}/{Dt['clean_total']}")
+    E = run_design_bugs(tasks)
+    for k, v in E.items():
+        log(f"[E] {k}: caught {v.get('caught', 0)}/{v.get('affected', 0)} affected "
+            f"(applicable {v.get('applicable', 0)}, no effect {v.get('no_effect', 0)})")
+    res = {"tasks": len(tasks), "answers": A, "images": B, "solver_bugs": Cc, "task_tampering": Dt,
+           "design_bugs": E}
     res["all_caught"] = (A["caught"] == A["total"] and B["caught"] == B["total"]
                          and all(v.get("caught", 0) == v.get("affected", 0) for v in Cc.values())
-                         and D["answer_tampered_caught"] == D["answer_tampered_total"]
-                         and D["netlist_tampered_caught"] == D["netlist_tampered_total"]
+                         and all(v.get("caught", 0) == v.get("affected", 0) for v in E.values())
+                         and Dt["answer_tampered_caught"] == Dt["answer_tampered_total"]
+                         and Dt["netlist_tampered_caught"] == Dt["netlist_tampered_total"]
                          and A["positive_controls"]["accepted"] == A["positive_controls"]["total"]
-                         and D["clean_pass"] == D["clean_total"])
+                         and Dt["clean_pass"] == Dt["clean_total"])
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "mutation_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(res, f, indent=1, default=str)
@@ -316,7 +421,7 @@ def run(tasks_dir="tasks", out_dir="validation", max_images=60, log=print):
 
 
 def write_md(r, path):
-    A, B, Cc, D = r["answers"], r["images"], r["solver_bugs"], r["task_tampering"]
+    A, B, Cc, Dt = r["answers"], r["images"], r["solver_bugs"], r["task_tampering"]
     pct = lambda a, b: f"{a}/{b} ({(a / b if b else 0):.0%})"  # noqa: E731
     L = ["# Mutation testing report", "",
          f"Task set: {r['tasks']} tasks. Verdict: **{'every mutation caught' if r['all_caught'] else 'SOME MUTATIONS MISSED'}**.",
@@ -347,10 +452,20 @@ def write_md(r, path):
                  f"{pct(v.get('caught', 0), v.get('affected', 0))} | {v.get('no_effect', 0)} |")
     L += ["", "## D. Tampered task files", "",
           "| Tampering | Caught |", "|---|---|",
-          f"| Stored answer changed | {pct(D['answer_tampered_caught'], D['answer_tampered_total'])} (offline re-derivation) |",
-          f"| One resistor value changed in the netlist only | {pct(D['netlist_tampered_caught'], D['netlist_tampered_total'])} "
+          f"| Stored answer changed | {pct(Dt['answer_tampered_caught'], Dt['answer_tampered_total'])} (offline re-derivation) |",
+          f"| One resistor value changed in the netlist only | {pct(Dt['netlist_tampered_caught'], Dt['netlist_tampered_total'])} "
           f"(spec-netlist consistency) |",
-          f"| Untouched tasks passing both checks (no false alarms) | {pct(D['clean_pass'], D['clean_total'])} |", ""]
+          f"| Untouched tasks passing both checks (no false alarms) | {pct(Dt['clean_pass'], Dt['clean_total'])} |", "",
+          "## E. Bugs injected into the design-review rules vs the independent derivation", "",
+          "Each design-review answer is derived twice by separately written code (D1/D4: wiring graph vs "
+          "structure tree; D2/D3: rule on Solver B vs a re-implementation on Solver A). Here the primary "
+          "derivation is replaced by a plausible buggy version; every bug that changes an answer must be "
+          "caught by disagreement with the independent derivation.", "",
+          "| Skill: injected bug | Applicable tasks | Changed the answer | Caught | No effect |", "|---|---|---|---|---|"]
+    for k, v in r["design_bugs"].items():
+        L.append(f"| {k} | {v.get('applicable', 0)} | {v.get('affected', 0)} | "
+                 f"{pct(v.get('caught', 0), v.get('affected', 0))} | {v.get('no_effect', 0)} |")
+    L.append("")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L))
 

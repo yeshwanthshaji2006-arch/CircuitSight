@@ -1,44 +1,26 @@
 {
- "answer": 0.01998703965,
- "answer_display": "0.01999",
+ "answer": 0.0,
+ "answer_display": "0",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0015",
  "counterfactuals": {
   "misread_value": [
-   0.002103051417,
-   0.1335878773,
-   0.01998703965,
-   0.1264908658,
-   0.002121792822,
-   0.002021090394,
-   0.1799395512,
-   0.0194865581,
-   0.02004076232,
-   0.01998695485,
-   0.01998705278,
-   0.01998691337,
-   0.01998799623,
-   0.01998693674,
-   0.0199877859,
-   0.01998703076,
-   0.01998704082,
-   0.01998703963,
-   0.01998703983
+   0.0
   ]
  },
  "evidence": {
   "checked": 12,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 14.444444444444445,
   "problems": [],
   "visible": true
  },
  "family": "ladder",
  "image": "image.png",
- "image_sha256": "9fc7298bb9235b06a28a980036859cd461b38e1b2c0ef189b38641f8aa69259e",
+ "image_sha256": "8bb653f56b4e473db52451cd23072b6ba5cc60a614e37443dd6cdcd2d2874e95",
  "image_size": [
-  1441,
+  1430,
   697
  ],
  "layout": {
@@ -57,7 +39,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 12.0
+   "value": 9.0
   },
   {
    "closed": null,
@@ -65,7 +47,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 5600.0
+   "value": 390.0
   },
   {
    "closed": null,
@@ -73,7 +55,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R2",
-   "value": 39000.0
+   "value": 3900.0
   },
   {
    "closed": null,
@@ -81,7 +63,7 @@
    "n1": 2,
    "n2": 0,
    "name": "R3",
-   "value": 330.0
+   "value": 22.0
   },
   {
    "closed": null,
@@ -89,7 +71,7 @@
    "n1": 2,
    "n2": 4,
    "name": "R4",
-   "value": 33000.0
+   "value": 68.0
   },
   {
    "closed": null,
@@ -97,7 +79,7 @@
    "n1": 4,
    "n2": 0,
    "name": "R5",
-   "value": 100.0
+   "value": 390.0
   },
   {
    "closed": null,
@@ -105,7 +87,7 @@
    "n1": 4,
    "n2": 5,
    "name": "R6",
-   "value": 1200.0
+   "value": 820.0
   },
   {
    "closed": null,
@@ -113,7 +95,7 @@
    "n1": 5,
    "n2": 0,
    "name": "R7",
-   "value": 39000.0
+   "value": 470.0
   },
   {
    "closed": null,
@@ -121,7 +103,7 @@
    "n1": 5,
    "n2": 6,
    "name": "R8",
-   "value": 47000.0
+   "value": 47.0
   },
   {
    "closed": null,
@@ -129,7 +111,7 @@
    "n1": 6,
    "n2": 0,
    "name": "R9",
-   "value": 560.0
+   "value": 39.0
   },
   {
    "closed": null,
@@ -145,15 +127,15 @@
    "n1": 7,
    "n2": 0,
    "name": "R11",
-   "value": 27000.0
+   "value": 390.0
   }
  ],
- "perception_partner": "c0015-L0-P1",
- "question": "With the switches exactly as drawn, what is the magnitude of the current through R4, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
+ "perception_partner": "c0015-L0-P3",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R2, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
  "question_key": {
   "quantity": "current",
   "skill": "R2",
-  "target": "R4"
+  "target": "R2"
  },
  "schema_version": "1.0",
  "seed": 42,
@@ -163,87 +145,102 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.002024721033,
-  "supply_current_B": 0.002024721033,
-  "supply_current_B_exact": "764105796213/377388185298125"
+  "resistor_power_W": {
+   "R1": 0.1873199688,
+   "R10": 1.03478956e-07,
+   "R11": 1.222933117e-07,
+   "R2": 0.0,
+   "R3": 0.009319061981,
+   "R4": 0.0001211057483,
+   "R5": 0.0003360895064,
+   "R6": 0.0001353081342,
+   "R7": 1.782839628e-06,
+   "R8": 5.582005942e-06,
+   "R9": 4.168103404e-06
+  },
+  "supply_current_A": 0.02191592144,
+  "supply_current_B": 0.02191592144,
+  "supply_current_B_exact": "172760715/7882886216"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 12.0
+   "volts": 9.0
   },
+  "bypass": null,
   "circuit_id": "c0015",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "5k6",
+    "label": "390R",
     "label_style": "rkm",
-    "value": 5600
+    "value": 390
    },
    "R10": {
     "kind": "R",
-    "label": "330 Ω",
-    "label_style": "plain",
+    "label": "330R",
+    "label_style": "rkm",
     "value": 330
    },
    "R11": {
     "kind": "R",
-    "label": "27k",
+    "label": "390R",
     "label_style": "rkm",
-    "value": 27000
+    "value": 390
    },
    "R2": {
     "kind": "R",
-    "label": "39k",
-    "label_style": "rkm",
+    "label": "3900 Ω",
+    "label_style": "plain",
     "stub": true,
-    "value": 39000
+    "value": 3900
    },
    "R3": {
     "kind": "R",
-    "label": "330 Ω",
-    "label_style": "plain",
-    "value": 330
+    "label": "22R",
+    "label_style": "rkm",
+    "value": 22
    },
    "R4": {
     "kind": "R",
-    "label": "33k",
-    "label_style": "rkm",
-    "value": 33000
+    "label": "68Ω",
+    "label_style": "kohm",
+    "value": 68
    },
    "R5": {
     "kind": "R",
-    "label": "100Ω",
+    "label": "390Ω",
     "label_style": "kohm",
-    "value": 100
+    "value": 390
    },
    "R6": {
     "kind": "R",
-    "label": "1.2kΩ",
+    "label": "820Ω",
     "label_style": "kohm",
-    "value": 1200
+    "value": 820
    },
    "R7": {
     "kind": "R",
-    "label": "39kΩ",
-    "label_style": "kohm",
-    "value": 39000
+    "label": "470R",
+    "label_style": "rkm",
+    "value": 470
    },
    "R8": {
     "kind": "R",
-    "label": "47k",
-    "label_style": "rkm",
-    "value": 47000
+    "label": "47 Ω",
+    "label_style": "plain",
+    "value": 47
    },
    "R9": {
     "kind": "R",
-    "label": "560 Ω",
+    "label": "39 Ω",
     "label_style": "plain",
-    "value": 560
+    "value": 39
    }
   },
   "family": "ladder",
   "has_distractor": true,
+  "low_ohm": true,
   "n_components": 11,
   "profile": "resistive",
   "tier": "L4",
@@ -339,9 +336,12 @@
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Serif",
-  "fontsize": 14,
-  "lw": 1.5,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": false,
   "sketch": false
  },
@@ -351,7 +351,7 @@
   "abs": 0.01,
   "rel": 0.02
  },
- "twin_group": "c0015-R2",
+ "twin_group": null,
  "unit": "mA",
  "valid_labels": null,
  "variant": "L0"

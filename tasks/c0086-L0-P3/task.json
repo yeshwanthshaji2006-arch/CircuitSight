@@ -12,16 +12,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 2,
-  "min_font_px": 14.444444444444445,
+  "min_font_px": 15.555555555555555,
   "problems": [],
   "visible": true
  },
  "family": "ladder",
  "image": "image.png",
- "image_sha256": "8d01b0bce5d7e1cbd2a6ce55e1718edf801ba11763bce4dea4c17c5da7e2a5fc",
+ "image_sha256": "529f9d99c09d8a6b05c984d18a7087e016c2e6ff57675592a7a1da46c9a4650e",
  "image_size": [
   1024,
-  518
+  521
  ],
  "layout": {
   "mirror": false,
@@ -47,7 +47,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 3900.0
+   "value": 22000.0
   },
   {
    "closed": null,
@@ -55,7 +55,7 @@
    "n1": 2,
    "n2": 0,
    "name": "R2",
-   "value": 220.0
+   "value": 4700.0
   },
   {
    "closed": null,
@@ -63,7 +63,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R3",
-   "value": 22000.0
+   "value": 390.0
   },
   {
    "closed": null,
@@ -71,7 +71,7 @@
    "n1": 3,
    "n2": 0,
    "name": "R4",
-   "value": 4700.0
+   "value": 6800.0
   },
   {
    "closed": null,
@@ -79,7 +79,7 @@
    "n1": 3,
    "n2": 4,
    "name": "R5",
-   "value": 390.0
+   "value": 3900.0
   },
   {
    "closed": null,
@@ -87,7 +87,7 @@
    "n1": 4,
    "n2": 0,
    "name": "R6",
-   "value": 6800.0
+   "value": 1200.0
   },
   {
    "closed": null,
@@ -95,7 +95,7 @@
    "n1": 4,
    "n2": 0,
    "name": "R7",
-   "value": 3900.0
+   "value": 6800.0
   }
  ],
  "perception_partner": null,
@@ -113,62 +113,73 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.002185535741,
-  "supply_current_B": 0.002185535741,
-  "supply_current_B_exact": "218666178/100051522325"
+  "resistor_power_W": {
+   "R1": 0.00311460941,
+   "R2": 0.0001109834481,
+   "R3": 1.932396938e-05,
+   "R4": 5.937664142e-05,
+   "R5": 6.505174377e-05,
+   "R6": 1.446150304e-05,
+   "R7": 2.552029948e-06
+  },
+  "supply_current_A": 0.0003762620829,
+  "supply_current_B": 0.0003762620829,
+  "supply_current_B_exact": "2094993/5567908900"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 9.0
   },
+  "bypass": null,
   "circuit_id": "c0086",
   "components": {
    "R1": {
-    "kind": "R",
-    "label": "3.9kΩ",
-    "label_style": "kohm",
-    "value": 3900
-   },
-   "R2": {
-    "kind": "R",
-    "label": "220R",
-    "label_style": "rkm",
-    "value": 220
-   },
-   "R3": {
     "kind": "R",
     "label": "22k",
     "label_style": "rkm",
     "value": 22000
    },
-   "R4": {
+   "R2": {
     "kind": "R",
     "label": "4k7",
     "label_style": "rkm",
     "value": 4700
    },
-   "R5": {
+   "R3": {
     "kind": "R",
-    "label": "390R",
-    "label_style": "rkm",
+    "label": "390 Ω",
+    "label_style": "plain",
     "value": 390
    },
-   "R6": {
+   "R4": {
     "kind": "R",
     "label": "6800 Ω",
     "label_style": "plain",
     "value": 6800
    },
+   "R5": {
+    "kind": "R",
+    "label": "3k9",
+    "label_style": "rkm",
+    "value": 3900
+   },
+   "R6": {
+    "kind": "R",
+    "label": "1.2kΩ",
+    "label_style": "kohm",
+    "value": 1200
+   },
    "R7": {
     "kind": "R",
-    "label": "3900 Ω",
-    "label_style": "plain",
-    "value": 3900
+    "label": "6.8kΩ",
+    "label_style": "kohm",
+    "value": 6800
    }
   },
   "family": "ladder",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 7,
   "profile": "resistive",
   "tier": "L3",
@@ -234,9 +245,12 @@
  "style": {
   "elem_len": 3.0,
   "font": "DejaVu Sans Mono",
-  "fontsize": 13,
+  "fontsize": 14,
+  "kicad": false,
   "lw": 1.5,
-  "scan": true,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
   "sketch": false
  },
  "task_id": "c0086-L0-P3",

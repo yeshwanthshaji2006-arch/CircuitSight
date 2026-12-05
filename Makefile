@@ -1,14 +1,14 @@
 # CircuitSight - one command per pipeline stage.
 # Windows without make: run the same `python -m circuitsight ...` lines shown below.
 PY   ?= python
-N    ?= 150
+N    ?= 140
 SEED ?= 42
 LIMIT ?= 0
 
 .PHONY: help all generate validate mutate evaluate leakcheck report samples demo smoke test clean
 
 help:
-	@echo "make generate  N=150 SEED=42   build tasks/ (images, questions, verified answers)"
+	@echo "make generate  N=140 SEED=42   build tasks/ (images, questions, verified answers)"
 	@echo "make validate                  schema, determinism, consistency, solver study -> validation/"
 	@echo "make mutate                    mutation tests -> validation/mutation_report.md"
 	@echo "make evaluate  [LIMIT=30]      query every model with a key set (cached) -> results/raw/"

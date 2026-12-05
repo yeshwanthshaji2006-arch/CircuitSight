@@ -1,0 +1,216 @@
+{
+ "answer": [
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "answer_display": "R1, R2, R3",
+ "answer_type": "labelset",
+ "category": "design",
+ "choices": null,
+ "circuit_id": "c0097",
+ "counterfactuals": {
+  "ignored_switch": [
+   [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   [
+    "R1",
+    "R2"
+   ]
+  ],
+  "misread_value": [
+   [
+    "R2",
+    "R3"
+   ],
+   [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   [
+    "R1",
+    "R3"
+   ],
+   [
+    "R1",
+    "R2"
+   ]
+  ]
+ },
+ "evidence": {
+  "checked": 5,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "parallel",
+ "image": "image.png",
+ "image_sha256": "1db867f13250d30c5d6fd22ef5a7c2a3c965a6846d5ed38dbb1eccbb9578975e",
+ "image_size": [
+  1024,
+  416
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R1",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R2",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R3",
+   "value": 56.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": "c0097-L0-P2",
+ "question": "Design review: every resistor is rated 0.25 W. With the switches exactly as drawn, which resistors dissipate more than 0.25 W? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only the resistor labels separated by commas (for example: R1, R4), or NONE if there are none.",
+ "question_key": {
+  "skill": "D3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "D3",
+ "skill_name": "resistor_overpower",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.675,
+   "R2": 0.81,
+   "R3": 1.446428571
+  },
+  "supply_current_A": 0.3257142857,
+  "supply_current_B": 0.3257142857,
+  "supply_current_B_exact": "57/175"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": null,
+  "circuit_id": "c0097",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "120Ω",
+    "label_style": "kohm",
+    "value": 120
+   },
+   "R2": {
+    "kind": "R",
+    "label": "100Ω",
+    "label_style": "kohm",
+    "value": 100
+   },
+   "R3": {
+    "kind": "R",
+    "label": "56Ω",
+    "label_style": "kohm",
+    "value": 56
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "parallel",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 4,
+  "profile": "led",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "S1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0097-L0-D3",
+ "tier": "L2",
+ "tolerance": null,
+ "twin_group": "c0097-D3",
+ "unit": null,
+ "valid_labels": [
+  "R1",
+  "R2",
+  "R3"
+ ],
+ "variant": "L0"
+}

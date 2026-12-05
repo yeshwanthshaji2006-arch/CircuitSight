@@ -2,13 +2,14 @@
 
 ## 1. Team & problem statement
 - Team: [names, college, roles]
-- **Problem:** AI assistants are used to explain, grade and review electronic schematics, but nobody measures whether they actually *read* the drawing. A misread value, a reversed LED or a missed open switch causes burned parts, failed boards and wrong grades.
+- **Pitch:** *Before you build a circuit an AI reviewed, CircuitSight tells you whether that AI can actually read the schematic.*
+- **Problem:** AI assistants are used to explain, grade and review electronic schematics. Existing circuit benchmarks are fixed, mostly hand-collected sets; they cannot tell you, on fresh unseen drawings with proven answers, whether a model reads the drawing or guesses. A misread value, a reversed LED or a missed short causes burned parts, failed boards and wrong grades.
 
 ## 2. Idea
-**CircuitSight** is a seeded factory that draws realistic circuit schematics, asks engineering questions about them, and proves every answer with two independent circuit solvers. It then measures where vision models fail: *seeing* the circuit or *reasoning* about it.
+**CircuitSight** is a seeded factory that draws realistic circuit schematics, asks engineering questions about them, and proves every answer with two independent circuit solvers. It then measures where vision models fail: *seeing* the circuit, *reasoning* about it, or *reviewing* it for design faults (missed faults vs false alarms).
 
 ## 3. Opportunity / USP
-- No public Track 2 repo targets circuit schematics (most do charts, maps, floor plans, dashboards).
+- Compared with circuit benchmarks such as AMSbench, ElectroVizQA, OmniSch and MMCircuitEval (fixed, mostly hand-collected sets): a **generator** with unlimited seeded circuits, physics-proven answers, controlled variation and no contamination risk (a new seed is a test set no model has seen).
 - **Proven answers:** exact rational solver + independent numpy MNA solver must agree; ngspice confirms in Docker.
 - **Three evaluation ideas combined:** perception→reasoning split on the same image; layout-invariance twins; minimal pairs (one switch, value or LED flipped).
 - **Solver-backed error taxonomy:** each wrong answer is matched against counterfactual circuits ("ignored the switch", "read 4k7 as 47k").
@@ -16,8 +17,8 @@
 
 ## 4. Features
 - 6 topology families (series, parallel, series-parallel, ladder, Wheatstone bridge, switch-LED), 4 difficulty tiers (2-12 parts) plus distractor parts
-- 7 skills: count, read value, series/parallel, equivalent resistance, current/voltage, which LEDs are lit, which LED is backwards
-- Variation: E12 values in 3 notations (`4.7kΩ`, `4k7`, `4700 Ω`), 3 fonts, line widths, hand-drawn and photocopy styles, mirrored and reordered layouts
+- 11 skills: count, read value, series/parallel, equivalent resistance, current/voltage, which LEDs are lit, which LED is backwards, plus design review: LED without its own resistor, LED over 20 mA, resistor over 0.25 W, short across the battery
+- Variation: E12 values in 3 notations (`4.7kΩ`, `4k7`, `4700 Ω`), 3 fonts, line widths, hand-drawn, photocopy and KiCad-like styles, net labels (VCC / GND / N1), mirrored and reordered layouts
 - Evidence gate: every label a question needs is visible (pixel-checked), with OCR re-read
 - One command reproduces everything; cached model answers make the report reproducible without keys
 
@@ -36,11 +37,11 @@ flowchart LR
     N -.-> C[ngspice]
     A & B --> AG{agree?} -->|yes| R[renderer schemdraw] --> EV{labels visible?} --> Q[questions + twins + pairs]
     Q --> T[(tasks)] --> V[validate + mutate]
-    T --> E[evaluate: GPT, Gemini, Claude, Qwen-VL + cache] --> RP[report]
+    T --> E[evaluate: Gemini Flash, Groq Llama 4 / Qwen + cache] --> RP[report]
 ```
 
 ## 8. Technologies
-Python 3.12, schemdraw, matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytest, ngspice, tesseract OCR, Docker. Models: OpenAI GPT, Google Gemini, Anthropic Claude, Qwen3-VL (OpenRouter). Built with the Claude Code coding agent.
+Python 3.12, schemdraw, matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytest, ngspice, tesseract OCR, Docker. Models (free tiers): Google Gemini Flash; Llama 4 and Qwen vision models on Groq. OpenAI / Anthropic / OpenRouter optional. Built with the Claude Code coding agent.
 
 ## 9. Cost
 - All tools are open source (MIT/BSD/Apache).

@@ -1,6 +1,6 @@
 {
- "answer": 1000,
- "answer_display": "1000",
+ "answer": 180,
+ "answer_display": "180",
  "answer_type": "float",
  "category": "perception",
  "choices": null,
@@ -8,16 +8,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 1,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 13.333333333333334,
   "problems": [],
   "visible": true
  },
  "family": "bridge",
  "image": "image.png",
- "image_sha256": "eff66f266e8d53030e5b4e49ec3f51435523c631a185d2616a91fa0cd95c56a1",
+ "image_sha256": "fa6a34617debc35cfd4ed79edd2c7ad67b8d9a9358fd77a2e03446f61fc3baaf",
  "image_size": [
-  1162,
-  447
+  1339,
+  410
  ],
  "layout": {
   "mirror": false,
@@ -35,7 +35,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 6.0
+   "value": 9.0
   },
   {
    "closed": null,
@@ -43,7 +43,7 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 680.0
+   "value": 180.0
   },
   {
    "closed": null,
@@ -51,7 +51,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R2",
-   "value": 18000.0
+   "value": 820.0
   },
   {
    "closed": null,
@@ -59,62 +59,62 @@
    "n1": 3,
    "n2": 4,
    "name": "R3",
-   "value": 39000.0
+   "value": 6800.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 3,
-   "n2": 6,
+   "n2": 5,
    "name": "R4",
-   "value": 4700.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 3,
-   "n2": 7,
-   "name": "R5",
-   "value": 470.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 6,
-   "n2": 5,
-   "name": "R6",
-   "value": 1000.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 7,
-   "n2": 5,
-   "name": "R7",
-   "value": 3900.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 6,
-   "n2": 7,
-   "name": "R8",
-   "value": 1000.0
+   "value": 47.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 5,
+   "n2": 6,
+   "name": "R5",
+   "value": 68.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 7,
+   "name": "R6",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
    "n2": 0,
+   "name": "R7",
+   "value": 56.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 0,
+   "name": "R8",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
    "name": "R9",
-   "value": 22000.0
+   "value": 330.0
   }
  ],
  "perception_partner": null,
- "question": "What is the resistance of R6, in ohms? Answer with only a number in ohms (for example 4700), no units.",
+ "question": "What is the resistance of R1, in ohms? Answer with only a number in ohms (for example 4700), no units.",
  "question_key": {
   "skill": "P2",
-  "target": "R6"
+  "target": "R1"
  },
  "schema_version": "1.0",
  "seed": 42,
@@ -124,75 +124,88 @@
   "A_vs_B": "agree",
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.0001419820867,
-  "supply_current_B": 0.0001419820867,
-  "supply_current_B_exact": "106209/748045070"
+  "resistor_power_W": {
+   "R1": 0.01114498931,
+   "R2": 0.05077161795,
+   "R3": 0.0,
+   "R4": 0.002910080541,
+   "R5": 0.002474129716,
+   "R6": 0.0006072729266,
+   "R7": 0.002203632827,
+   "R8": 0.0006874950388,
+   "R9": 1.917752284e-05
+  },
+  "supply_current_A": 0.007868710648,
+  "supply_current_B": 0.007868710648,
+  "supply_current_B_exact": "202701/25760383"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 6.0
+   "volts": 9.0
   },
+  "bypass": null,
   "circuit_id": "c0103",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "680Ω",
-    "label_style": "kohm",
-    "value": 680
+    "label": "180R",
+    "label_style": "rkm",
+    "value": 180
    },
    "R2": {
     "kind": "R",
-    "label": "18k",
-    "label_style": "rkm",
-    "value": 18000
+    "label": "820Ω",
+    "label_style": "kohm",
+    "value": 820
    },
    "R3": {
     "kind": "R",
-    "label": "39k",
-    "label_style": "rkm",
+    "label": "6.8kΩ",
+    "label_style": "kohm",
     "stub": true,
-    "value": 39000
+    "value": 6800
    },
    "R4": {
     "kind": "R",
-    "label": "4.7kΩ",
-    "label_style": "kohm",
-    "value": 4700
+    "label": "47R",
+    "label_style": "rkm",
+    "value": 47
    },
    "R5": {
     "kind": "R",
-    "label": "470R",
-    "label_style": "rkm",
-    "value": 470
+    "label": "68 Ω",
+    "label_style": "plain",
+    "value": 68
    },
    "R6": {
     "kind": "R",
-    "label": "1kΩ",
+    "label": "180Ω",
     "label_style": "kohm",
-    "value": 1000
+    "value": 180
    },
    "R7": {
     "kind": "R",
-    "label": "3.9kΩ",
-    "label_style": "kohm",
-    "value": 3900
+    "label": "56 Ω",
+    "label_style": "plain",
+    "value": 56
    },
    "R8": {
     "kind": "R",
-    "label": "1k",
-    "label_style": "rkm",
-    "value": 1000
+    "label": "270Ω",
+    "label_style": "kohm",
+    "value": 270
    },
    "R9": {
     "kind": "R",
-    "label": "22000 Ω",
-    "label_style": "plain",
-    "value": 22000
+    "label": "330R",
+    "label_style": "rkm",
+    "value": 330
    }
   },
   "family": "bridge",
   "has_distractor": true,
+  "low_ohm": true,
   "n_components": 9,
   "profile": "resistive",
   "tier": "L4",
@@ -211,11 +224,11 @@
      "t": "X"
     },
     {
+     "n": "R4",
+     "t": "L"
+    },
+    {
      "c": [
-      {
-       "n": "R4",
-       "t": "L"
-      },
       {
        "n": "R5",
        "t": "L"
@@ -231,23 +244,26 @@
       {
        "n": "R8",
        "t": "L"
+      },
+      {
+       "n": "R9",
+       "t": "L"
       }
      ],
      "t": "B"
-    },
-    {
-     "n": "R9",
-     "t": "L"
     }
    ],
    "t": "S"
   }
  },
  "style": {
-  "elem_len": 3.0,
+  "elem_len": 3.5,
   "font": "DejaVu Serif",
   "fontsize": 14,
+  "kicad": false,
   "lw": 2.0,
+  "net_split": false,
+  "netlabels": true,
   "scan": false,
   "sketch": false
  },
@@ -257,7 +273,7 @@
   "abs": 1e-06,
   "rel": 0.0
  },
- "twin_group": null,
+ "twin_group": "c0103-P2",
  "unit": "ohm",
  "valid_labels": null,
  "variant": "L0"

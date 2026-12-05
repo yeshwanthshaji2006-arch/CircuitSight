@@ -1,0 +1,299 @@
+{
+ "answer": 10,
+ "answer_display": "10",
+ "answer_type": "int",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0023",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 10,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "ad5b5e7d7df33cb6b4b417a3bc60b4a662f30234842a5e18464dc7df080dc711",
+ "image_size": [
+  1412,
+  407
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 560.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 22000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R3",
+   "value": 330.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 5,
+   "name": "R4",
+   "value": 18000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R5",
+   "value": 3900.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R6",
+   "value": 8200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 8,
+   "name": "R7",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 0,
+   "name": "R8",
+   "value": 2200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 8,
+   "n2": 0,
+   "name": "R9",
+   "value": 22000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 8,
+   "name": "R10",
+   "value": 270.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "How many resistors are drawn in this schematic? Count every resistor symbol, including any that is not connected at both ends. Answer with only an integer.",
+ "question_key": {
+  "kind": "R",
+  "skill": "P1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P1",
+ "skill_name": "component_count",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 3.675501031e-05,
+   "R10": 1.282494903e-05,
+   "R2": 0.001443946834,
+   "R3": 0.0,
+   "R4": 0.001181411046,
+   "R5": 0.0002559723932,
+   "R6": 1.286378665e-06,
+   "R7": 1.068718243e-05,
+   "R8": 0.000116855626,
+   "R9": 1.45553562e-05
+  },
+  "supply_current_A": 0.0002561912313,
+  "supply_current_B": 0.0002561912313,
+  "supply_current_B_exact": "3173889/12388749545"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "bypass": null,
+  "circuit_id": "c0023",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "560Ω",
+    "label_style": "kohm",
+    "value": 560
+   },
+   "R10": {
+    "kind": "R",
+    "label": "270Ω",
+    "label_style": "kohm",
+    "value": 270
+   },
+   "R2": {
+    "kind": "R",
+    "label": "22k",
+    "label_style": "rkm",
+    "value": 22000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "330 Ω",
+    "label_style": "plain",
+    "stub": true,
+    "value": 330
+   },
+   "R4": {
+    "kind": "R",
+    "label": "18kΩ",
+    "label_style": "kohm",
+    "value": 18000
+   },
+   "R5": {
+    "kind": "R",
+    "label": "3k9",
+    "label_style": "rkm",
+    "value": 3900
+   },
+   "R6": {
+    "kind": "R",
+    "label": "8.2kΩ",
+    "label_style": "kohm",
+    "value": 8200
+   },
+   "R7": {
+    "kind": "R",
+    "label": "180 Ω",
+    "label_style": "plain",
+    "value": 180
+   },
+   "R8": {
+    "kind": "R",
+    "label": "2.2kΩ",
+    "label_style": "kohm",
+    "value": 2200
+   },
+   "R9": {
+    "kind": "R",
+    "label": "22000 Ω",
+    "label_style": "plain",
+    "value": 22000
+   }
+  },
+  "family": "bridge",
+  "has_distractor": true,
+  "low_ohm": false,
+  "n_components": 10,
+  "profile": "resistive",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "n": "R3",
+     "t": "X"
+    },
+    {
+     "n": "R4",
+     "t": "L"
+    },
+    {
+     "n": "R5",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R6",
+       "t": "L"
+      },
+      {
+       "n": "R7",
+       "t": "L"
+      },
+      {
+       "n": "R8",
+       "t": "L"
+      },
+      {
+       "n": "R9",
+       "t": "L"
+      },
+      {
+       "n": "R10",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": true,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0023-L0-P1",
+ "tier": "L4",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

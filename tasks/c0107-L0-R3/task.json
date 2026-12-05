@@ -1,8 +1,8 @@
 {
  "answer": [
-  "D1"
+  "D4"
  ],
- "answer_display": "D1",
+ "answer_display": "D4",
  "answer_type": "labelset",
  "category": "reasoning",
  "choices": null,
@@ -18,30 +18,30 @@
    [],
    [
     "D1",
-    "D2"
+    "D4"
    ],
    [
-    "D1",
-    "D3"
+    "D2",
+    "D4"
    ],
    [
-    "D1",
+    "D3",
     "D4"
    ]
   ]
  },
  "evidence": {
   "checked": 13,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 13.333333333333334,
   "problems": [],
   "visible": true
  },
  "family": "switch_led",
  "image": "image.png",
- "image_sha256": "446f4b1bef422433affabe50891c31997a2aaf025a942105b2240404553f66f6",
+ "image_sha256": "0b6e251e9fe2e3c33f2c766be01175110bfee6aede102615ba594df38bf5bee4",
  "image_size": [
   1024,
-  609
+  545
  ],
  "layout": {
   "mirror": false,
@@ -59,7 +59,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 9.0
+   "value": 5.0
   },
   {
    "closed": null,
@@ -75,10 +75,10 @@
    "n1": 2,
    "n2": 3,
    "name": "R1",
-   "value": 1200.0
+   "value": 68.0
   },
   {
-   "closed": true,
+   "closed": false,
    "kind": "SW",
    "n1": 3,
    "n2": 0,
@@ -86,44 +86,44 @@
    "value": 0.0
   },
   {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
-   "n2": 4,
-   "name": "R2",
-   "value": 150.0
-  },
-  {
    "closed": false,
    "kind": "SW",
-   "n1": 4,
-   "n2": 5,
+   "n1": 1,
+   "n2": 4,
    "name": "S2",
    "value": 0.0
   },
   {
    "closed": null,
    "kind": "LED",
-   "n1": 5,
-   "n2": 0,
+   "n1": 4,
+   "n2": 5,
    "name": "D2",
    "value": 2.0
   },
   {
-   "closed": false,
-   "kind": "SW",
-   "n1": 1,
-   "n2": 6,
-   "name": "S3",
-   "value": 0.0
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 0,
+   "name": "R2",
+   "value": 820.0
   },
   {
    "closed": null,
    "kind": "R",
+   "n1": 1,
+   "n2": 6,
+   "name": "R3",
+   "value": 47.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
    "n1": 6,
    "n2": 7,
-   "name": "R3",
-   "value": 560.0
+   "name": "S3",
+   "value": 0.0
   },
   {
    "closed": null,
@@ -134,12 +134,12 @@
    "value": 2.0
   },
   {
-   "closed": null,
-   "kind": "LED",
+   "closed": true,
+   "kind": "SW",
    "n1": 1,
    "n2": 8,
-   "name": "D4",
-   "value": 2.0
+   "name": "S4",
+   "value": 0.0
   },
   {
    "closed": null,
@@ -147,18 +147,18 @@
    "n1": 8,
    "n2": 9,
    "name": "R4",
-   "value": 220.0
+   "value": 68.0
   },
   {
-   "closed": false,
-   "kind": "SW",
+   "closed": null,
+   "kind": "LED",
    "n1": 9,
    "n2": 0,
-   "name": "S4",
-   "value": 0.0
+   "name": "D4",
+   "value": 2.0
   }
  ],
- "perception_partner": "c0107-L0-P3",
+ "perception_partner": "c0107-L0-P2",
  "question": "With the switches exactly as drawn, which LEDs are lit? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
  "question_key": {
   "skill": "R3"
@@ -176,15 +176,28 @@
    "D4": true
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.005833354333,
-  "supply_current_B": 0.005833354333,
-  "supply_current_B_exact": "14583399395869386254473/2500002325000600500046200"
+  "led_current_mA": {
+   "D1": 2.999999796e-06,
+   "D2": 2.99999754e-06,
+   "D3": 2.999999859e-06,
+   "D4": 44.11764706
+  },
+  "resistor_power_W": {
+   "R1": 6.119999168e-16,
+   "R2": 7.379987897e-15,
+   "R3": 4.229999602e-16,
+   "R4": 0.1323529412
+  },
+  "supply_current_A": 0.04411765606,
+  "supply_current_B": 0.04411765606,
+  "supply_current_B_exact": "20833357062504680333526051/472222663750046039779015340"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 9.0
+   "volts": 5.0
   },
+  "bypass": null,
   "circuit_id": "c0107",
   "components": {
    "D1": {
@@ -209,30 +222,30 @@
    },
    "R1": {
     "kind": "R",
-    "label": "1k2",
+    "label": "68R",
     "label_style": "rkm",
-    "value": 1200
+    "value": 68
    },
    "R2": {
     "kind": "R",
-    "label": "150 Ω",
-    "label_style": "plain",
-    "value": 150
+    "label": "820Ω",
+    "label_style": "kohm",
+    "value": 820
    },
    "R3": {
     "kind": "R",
-    "label": "560Ω",
+    "label": "47Ω",
     "label_style": "kohm",
-    "value": 560
+    "value": 47
    },
    "R4": {
     "kind": "R",
-    "label": "220 Ω",
+    "label": "68 Ω",
     "label_style": "plain",
-    "value": 220
+    "value": 68
    },
    "S1": {
-    "closed": true,
+    "closed": false,
     "kind": "SW"
    },
    "S2": {
@@ -244,12 +257,13 @@
     "kind": "SW"
    },
    "S4": {
-    "closed": false,
+    "closed": true,
     "kind": "SW"
    }
   },
   "family": "switch_led",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 12,
   "profile": "led",
   "tier": "L4",
@@ -275,15 +289,15 @@
     {
      "c": [
       {
-       "n": "R2",
-       "t": "L"
-      },
-      {
        "n": "S2",
        "t": "L"
       },
       {
        "n": "D2",
+       "t": "L"
+      },
+      {
+       "n": "R2",
        "t": "L"
       }
      ],
@@ -292,11 +306,11 @@
     {
      "c": [
       {
-       "n": "S3",
+       "n": "R3",
        "t": "L"
       },
       {
-       "n": "R3",
+       "n": "S3",
        "t": "L"
       },
       {
@@ -309,7 +323,7 @@
     {
      "c": [
       {
-       "n": "D4",
+       "n": "S4",
        "t": "L"
       },
       {
@@ -317,7 +331,7 @@
        "t": "L"
       },
       {
-       "n": "S4",
+       "n": "D4",
        "t": "L"
       }
      ],
@@ -328,17 +342,20 @@
   }
  },
  "style": {
-  "elem_len": 3.0,
+  "elem_len": 3.5,
   "font": "DejaVu Sans Mono",
-  "fontsize": 14,
+  "fontsize": 13,
+  "kicad": false,
   "lw": 1.5,
+  "net_split": true,
+  "netlabels": true,
   "scan": false,
   "sketch": true
  },
  "task_id": "c0107-L0-R3",
  "tier": "L4",
  "tolerance": null,
- "twin_group": "c0107-R3",
+ "twin_group": null,
  "unit": null,
  "valid_labels": [
   "D1",

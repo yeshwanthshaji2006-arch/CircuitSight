@@ -20,7 +20,7 @@
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "c5c71d0f6e663c198bc9360924d0e6debb492e435c4d8d155379328c6292913e",
+ "image_sha256": "42c5ac876b6b5ed5c7da578b3f6d63b7948dd37cffe5f9960621ab73eba2588f",
  "image_size": [
   1024,
   313
@@ -31,8 +31,8 @@
   "spacing": 1.0,
   "variant": 0
  },
- "minimal_pair_group": null,
- "minimal_pair_role": null,
+ "minimal_pair_group": "c0052-mp",
+ "minimal_pair_role": "base",
  "mutation": null,
  "netlist": [
   {
@@ -41,7 +41,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 6.0
+   "value": 9.0
   },
   {
    "closed": null,
@@ -57,7 +57,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R1",
-   "value": 1200.0
+   "value": 390.0
   },
   {
    "closed": null,
@@ -65,10 +65,10 @@
    "n1": 3,
    "n2": 0,
    "name": "R2",
-   "value": 180.0
+   "value": 56.0
   }
  ],
- "perception_partner": "c0052-L0-P2",
+ "perception_partner": "c0052-L0-P3",
  "question": "With the switches exactly as drawn, which LEDs are lit? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
  "question_key": {
   "skill": "R3"
@@ -83,15 +83,23 @@
    "D1": false
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 5.99999172e-09,
-  "supply_current_B": 5.99999172e-09,
-  "supply_current_B_exact": "3/500000690"
+  "led_current_mA": {
+   "D1": -8.999995986e-06
+  },
+  "resistor_power_W": {
+   "R1": 3.158997182e-14,
+   "R2": 4.535995954e-15
+  },
+  "supply_current_A": 8.999995986e-09,
+  "supply_current_B": 8.999995986e-09,
+  "supply_current_B_exact": "3/333333482"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 6.0
+   "volts": 9.0
   },
+  "bypass": null,
   "circuit_id": "c0052",
   "components": {
    "D1": {
@@ -101,19 +109,20 @@
    },
    "R1": {
     "kind": "R",
-    "label": "1.2kΩ",
+    "label": "390Ω",
     "label_style": "kohm",
-    "value": 1200
+    "value": 390
    },
    "R2": {
     "kind": "R",
-    "label": "180Ω",
+    "label": "56Ω",
     "label_style": "kohm",
-    "value": 180
+    "value": 56
    }
   },
   "family": "series",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 3,
   "profile": "led",
   "tier": "L1",
@@ -139,7 +148,10 @@
   "elem_len": 3.5,
   "font": "DejaVu Serif",
   "fontsize": 14,
+  "kicad": false,
   "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
   "scan": true,
   "sketch": false
  },

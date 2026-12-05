@@ -1,9 +1,6 @@
 {
- "answer": [
-  "D1",
-  "D2"
- ],
- "answer_display": "D1, D2",
+ "answer": [],
+ "answer_display": "NONE",
  "answer_type": "labelset",
  "category": "reasoning",
  "choices": null,
@@ -13,40 +10,37 @@
    [
     "D1",
     "D2",
-    "D3",
-    "D4"
+    "D3"
    ],
    [],
-   [
-    "D2"
-   ],
    [
     "D1"
    ],
    [
-    "D1",
-    "D2",
-    "D3"
+    "D2"
    ],
    [
-    "D1",
-    "D2",
+    "D3"
+   ]
+  ],
+  "missed_orientation": [
+   [
     "D4"
    ]
   ]
  },
  "evidence": {
   "checked": 13,
-  "min_font_px": 15.555555555555555,
+  "min_font_px": 13.333333333333334,
   "problems": [],
   "visible": true
  },
  "family": "switch_led",
  "image": "image.png",
- "image_sha256": "1dceaf94c0972a2438ec13df59343c70bd623ef66db8fc26ba94c8684485f0c2",
+ "image_sha256": "ca713d2deeab8cac62ce33fb4efba508eb1dee20a52dd5203e888b28e6300b86",
  "image_size": [
   1024,
-  609
+  545
  ],
  "layout": {
   "mirror": false,
@@ -57,10 +51,9 @@
  "minimal_pair_group": "c0107-mp",
  "minimal_pair_role": "variant",
  "mutation": {
-  "from": false,
-  "target": "S2",
-  "to": true,
-  "type": "flip_switch"
+  "target": "D4",
+  "to_reversed": true,
+  "type": "reverse_led"
  },
  "netlist": [
   {
@@ -69,7 +62,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 9.0
+   "value": 5.0
   },
   {
    "closed": null,
@@ -85,10 +78,10 @@
    "n1": 2,
    "n2": 3,
    "name": "R1",
-   "value": 1200.0
+   "value": 68.0
   },
   {
-   "closed": true,
+   "closed": false,
    "kind": "SW",
    "n1": 3,
    "n2": 0,
@@ -96,44 +89,44 @@
    "value": 0.0
   },
   {
-   "closed": null,
-   "kind": "R",
+   "closed": false,
+   "kind": "SW",
    "n1": 1,
    "n2": 4,
-   "name": "R2",
-   "value": 150.0
-  },
-  {
-   "closed": true,
-   "kind": "SW",
-   "n1": 4,
-   "n2": 5,
    "name": "S2",
    "value": 0.0
   },
   {
    "closed": null,
    "kind": "LED",
-   "n1": 5,
-   "n2": 0,
+   "n1": 4,
+   "n2": 5,
    "name": "D2",
    "value": 2.0
   },
   {
-   "closed": false,
-   "kind": "SW",
-   "n1": 1,
-   "n2": 6,
-   "name": "S3",
-   "value": 0.0
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 0,
+   "name": "R2",
+   "value": 820.0
   },
   {
    "closed": null,
    "kind": "R",
+   "n1": 1,
+   "n2": 6,
+   "name": "R3",
+   "value": 47.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
    "n1": 6,
    "n2": 7,
-   "name": "R3",
-   "value": 560.0
+   "name": "S3",
+   "value": 0.0
   },
   {
    "closed": null,
@@ -144,12 +137,12 @@
    "value": 2.0
   },
   {
-   "closed": null,
-   "kind": "LED",
+   "closed": true,
+   "kind": "SW",
    "n1": 1,
    "n2": 8,
-   "name": "D4",
-   "value": 2.0
+   "name": "S4",
+   "value": 0.0
   },
   {
    "closed": null,
@@ -157,15 +150,15 @@
    "n1": 8,
    "n2": 9,
    "name": "R4",
-   "value": 220.0
+   "value": 68.0
   },
   {
-   "closed": false,
-   "kind": "SW",
-   "n1": 9,
-   "n2": 0,
-   "name": "S4",
-   "value": 0.0
+   "closed": null,
+   "kind": "LED",
+   "n1": 0,
+   "n2": 9,
+   "name": "D4",
+   "value": 2.0
   }
  ],
  "perception_partner": null,
@@ -183,18 +176,31 @@
    "D1": true,
    "D2": true,
    "D3": true,
-   "D4": true
+   "D4": false
   },
   "diode_state_method_A": "iterative",
-  "supply_current_A": 0.052500014,
-  "supply_current_B": 0.052500014,
-  "supply_current_B_exact": "6562506868751491/125000097500015400"
+  "led_current_mA": {
+   "D1": 2.999999796e-06,
+   "D2": 2.99999754e-06,
+   "D3": 2.999999859e-06,
+   "D4": -4.99999966e-06
+  },
+  "resistor_power_W": {
+   "R1": 6.119999168e-16,
+   "R2": 7.379987897e-15,
+   "R3": 4.229999602e-16,
+   "R4": 1.699999769e-15
+  },
+  "supply_current_A": 1.399999686e-08,
+  "supply_current_B": 1.399999686e-08,
+  "supply_current_B_exact": "1166667495416707099/83333411250008124666885060"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 9.0
+   "volts": 5.0
   },
+  "bypass": null,
   "circuit_id": "c0107",
   "components": {
    "D1": {
@@ -214,39 +220,39 @@
    },
    "D4": {
     "kind": "LED",
-    "rev": false,
+    "rev": true,
     "vf": 2.0
    },
    "R1": {
     "kind": "R",
-    "label": "1k2",
+    "label": "68R",
     "label_style": "rkm",
-    "value": 1200
+    "value": 68
    },
    "R2": {
     "kind": "R",
-    "label": "150 Ω",
-    "label_style": "plain",
-    "value": 150
+    "label": "820Ω",
+    "label_style": "kohm",
+    "value": 820
    },
    "R3": {
     "kind": "R",
-    "label": "560Ω",
+    "label": "47Ω",
     "label_style": "kohm",
-    "value": 560
+    "value": 47
    },
    "R4": {
     "kind": "R",
-    "label": "220 Ω",
+    "label": "68 Ω",
     "label_style": "plain",
-    "value": 220
+    "value": 68
    },
    "S1": {
-    "closed": true,
+    "closed": false,
     "kind": "SW"
    },
    "S2": {
-    "closed": true,
+    "closed": false,
     "kind": "SW"
    },
    "S3": {
@@ -254,12 +260,13 @@
     "kind": "SW"
    },
    "S4": {
-    "closed": false,
+    "closed": true,
     "kind": "SW"
    }
   },
   "family": "switch_led",
   "has_distractor": false,
+  "low_ohm": false,
   "n_components": 12,
   "profile": "led",
   "tier": "L4",
@@ -285,15 +292,15 @@
     {
      "c": [
       {
-       "n": "R2",
-       "t": "L"
-      },
-      {
        "n": "S2",
        "t": "L"
       },
       {
        "n": "D2",
+       "t": "L"
+      },
+      {
+       "n": "R2",
        "t": "L"
       }
      ],
@@ -302,11 +309,11 @@
     {
      "c": [
       {
-       "n": "S3",
+       "n": "R3",
        "t": "L"
       },
       {
-       "n": "R3",
+       "n": "S3",
        "t": "L"
       },
       {
@@ -319,7 +326,7 @@
     {
      "c": [
       {
-       "n": "D4",
+       "n": "S4",
        "t": "L"
       },
       {
@@ -327,7 +334,7 @@
        "t": "L"
       },
       {
-       "n": "S4",
+       "n": "D4",
        "t": "L"
       }
      ],
@@ -338,10 +345,13 @@
   }
  },
  "style": {
-  "elem_len": 3.0,
+  "elem_len": 3.5,
   "font": "DejaVu Sans Mono",
-  "fontsize": 14,
+  "fontsize": 13,
+  "kicad": false,
   "lw": 1.5,
+  "net_split": true,
+  "netlabels": true,
   "scan": false,
   "sketch": true
  },

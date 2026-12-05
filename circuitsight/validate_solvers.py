@@ -9,6 +9,7 @@ import random
 import time
 from collections import Counter
 
+from . import design as D
 from . import netlist as NL
 from . import solver_spice
 from .solve import solve_checked
@@ -29,6 +30,16 @@ def run(n: int, seed: int, out_dir: str = "validation") -> dict:
         tier = tiers[i % len(tiers)]
         spec = NL.generate_spec(rng, tier, f"a{i:04d}")
         net = NL.to_netlist(spec)
+        if D.source_shorted_graph(net):
+            # closed switches short the battery: no finite DC solution exists, so A/B are not comparable.
+            # The short itself is proven three ways instead (graph, tree, 1 mOhm solve).
+            stats["shorted"] += 1
+            ok = D.source_shorted_tree(spec) and D.short_check_current(net) > D.SHORT_CURRENT_A
+            stats["shorted_confirmed"] += ok
+            if not ok:
+                disagreements.append({"id": spec["circuit_id"], "family": spec["family"],
+                                      "diffs": ["short check failed"], "netlist": net})
+            continue
         res = solve_checked(net, use_spice=use_spice)
         by_family[spec["family"]] += 1
         stats["total"] += 1
@@ -47,7 +58,8 @@ def run(n: int, seed: int, out_dir: str = "validation") -> dict:
                                       "spice_diffs": res["spice"]["diffs"], "netlist": net})
     secs = time.time() - t0
     rate = stats["agree"] / max(1, stats["total"])
-    summary = {"n": n, "seed": seed, "agree": stats["agree"], "disagree": stats["disagree"],
+    summary = {"n": n, "seed": seed, "solvable": stats["total"], "agree": stats["agree"], "disagree": stats["disagree"],
+               "shorted": stats["shorted"], "shorted_confirmed": stats["shorted_confirmed"],
                "agreement_rate": rate, "seconds": round(secs, 1),
                "ngspice": dict(spice_stats) if use_spice else "not installed",
                "by_family": {f: {"n": by_family[f], "agree": agree_family[f]} for f in sorted(by_family)}}
@@ -62,7 +74,10 @@ def run(n: int, seed: int, out_dir: str = "validation") -> dict:
         "",
         "| Check | Result |",
         "|---|---|",
-        f"| Solver A (numpy MNA) vs Solver B (sympy exact nodal) | **{stats['agree']}/{n} agree ({rate:.1%})** |",
+        f"| Solver A (numpy MNA) vs Solver B (sympy exact nodal), solvable circuits | "
+        f"**{stats['agree']}/{stats['total']} agree ({rate:.1%})** |",
+        f"| Shorted-source circuits (closed switches across the battery: no finite solution) | {stats['shorted']}; "
+        f"short confirmed by graph + tree + 1 mOhm solve: {stats['shorted_confirmed']}/{stats['shorted']} |",
         f"| Disagreements (logged in `solver_disagreements.json`) | {stats['disagree']} |",
     ]
     if use_spice:
