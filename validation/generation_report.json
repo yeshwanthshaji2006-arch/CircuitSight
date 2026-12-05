@@ -1,0 +1,61 @@
+{
+ "seed": 42,
+ "n_circuits_requested": 150,
+ "seconds": 88.1,
+ "tasks": 479,
+ "by_skill": {
+  "P1": 78,
+  "P2": 74,
+  "P3": 68,
+  "R1": 82,
+  "R2": 82,
+  "R3": 48,
+  "R4": 47
+ },
+ "by_tier": {
+  "L1": 115,
+  "L2": 128,
+  "L3": 113,
+  "L4": 123
+ },
+ "by_family": {
+  "bridge": 80,
+  "ladder": 53,
+  "parallel": 87,
+  "series": 100,
+  "series_parallel": 72,
+  "switch_led": 87
+ },
+ "by_category": {
+  "perception": 220,
+  "reasoning": 259
+ },
+ "by_answer_type": {
+  "enum": 68,
+  "float": 238,
+  "int": 78,
+  "labelset": 95
+ },
+ "twin_groups": 70,
+ "minimal_pair_groups": 39,
+ "unique_images": 259,
+ "stats": {
+  "circuits_accepted": 150,
+  "circuits_attempted": 152,
+  "evidence_checked": 150,
+  "evidence_passed": 150,
+  "minimal_pair_not_found": 3,
+  "minimal_pairs": 39,
+  "mp_change_value": 23,
+  "mp_flip_switch": 7,
+  "mp_reverse_led": 9,
+  "reject_led_near_threshold": 2,
+  "solver_agree": 152,
+  "solver_pairs_checked": 152,
+  "twin_images": 70
+ },
+ "solver_agreement_rate": 1.0,
+ "solver_drop_rate": 0.0,
+ "evidence_pass_rate": 1.0,
+ "ocr": "tesseract not installed (runs in Docker)"
+}

@@ -1,0 +1,281 @@
+{
+ "answer": 1500,
+ "answer_display": "1500",
+ "answer_type": "float",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0039",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "7490f2283e5b6c87623db879096b12f96961ed8b307e3d04933946aaf576cf07",
+ "image_size": [
+  1256,
+  431
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 560.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 1500.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 5,
+   "name": "R3",
+   "value": 1500.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 6,
+   "name": "R4",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 4,
+   "name": "R5",
+   "value": 12000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 4,
+   "name": "R6",
+   "value": 330.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R7",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 7,
+   "name": "R8",
+   "value": 39000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 8,
+   "name": "R9",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 8,
+   "n2": 0,
+   "name": "R10",
+   "value": 180.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the resistance of R2, in ohms? Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "P2",
+  "target": "R2"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P2",
+ "skill_name": "value_reading",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.0001190452051,
+  "supply_current_B": 0.0001190452051,
+  "supply_current_B_exact": "2137/17951164"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "circuit_id": "c0039",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "560Ω",
+    "label_style": "kohm",
+    "value": 560
+   },
+   "R10": {
+    "kind": "R",
+    "label": "180 Ω",
+    "label_style": "plain",
+    "value": 180
+   },
+   "R2": {
+    "kind": "R",
+    "label": "1.5kΩ",
+    "label_style": "kohm",
+    "value": 1500
+   },
+   "R3": {
+    "kind": "R",
+    "label": "1.5kΩ",
+    "label_style": "kohm",
+    "value": 1500
+   },
+   "R4": {
+    "kind": "R",
+    "label": "390Ω",
+    "label_style": "kohm",
+    "value": 390
+   },
+   "R5": {
+    "kind": "R",
+    "label": "12kΩ",
+    "label_style": "kohm",
+    "value": 12000
+   },
+   "R6": {
+    "kind": "R",
+    "label": "330 Ω",
+    "label_style": "plain",
+    "value": 330
+   },
+   "R7": {
+    "kind": "R",
+    "label": "390R",
+    "label_style": "rkm",
+    "value": 390
+   },
+   "R8": {
+    "kind": "R",
+    "label": "39000 Ω",
+    "label_style": "plain",
+    "value": 39000
+   },
+   "R9": {
+    "kind": "R",
+    "label": "120Ω",
+    "label_style": "kohm",
+    "value": 120
+   }
+  },
+  "family": "bridge",
+  "has_distractor": false,
+  "n_components": 10,
+  "profile": "resistive",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      },
+      {
+       "n": "R6",
+       "t": "L"
+      },
+      {
+       "n": "R7",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "R8",
+     "t": "L"
+    },
+    {
+     "n": "R9",
+     "t": "L"
+    },
+    {
+     "n": "R10",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 12,
+  "lw": 1.5,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0039-L0-P2",
+ "tier": "L4",
+ "tolerance": {
+  "abs": 1e-06,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

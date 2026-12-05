@@ -1,0 +1,482 @@
+{
+ "tasks": 479,
+ "models": {
+  "baseline-random": {
+   "overall": {
+    "n": 479,
+    "accuracy": 0.142,
+    "ci95": [
+     0.1127,
+     0.1733
+    ]
+   },
+   "by_skill": {
+    "P1": {
+     "n": 78,
+     "accuracy": 0.1282,
+     "ci95": [
+      0.0513,
+      0.2051
+     ]
+    },
+    "P2": {
+     "n": 74,
+     "accuracy": 0.0135,
+     "ci95": [
+      0.0,
+      0.0405
+     ]
+    },
+    "P3": {
+     "n": 68,
+     "accuracy": 0.3235,
+     "ci95": [
+      0.2059,
+      0.4412
+     ]
+    },
+    "R1": {
+     "n": 82,
+     "accuracy": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "R2": {
+     "n": 82,
+     "accuracy": 0.0122,
+     "ci95": [
+      0.0,
+      0.0366
+     ]
+    },
+    "R3": {
+     "n": 48,
+     "accuracy": 0.3333,
+     "ci95": [
+      0.2083,
+      0.4583
+     ]
+    },
+    "R4": {
+     "n": 47,
+     "accuracy": 0.383,
+     "ci95": [
+      0.2553,
+      0.5319
+     ]
+    }
+   },
+   "by_tier": {
+    "L1": {
+     "n": 115,
+     "accuracy": 0.1391,
+     "ci95": [
+      0.0783,
+      0.2087
+     ]
+    },
+    "L2": {
+     "n": 128,
+     "accuracy": 0.2266,
+     "ci95": [
+      0.1562,
+      0.3047
+     ]
+    },
+    "L3": {
+     "n": 113,
+     "accuracy": 0.115,
+     "ci95": [
+      0.0619,
+      0.177
+     ]
+    },
+    "L4": {
+     "n": 123,
+     "accuracy": 0.0813,
+     "ci95": [
+      0.0325,
+      0.1301
+     ]
+    }
+   },
+   "by_category": {
+    "perception": {
+     "n": 220,
+     "accuracy": 0.15,
+     "ci95": [
+      0.1045,
+      0.2
+     ]
+    },
+    "reasoning": {
+     "n": 259,
+     "accuracy": 0.1351,
+     "ci95": [
+      0.0965,
+      0.1776
+     ]
+    }
+   },
+   "by_family": {
+    "bridge": {
+     "n": 80,
+     "accuracy": 0.075
+    },
+    "ladder": {
+     "n": 53,
+     "accuracy": 0.0377
+    },
+    "parallel": {
+     "n": 87,
+     "accuracy": 0.092
+    },
+    "series": {
+     "n": 100,
+     "accuracy": 0.18
+    },
+    "series_parallel": {
+     "n": 72,
+     "accuracy": 0.2083
+    },
+    "switch_led": {
+     "n": 87,
+     "accuracy": 0.2184
+    }
+   },
+   "by_style": {
+    "clean": {
+     "n": 329,
+     "accuracy": 0.1337
+    },
+    "sketch": {
+     "n": 90,
+     "accuracy": 0.1333
+    },
+    "scan": {
+     "n": 60,
+     "accuracy": 0.2
+    }
+   },
+   "format_failure_rate": 0.0,
+   "api_errors": 0,
+   "perception_reasoning": {
+    "reasoning_acc_when_perception_correct": 0.1515,
+    "n_perception_correct": 33,
+    "reasoning_acc_when_perception_wrong": 0.139,
+    "n_perception_wrong": 187,
+    "ci95_when_correct": [
+     0.0303,
+     0.303
+    ],
+    "ci95_when_wrong": [
+     0.0909,
+     0.1872
+    ]
+   },
+   "layout_consistency": {
+    "groups": 70,
+    "consistent": 0.0714,
+    "all_correct": 0.0429
+   },
+   "minimal_pair": {
+    "pairs": 39,
+    "answer_changed": 0.8718,
+    "both_correct": 0.0513
+   },
+   "error_taxonomy": {
+    "wrong_reasoning": 150,
+    "misread_value": 83,
+    "miscount": 68,
+    "wrong_topology": 46,
+    "false_reversed_alarm": 22,
+    "wrong_led_set": 19,
+    "missed_orientation": 11,
+    "ignored_switch": 10,
+    "arithmetic_slip": 2
+   }
+  },
+  "baseline-prior": {
+   "overall": {
+    "n": 479,
+    "accuracy": 0.2234,
+    "ci95": [
+     0.1858,
+     0.2589
+    ]
+   },
+   "by_skill": {
+    "P1": {
+     "n": 78,
+     "accuracy": 0.3333,
+     "ci95": [
+      0.2308,
+      0.4359
+     ]
+    },
+    "P2": {
+     "n": 74,
+     "accuracy": 0.1486,
+     "ci95": [
+      0.0676,
+      0.2432
+     ]
+    },
+    "P3": {
+     "n": 68,
+     "accuracy": 0.3676,
+     "ci95": [
+      0.2647,
+      0.4853
+     ]
+    },
+    "R1": {
+     "n": 82,
+     "accuracy": 0.0122,
+     "ci95": [
+      0.0,
+      0.0366
+     ]
+    },
+    "R2": {
+     "n": 82,
+     "accuracy": 0.0854,
+     "ci95": [
+      0.0244,
+      0.1463
+     ]
+    },
+    "R3": {
+     "n": 48,
+     "accuracy": 0.375,
+     "ci95": [
+      0.25,
+      0.5208
+     ]
+    },
+    "R4": {
+     "n": 47,
+     "accuracy": 0.4043,
+     "ci95": [
+      0.2553,
+      0.5319
+     ]
+    }
+   },
+   "by_tier": {
+    "L1": {
+     "n": 115,
+     "accuracy": 0.1565,
+     "ci95": [
+      0.0957,
+      0.2261
+     ]
+    },
+    "L2": {
+     "n": 128,
+     "accuracy": 0.3281,
+     "ci95": [
+      0.25,
+      0.4062
+     ]
+    },
+    "L3": {
+     "n": 113,
+     "accuracy": 0.1416,
+     "ci95": [
+      0.0796,
+      0.2035
+     ]
+    },
+    "L4": {
+     "n": 123,
+     "accuracy": 0.252,
+     "ci95": [
+      0.1789,
+      0.3252
+     ]
+    }
+   },
+   "by_category": {
+    "perception": {
+     "n": 220,
+     "accuracy": 0.2818,
+     "ci95": [
+      0.2227,
+      0.3409
+     ]
+    },
+    "reasoning": {
+     "n": 259,
+     "accuracy": 0.1737,
+     "ci95": [
+      0.1274,
+      0.2201
+     ]
+    }
+   },
+   "by_family": {
+    "bridge": {
+     "n": 80,
+     "accuracy": 0.175
+    },
+    "ladder": {
+     "n": 53,
+     "accuracy": 0.1132
+    },
+    "parallel": {
+     "n": 87,
+     "accuracy": 0.2184
+    },
+    "series": {
+     "n": 100,
+     "accuracy": 0.27
+    },
+    "series_parallel": {
+     "n": 72,
+     "accuracy": 0.2917
+    },
+    "switch_led": {
+     "n": 87,
+     "accuracy": 0.2299
+    }
+   },
+   "by_style": {
+    "clean": {
+     "n": 329,
+     "accuracy": 0.2097
+    },
+    "sketch": {
+     "n": 90,
+     "accuracy": 0.2222
+    },
+    "scan": {
+     "n": 60,
+     "accuracy": 0.3
+    }
+   },
+   "format_failure_rate": 0.0,
+   "api_errors": 0,
+   "perception_reasoning": {
+    "reasoning_acc_when_perception_correct": 0.2258,
+    "n_perception_correct": 62,
+    "reasoning_acc_when_perception_wrong": 0.1772,
+    "n_perception_wrong": 158,
+    "ci95_when_correct": [
+     0.129,
+     0.3387
+    ],
+    "ci95_when_wrong": [
+     0.1203,
+     0.2342
+    ]
+   },
+   "layout_consistency": {
+    "groups": 70,
+    "consistent": 1.0,
+    "all_correct": 0.3
+   },
+   "minimal_pair": {
+    "pairs": 39,
+    "answer_changed": 0.0,
+    "both_correct": 0.0
+   },
+   "error_taxonomy": {
+    "wrong_reasoning": 144,
+    "misread_value": 66,
+    "miscount": 52,
+    "wrong_topology": 43,
+    "false_reversed_alarm": 28,
+    "ignored_switch": 26,
+    "arithmetic_slip": 6,
+    "wrong_led_set": 4,
+    "misread_value_decade": 3
+   }
+  }
+ },
+ "evaluated_tasks": {
+  "baseline-random": 479,
+  "baseline-prior": 479
+ },
+ "leak_check": {
+  "P1:LED": {
+   "chance(baseline-random)": 0.1667,
+   "baseline-prior": 0.3333,
+   "n": 6,
+   "leaky": false,
+   "judged": false
+  },
+  "P1:R": {
+   "chance(baseline-random)": 0.0968,
+   "baseline-prior": 0.1935,
+   "n": 31,
+   "leaky": false,
+   "judged": true
+  },
+  "P1:SW": {
+   "chance(baseline-random)": 0.0,
+   "baseline-prior": 0.4286,
+   "n": 7,
+   "leaky": false,
+   "judged": false
+  },
+  "P1:SW_CLOSED": {
+   "chance(baseline-random)": 0.1667,
+   "baseline-prior": 0.5,
+   "n": 6,
+   "leaky": false,
+   "judged": false
+  },
+  "P2": {
+   "chance(baseline-random)": 0.02,
+   "baseline-prior": 0.1,
+   "n": 50,
+   "leaky": false,
+   "judged": true
+  },
+  "P3": {
+   "chance(baseline-random)": 0.38,
+   "baseline-prior": 0.34,
+   "n": 50,
+   "leaky": false,
+   "judged": true
+  },
+  "R1": {
+   "chance(baseline-random)": 0.0,
+   "baseline-prior": 0.0204,
+   "n": 49,
+   "leaky": false,
+   "judged": true
+  },
+  "R2:current": {
+   "chance(baseline-random)": 0.04,
+   "baseline-prior": 0.04,
+   "n": 25,
+   "leaky": false,
+   "judged": true
+  },
+  "R2:voltage": {
+   "chance(baseline-random)": 0.0,
+   "baseline-prior": 0.0833,
+   "n": 24,
+   "leaky": false,
+   "judged": true
+  },
+  "R3": {
+   "chance(baseline-random)": 0.3333,
+   "baseline-prior": 0.4074,
+   "n": 27,
+   "leaky": false,
+   "judged": true
+  },
+  "R4": {
+   "chance(baseline-random)": 0.4,
+   "baseline-prior": 0.44,
+   "n": 25,
+   "leaky": false,
+   "judged": true
+  }
+ }
+}

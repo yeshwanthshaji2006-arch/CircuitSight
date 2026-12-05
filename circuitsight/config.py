@@ -13,6 +13,10 @@ LED_AMBIGUOUS_BAND = (0.5e-3, 2.0e-3)
 # and is shared by Solver A and Solver B as part of the model, not of either algorithm.
 R_LEAK = 1e9
 
+# Currents below this come only from the leakage device (never from the ideal circuit) and are
+# reported as exactly 0 in reference answers.
+I_SNAP = 1e-6
+
 BATTERY_VOLTS = [5, 6, 9, 12]
 E12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2]
 

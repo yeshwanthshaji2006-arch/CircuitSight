@@ -1,0 +1,240 @@
+{
+ "answer": 22812.87022,
+ "answer_display": "2.281e+04",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0130",
+ "counterfactuals": {
+  "misread_value": [
+   220812.8702,
+   3012.870221,
+   25028.388,
+   22097.74972,
+   22930.28388,
+   22774.97167,
+   22891.64139,
+   22603.89843,
+   22859.39823,
+   22753.72471,
+   22852.48687,
+   22794.48864
+  ]
+ },
+ "evidence": {
+  "checked": 7,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "ladder",
+ "image": "image.png",
+ "image_sha256": "31281ae94e155d4523e5b82cdfe790a06dd0178c5f655bd38a726a18f7ec23c6",
+ "image_size": [
+  1024,
+  432
+ ],
+ "layout": {
+  "mirror": false,
+  "parallel": true,
+  "perm_seed": "c0130-v2-0",
+  "series": true,
+  "spacing": 1.25,
+  "variant": 2
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 22000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R3",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 5600.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R6",
+   "value": 2700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R4",
+   "value": 5600.0
+  }
+ ],
+ "perception_partner": "c0130-L2-P1",
+ "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "R1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R1",
+ "skill_name": "equivalent_resistance",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.0005260188606,
+  "supply_current_B": 0.0005260188606,
+  "supply_current_B_exact": "5571/10590875"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "circuit_id": "c0130",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "22kΩ",
+    "label_style": "kohm",
+    "value": 22000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "1k",
+    "label_style": "rkm",
+    "value": 1000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "1kΩ",
+    "label_style": "kohm",
+    "value": 1000
+   },
+   "R4": {
+    "kind": "R",
+    "label": "5.6kΩ",
+    "label_style": "kohm",
+    "value": 5600
+   },
+   "R5": {
+    "kind": "R",
+    "label": "5k6",
+    "label_style": "rkm",
+    "value": 5600
+   },
+   "R6": {
+    "kind": "R",
+    "label": "2.7kΩ",
+    "label_style": "kohm",
+    "value": 2700
+   }
+  },
+  "family": "ladder",
+  "has_distractor": false,
+  "n_components": 6,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "c": [
+        {
+         "n": "R3",
+         "t": "L"
+        },
+        {
+         "c": [
+          {
+           "n": "R4",
+           "t": "L"
+          },
+          {
+           "c": [
+            {
+             "n": "R5",
+             "t": "L"
+            },
+            {
+             "n": "R6",
+             "t": "L"
+            }
+           ],
+           "t": "S"
+          }
+         ],
+         "t": "P"
+        }
+       ],
+       "t": "S"
+      }
+     ],
+     "t": "P"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Serif",
+  "fontsize": 14,
+  "lw": 2.0,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0130-L2-R1",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.01
+ },
+ "twin_group": "c0130-R1",
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L2"
+}

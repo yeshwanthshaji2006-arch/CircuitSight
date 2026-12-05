@@ -145,6 +145,10 @@ def gen_series(b, n):
 
 def gen_parallel(b, n):
     k = min(n, b.rng.randint(2, 4))
+    if n >= 3 and k >= 3 and b.rng.random() < 0.5:
+        # two lone resistors side by side: a genuine parallel pair (keeps the topology question balanced)
+        rest_n, rest_k = n - 2, min(k - 2, n - 2)
+        return _parallel([b.R(), b.R()] + [branch(b, p) for p in _split(b.rng, rest_n, rest_k)])
     return _parallel([branch(b, p) for p in _split(b.rng, n, k)])
 
 
@@ -261,7 +265,7 @@ def generate_spec(rng: random.Random, tier: str, circuit_id: str, family: str | 
     if family == "switch_led":
         profile = "led"
     elif family in ("series", "parallel", "series_parallel"):
-        profile = "led" if rng.random() < 0.5 else "resistive"
+        profile = "led" if rng.random() < 0.65 else "resistive"
     else:
         profile = "resistive"
 
@@ -274,7 +278,7 @@ def generate_spec(rng: random.Random, tier: str, circuit_id: str, family: str | 
 
     # optional reversed LED (a "fault")
     leds = [k for k, c in b.comps.items() if c["kind"] == "LED"]
-    if leds and rng.random() < 0.3:
+    if leds and rng.random() < 0.45:
         b.comps[rng.choice(leds)]["rev"] = True
     diodes = [k for k, c in b.comps.items() if c["kind"] == "DIODE"]
     if diodes and rng.random() < 0.2:

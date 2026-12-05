@@ -1,0 +1,149 @@
+{
+ "answer": 1,
+ "answer_display": "1",
+ "answer_type": "int",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0104",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "03eab813ca1884fd355eb4bc617b3d41e518a1c28f077545c099b1a9e3c06e06",
+ "image_size": [
+  1024,
+  313
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 2,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 2,
+   "n2": 3,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R1",
+   "value": 330.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "How many resistors are drawn in this schematic? Count every resistor symbol, including any that is not connected at both ends. Answer with only an integer.",
+ "question_key": {
+  "kind": "R",
+  "skill": "P1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P1",
+ "skill_name": "component_count",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.009090909091,
+  "supply_current_B": 0.009090909091,
+  "supply_current_B_exact": "1/110"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "circuit_id": "c0104",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "330 Ω",
+    "label_style": "plain",
+    "value": 330
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "n_components": 3,
+  "profile": "led",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "S1",
+     "t": "L"
+    },
+    {
+     "n": "D1",
+     "t": "L"
+    },
+    {
+     "n": "R1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Serif",
+  "fontsize": 14,
+  "lw": 2.0,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0104-L0-P1",
+ "tier": "L1",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

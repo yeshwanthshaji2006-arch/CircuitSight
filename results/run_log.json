@@ -1,0 +1,48 @@
+{
+ "time": "2026-12-05 16:56:08",
+ "tasks": 479,
+ "text_only": false,
+ "offline": true,
+ "models": [
+  {
+   "model": "gpt-6.2-astra",
+   "rows": 0,
+   "stats": {
+    "skipped_no_cache": 479
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "rows": 0,
+   "stats": {
+    "skipped_no_cache": 479
+   }
+  },
+  {
+   "model": "claude-opus-5-5",
+   "rows": 0,
+   "stats": {
+    "skipped_no_cache": 479
+   }
+  },
+  {
+   "model": "qwen3-vl-235b",
+   "rows": 0,
+   "stats": {
+    "skipped_no_cache": 479
+   }
+  },
+  {
+   "model": "baseline-random",
+   "rows": 479,
+   "accuracy": 0.142,
+   "file": "results\\raw\\baseline-random.jsonl"
+  },
+  {
+   "model": "baseline-prior",
+   "rows": 479,
+   "accuracy": 0.2234,
+   "file": "results\\raw\\baseline-prior.jsonl"
+  }
+ ]
+}

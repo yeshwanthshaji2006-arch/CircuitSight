@@ -23,7 +23,7 @@ import os
 import random
 import shutil
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 
 from . import config as C
 from . import layouts as LY
@@ -140,11 +140,18 @@ def counterfactuals(key, spec, net):
 
 
 # ------------------------------------------------------------------ key selection
+ANSWER_SHARE_CAP = 0.4   # no single answer may exceed 40 % of a discrete template (anti-prior leak)
+CAP_MIN_N = 2
+
+
 class Balancer:
-    """Picks skills / sub-types so the final set is balanced. Deterministic."""
+    """Picks skills / sub-types so the final set is balanced, and flattens the answer distribution of
+    discrete templates so that guessing the most common answer without the image does not pay off.
+    Deterministic."""
 
     def __init__(self):
         self.c = Counter()
+        self.answers = defaultdict(Counter)
 
     def pick(self, rng, options, prefix=""):
         if not options:
@@ -155,8 +162,30 @@ class Balancer:
         self.c[prefix + choice] += 1
         return choice
 
+    def allowed(self, tmpl, answer):
+        cnt = self.answers[tmpl]
+        n = sum(cnt.values())
+        a = json.dumps(answer)
+        # one answer of slack so small, evenly balanced templates never lock up
+        return n < CAP_MIN_N or cnt[a] + 1 <= ANSWER_SHARE_CAP * (n + 1) + 1
 
-def choose_keys(rng, cands, spec, sol, bal: Balancer):
+    def record(self, tmpl, answer):
+        self.answers[tmpl][json.dumps(answer)] += 1
+
+
+def _tmpl(key):
+    s = key["skill"]
+    if s == "P1":
+        return f"P1:{key['kind']}"
+    return s if s in ("P3", "R3", "R4") else None
+
+
+def choose_keys(rng, cands, spec, net, sol, bal: Balancer):
+    def ok(k):
+        tp = _tmpl(k)
+        return tp is None or bal.allowed(tp, Q.answer_for(k, spec, net, sol))
+
+    cands = {s: [k for k in ks if ok(k)] for s, ks in cands.items()}
     p_skills = [s for s in ("P1", "P2", "P3") if cands[s]]
     r_skills = [s for s in ("R1", "R2", "R3", "R4") if cands[s]]
     keys = []
@@ -180,6 +209,9 @@ def choose_keys(rng, cands, spec, sol, bal: Balancer):
         keys.append(rng.choice(pool))
     elif rs:
         keys.append(rng.choice(cands[rs]))
+    for k in keys:
+        if _tmpl(k):
+            bal.record(_tmpl(k), Q.answer_for(k, spec, net, sol))
     return keys
 
 
@@ -332,7 +364,7 @@ def generate(n: int, seed: int, out_dir: str = "tasks", twin_rate=0.3, mp_rate=0
         spec, net, res, style, layout, png, meta = chosen
         stats["circuits_accepted"] += 1
         cands = Q.candidate_keys(spec, net, res["B"])
-        keys = choose_keys(rng, cands, spec, res["B"], bal)
+        keys = choose_keys(rng, cands, spec, net, res["B"], bal)
         if do_ocr:
             ocr_rows.append(ocr_check(png, list(spec["components"])))
 

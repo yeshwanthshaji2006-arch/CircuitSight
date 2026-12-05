@@ -1,0 +1,133 @@
+{
+ "answer": 1,
+ "answer_display": "1",
+ "answer_type": "int",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0132",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "69fb73677111cc197ef8d28dd8a43f6f42463f9becdb884fecab869c203df778",
+ "image_size": [
+  1024,
+  310
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 330.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 0,
+   "n2": 2,
+   "name": "D1",
+   "value": 2.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "How many LEDs (light-emitting diodes) are in this schematic? Answer with only an integer.",
+ "question_key": {
+  "kind": "LED",
+  "skill": "P1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P1",
+ "skill_name": "component_count",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": false
+  },
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 1.199999604e-08,
+  "supply_current_B": 1.199999604e-08,
+  "supply_current_B_exact": "6/500000165"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "circuit_id": "c0132",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "330Ω",
+    "label_style": "kohm",
+    "value": 330
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "n_components": 2,
+  "profile": "led",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "D1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Serif",
+  "fontsize": 13,
+  "lw": 2.0,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0132-L0-P1",
+ "tier": "L1",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

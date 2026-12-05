@@ -1,0 +1,240 @@
+{
+ "answer": 10.94957189,
+ "answer_display": "10.95",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0074",
+ "counterfactuals": {
+  "misread_value": [
+   6.448912463,
+   11.77106806,
+   11.18021383,
+   9.077028578,
+   10.02559964,
+   11.05142324,
+   11.36257155,
+   8.030643687,
+   11.19371357,
+   9.863203526,
+   11.07151753,
+   10.92574219
+  ]
+ },
+ "evidence": {
+  "checked": 7,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "ladder",
+ "image": "image.png",
+ "image_sha256": "48486482673d0cf1620361134099b9c02f167b8f89af5c407d4eebe2b4f0a7b2",
+ "image_size": [
+  1024,
+  420
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0074-mp",
+ "minimal_pair_role": "base",
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 33000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R3",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R4",
+   "value": 22000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 33000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R6",
+   "value": 3300.0
+  }
+ ],
+ "perception_partner": "c0074-L0-P1",
+ "question": "With the switches exactly as drawn, what is the magnitude of the voltage across R4, in volts? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in volts, no units.",
+ "question_key": {
+  "quantity": "voltage",
+  "skill": "R2",
+  "target": "R4"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R2",
+ "skill_name": "current_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.001134787525,
+  "supply_current_B": 0.001134787525,
+  "supply_current_B_exact": "49659/43760615"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "circuit_id": "c0074",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "820R",
+    "label_style": "rkm",
+    "value": 820
+   },
+   "R2": {
+    "kind": "R",
+    "label": "33k",
+    "label_style": "rkm",
+    "value": 33000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "150 Ω",
+    "label_style": "plain",
+    "value": 150
+   },
+   "R4": {
+    "kind": "R",
+    "label": "22kΩ",
+    "label_style": "kohm",
+    "value": 22000
+   },
+   "R5": {
+    "kind": "R",
+    "label": "33kΩ",
+    "label_style": "kohm",
+    "value": 33000
+   },
+   "R6": {
+    "kind": "R",
+    "label": "3300 Ω",
+    "label_style": "plain",
+    "value": 3300
+   }
+  },
+  "family": "ladder",
+  "has_distractor": false,
+  "n_components": 6,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "c": [
+        {
+         "n": "R3",
+         "t": "L"
+        },
+        {
+         "c": [
+          {
+           "n": "R4",
+           "t": "L"
+          },
+          {
+           "c": [
+            {
+             "n": "R5",
+             "t": "L"
+            },
+            {
+             "n": "R6",
+             "t": "L"
+            }
+           ],
+           "t": "S"
+          }
+         ],
+         "t": "P"
+        }
+       ],
+       "t": "S"
+      }
+     ],
+     "t": "P"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 13,
+  "lw": 1.5,
+  "scan": true,
+  "sketch": false
+ },
+ "task_id": "c0074-L0-R2",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": null,
+ "unit": "V",
+ "valid_labels": null,
+ "variant": "L0"
+}

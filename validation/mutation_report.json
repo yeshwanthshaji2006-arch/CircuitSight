@@ -1,0 +1,136 @@
+{
+ "tasks": 479,
+ "answers": {
+  "by_type": {
+   "add_label": {
+    "caught": 77,
+    "total": 77
+   },
+   "div10_decade": {
+    "caught": 238,
+    "total": 238
+   },
+   "drop_label": {
+    "caught": 59,
+    "total": 59
+   },
+   "just_outside_tolerance": {
+    "caught": 238,
+    "total": 238
+   },
+   "minus_10pct": {
+    "caught": 238,
+    "total": 238
+   },
+   "minus_one": {
+    "caught": 78,
+    "total": 78
+   },
+   "none_instead": {
+    "caught": 59,
+    "total": 59
+   },
+   "plus_10pct": {
+    "caught": 238,
+    "total": 238
+   },
+   "plus_one": {
+    "caught": 78,
+    "total": 78
+   },
+   "swap_label": {
+    "caught": 41,
+    "total": 41
+   },
+   "wrong_enum_neither": {
+    "caught": 43,
+    "total": 43
+   },
+   "wrong_enum_parallel": {
+    "caught": 50,
+    "total": 50
+   },
+   "wrong_enum_series": {
+    "caught": 43,
+    "total": 43
+   },
+   "x10_decade": {
+    "caught": 238,
+    "total": 238
+   }
+  },
+  "caught": 1718,
+  "total": 1718,
+  "misses": [],
+  "positive_controls": {
+   "accepted": 1196,
+   "total": 1196
+  }
+ },
+ "images": {
+  "images": 60,
+  "by_type": {
+   "erase_value_label": {
+    "caught": 60,
+    "total": 60,
+    "localized_to_label": 60
+   },
+   "flip_switch_in_image_only": {
+    "caught": 24,
+    "total": 24,
+    "localized_to_label": null
+   },
+   "reverse_led_in_image_only": {
+    "caught": 21,
+    "total": 21,
+    "localized_to_label": null
+   },
+   "swap_two_value_labels": {
+    "caught": 56,
+    "total": 56,
+    "localized_to_label": 56
+   },
+   "wrong_value_label": {
+    "caught": 60,
+    "total": 60,
+    "localized_to_label": 60
+   }
+  },
+  "caught": 221,
+  "total": 221,
+  "misses": []
+ },
+ "solver_bugs": {
+  "parallel_pair_treated_as_series": {
+   "applicable": 72,
+   "affected": 72,
+   "caught": 72
+  },
+  "switch_states_inverted": {
+   "applicable": 121,
+   "affected": 121,
+   "caught": 121
+  },
+  "resistor_stamp_doubled_conductance": {
+   "applicable": 240,
+   "affected": 185,
+   "caught": 185,
+   "no_effect": 55
+  },
+  "led_forward_drop_1p8V_instead_of_2V": {
+   "applicable": 90,
+   "affected": 44,
+   "caught": 44,
+   "no_effect": 46
+  }
+ },
+ "task_tampering": {
+  "clean_total": 479,
+  "clean_pass": 479,
+  "answer_tampered_total": 479,
+  "answer_tampered_caught": 479,
+  "netlist_tampered_total": 479,
+  "netlist_tampered_caught": 479
+ },
+ "all_caught": true
+}

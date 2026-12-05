@@ -1,0 +1,278 @@
+{
+ "answer": 554.0309019,
+ "answer_display": "554",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0110",
+ "counterfactuals": {
+  "misread_value": [
+   1105.029188,
+   92.55014402,
+   845.4956058,
+   450.3404074,
+   741.0874419,
+   519.30191,
+   557.6321384,
+   535.0339184,
+   572.6087338,
+   520.9779187,
+   582.3591733,
+   544.2012785,
+   585.9424289,
+   537.9266609,
+   826.1567305,
+   471.265341
+  ]
+ },
+ "evidence": {
+  "checked": 9,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series_parallel",
+ "image": "image.png",
+ "image_sha256": "cb43a0947219f9d7a7b68692030d0e865367ca32fb8035a6ecef91963f28bec1",
+ "image_size": [
+  1024,
+  516
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0110-mp",
+ "minimal_pair_role": "variant",
+ "mutation": {
+  "from": 1200,
+  "target": "R3",
+  "to": 180,
+  "type": "change_value"
+ },
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R1",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R2",
+   "value": 470.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R3",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R4",
+   "value": 2200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 560.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 5,
+   "name": "R6",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 4,
+   "name": "R7",
+   "value": 220.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R8",
+   "value": 390.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "R1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R1",
+ "skill_name": "equivalent_resistance",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.02165944166,
+  "supply_current_B": 0.02165944166,
+  "supply_current_B_exact": "315773/14579000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "circuit_id": "c0110",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "1000 Ω",
+    "label_style": "plain",
+    "value": 1000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "470R",
+    "label_style": "rkm",
+    "value": 470
+   },
+   "R3": {
+    "kind": "R",
+    "label": "180Ω",
+    "label_style": "kohm",
+    "value": 180
+   },
+   "R4": {
+    "kind": "R",
+    "label": "2.2kΩ",
+    "label_style": "kohm",
+    "value": 2200
+   },
+   "R5": {
+    "kind": "R",
+    "label": "560 Ω",
+    "label_style": "plain",
+    "value": 560
+   },
+   "R6": {
+    "kind": "R",
+    "label": "150Ω",
+    "label_style": "kohm",
+    "value": 150
+   },
+   "R7": {
+    "kind": "R",
+    "label": "220Ω",
+    "label_style": "kohm",
+    "value": 220
+   },
+   "R8": {
+    "kind": "R",
+    "label": "390R",
+    "label_style": "rkm",
+    "value": 390
+   }
+  },
+  "family": "series_parallel",
+  "has_distractor": false,
+  "n_components": 8,
+  "profile": "led",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "c": [
+        {
+         "n": "R4",
+         "t": "L"
+        },
+        {
+         "n": "R5",
+         "t": "L"
+        },
+        {
+         "c": [
+          {
+           "n": "R6",
+           "t": "L"
+          },
+          {
+           "n": "R7",
+           "t": "L"
+          }
+         ],
+         "t": "S"
+        }
+       ],
+       "t": "P"
+      },
+      {
+       "n": "R8",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 12,
+  "lw": 1.5,
+  "scan": true,
+  "sketch": false
+ },
+ "task_id": "c0110-M1-R1",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.01
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "M1"
+}

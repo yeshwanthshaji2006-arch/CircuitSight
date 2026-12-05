@@ -1,0 +1,192 @@
+{
+ "answer": "neither",
+ "answer_display": "neither",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "series",
+  "parallel",
+  "neither"
+ ],
+ "circuit_id": "c0021",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "753ed20ab4b97cafcf71d570050bc3b0c9b6f2a2db7d25bbc3d6397ba9194eba",
+ "image_size": [
+  1024,
+  440
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 1200.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 2,
+   "n2": 3,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 3,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R2",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R3",
+   "value": 820.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at how R1 and R2 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question_key": {
+  "a": "R1",
+  "b": "R2",
+  "skill": "P3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P3",
+ "skill_name": "topology",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.1346341563,
+  "supply_current_B": 0.1346341563,
+  "supply_current_B_exact": "2760003517/20500024600"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "circuit_id": "c0021",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "1k2",
+    "label_style": "rkm",
+    "value": 1200
+   },
+   "R2": {
+    "kind": "R",
+    "label": "100R",
+    "label_style": "rkm",
+    "value": 100
+   },
+   "R3": {
+    "kind": "R",
+    "label": "820R",
+    "label_style": "rkm",
+    "value": 820
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": false,
+  "n_components": 5,
+  "profile": "led",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "D1",
+       "t": "L"
+      },
+      {
+       "n": "S1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "n": "R3",
+     "t": "L"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Serif",
+  "fontsize": 12,
+  "lw": 2.0,
+  "scan": true,
+  "sketch": false
+ },
+ "task_id": "c0021-L0-P3",
+ "tier": "L2",
+ "tolerance": null,
+ "twin_group": "c0021-P3",
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

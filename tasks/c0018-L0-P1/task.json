@@ -1,0 +1,224 @@
+{
+ "answer": 6,
+ "answer_display": "6",
+ "answer_type": "int",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0018",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 6,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "ladder",
+ "image": "image.png",
+ "image_sha256": "698caed734b4a34250195918aef0fc3266797207ef4332fa4823be6ca65b47c7",
+ "image_size": [
+  1024,
+  423
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 6.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 10000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 1200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R3",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R4",
+   "value": 3300.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R6",
+   "value": 39000.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "How many resistors are drawn in this schematic? Count every resistor symbol, including any that is not connected at both ends. Answer with only an integer.",
+ "question_key": {
+  "kind": "R",
+  "skill": "P1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P1",
+ "skill_name": "component_count",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.0005519632927,
+  "supply_current_B": 0.0005519632927,
+  "supply_current_B_exact": "42801/77543200"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 6.0
+  },
+  "circuit_id": "c0018",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "10k",
+    "label_style": "rkm",
+    "value": 10000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "1k2",
+    "label_style": "rkm",
+    "value": 1200
+   },
+   "R3": {
+    "kind": "R",
+    "label": "120 Ω",
+    "label_style": "plain",
+    "value": 120
+   },
+   "R4": {
+    "kind": "R",
+    "label": "3k3",
+    "label_style": "rkm",
+    "value": 3300
+   },
+   "R5": {
+    "kind": "R",
+    "label": "820Ω",
+    "label_style": "kohm",
+    "value": 820
+   },
+   "R6": {
+    "kind": "R",
+    "label": "39000 Ω",
+    "label_style": "plain",
+    "value": 39000
+   }
+  },
+  "family": "ladder",
+  "has_distractor": false,
+  "n_components": 6,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "c": [
+        {
+         "n": "R3",
+         "t": "L"
+        },
+        {
+         "c": [
+          {
+           "n": "R4",
+           "t": "L"
+          },
+          {
+           "c": [
+            {
+             "n": "R5",
+             "t": "L"
+            },
+            {
+             "n": "R6",
+             "t": "L"
+            }
+           ],
+           "t": "S"
+          }
+         ],
+         "t": "P"
+        }
+       ],
+       "t": "S"
+      }
+     ],
+     "t": "P"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans",
+  "fontsize": 14,
+  "lw": 1.5,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0018-L0-P1",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

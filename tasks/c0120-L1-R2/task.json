@@ -1,0 +1,141 @@
+{
+ "answer": 5.0,
+ "answer_display": "5",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0120",
+ "counterfactuals": {
+  "ignored_switch": [
+   5.0,
+   0.0
+  ],
+  "misread_value": [
+   5.0
+  ]
+ },
+ "evidence": {
+  "checked": 3,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "87a8c5a0086e323dfa7c5d7afb35eeaee3266c88db8ee43147c2f7b2ab006193",
+ "image_size": [
+  1024,
+  310
+ ],
+ "layout": {
+  "mirror": true,
+  "parallel": true,
+  "perm_seed": "c0120-v1-0",
+  "series": false,
+  "spacing": 1.0,
+  "variant": 1
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 2,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R1",
+   "value": 2700.0
+  }
+ ],
+ "perception_partner": "c0120-L1-P2",
+ "question": "With the switches exactly as drawn, what is the magnitude of the voltage across R1, in volts? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in volts, no units.",
+ "question_key": {
+  "quantity": "voltage",
+  "skill": "R2",
+  "target": "R1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R2",
+ "skill_name": "current_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.001851851852,
+  "supply_current_B": 0.001851851852,
+  "supply_current_B_exact": "1/540"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "circuit_id": "c0120",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "2k7",
+    "label_style": "rkm",
+    "value": 2700
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "n_components": 2,
+  "profile": "resistive",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "S1",
+     "t": "L"
+    },
+    {
+     "n": "R1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "lw": 2.0,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0120-L1-R2",
+ "tier": "L1",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": "c0120-R2",
+ "unit": "V",
+ "valid_labels": null,
+ "variant": "L1"
+}

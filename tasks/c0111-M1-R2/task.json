@@ -1,0 +1,326 @@
+{
+ "answer": 0.07048104644,
+ "answer_display": "0.07048",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0111",
+ "counterfactuals": {
+  "misread_value": [
+   0.05558295028,
+   0.07242220459,
+   0.03525754933,
+   0.07830387083,
+   0.01403864122,
+   0.1178712048,
+   0.1290459832,
+   0.0208599181,
+   0.0368209135,
+   0.07856845693,
+   0.1167892967,
+   0.06456046026,
+   0.007374891451,
+   0.4883978312,
+   0.0954592543,
+   0.02544940365,
+   0.05303512664,
+   0.07287838289
+  ]
+ },
+ "evidence": {
+  "checked": 12,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "28f2e965bd60c4491fd56b2aa9127c228b6b738fc8d215f51e014269c9e9b11b",
+ "image_size": [
+  1526,
+  431
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0111-mp",
+ "minimal_pair_role": "variant",
+ "mutation": {
+  "from": 39000,
+  "target": "R9",
+  "to": 270,
+  "type": "change_value"
+ },
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 220.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R3",
+   "value": 3300.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 6,
+   "name": "R4",
+   "value": 2200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 7,
+   "name": "R5",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 5,
+   "name": "R6",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 5,
+   "name": "R7",
+   "value": 33000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R8",
+   "value": 4700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 8,
+   "name": "R9",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 8,
+   "n2": 9,
+   "name": "R10",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 9,
+   "n2": 0,
+   "name": "R11",
+   "value": 270.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R7, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
+ "question_key": {
+  "quantity": "current",
+  "skill": "R2",
+  "target": "R7"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R2",
+ "skill_name": "current_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.001624445832,
+  "supply_current_B": 0.001624445832,
+  "supply_current_B_exact": "2027577/1248165350"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "circuit_id": "c0111",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "220 Ω",
+    "label_style": "plain",
+    "value": 220
+   },
+   "R10": {
+    "kind": "R",
+    "label": "820Ω",
+    "label_style": "kohm",
+    "value": 820
+   },
+   "R11": {
+    "kind": "R",
+    "label": "270Ω",
+    "label_style": "kohm",
+    "value": 270
+   },
+   "R2": {
+    "kind": "R",
+    "label": "820Ω",
+    "label_style": "kohm",
+    "value": 820
+   },
+   "R3": {
+    "kind": "R",
+    "label": "3.3kΩ",
+    "label_style": "kohm",
+    "value": 3300
+   },
+   "R4": {
+    "kind": "R",
+    "label": "2k2",
+    "label_style": "rkm",
+    "value": 2200
+   },
+   "R5": {
+    "kind": "R",
+    "label": "820R",
+    "label_style": "rkm",
+    "value": 820
+   },
+   "R6": {
+    "kind": "R",
+    "label": "180R",
+    "label_style": "rkm",
+    "value": 180
+   },
+   "R7": {
+    "kind": "R",
+    "label": "33000 Ω",
+    "label_style": "plain",
+    "value": 33000
+   },
+   "R8": {
+    "kind": "R",
+    "label": "4700 Ω",
+    "label_style": "plain",
+    "value": 4700
+   },
+   "R9": {
+    "kind": "R",
+    "label": "270R",
+    "label_style": "rkm",
+    "value": 270
+   }
+  },
+  "family": "bridge",
+  "has_distractor": false,
+  "n_components": 11,
+  "profile": "resistive",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "n": "R3",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      },
+      {
+       "n": "R6",
+       "t": "L"
+      },
+      {
+       "n": "R7",
+       "t": "L"
+      },
+      {
+       "n": "R8",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "R9",
+     "t": "L"
+    },
+    {
+     "n": "R10",
+     "t": "L"
+    },
+    {
+     "n": "R11",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "lw": 2.5,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0111-M1-R2",
+ "tier": "L4",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": null,
+ "unit": "mA",
+ "valid_labels": null,
+ "variant": "M1"
+}

@@ -1,0 +1,139 @@
+{
+ "answer": 0.0,
+ "answer_display": "0",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0116",
+ "counterfactuals": {
+  "ignored_switch": [
+   17.64705882,
+   0.0
+  ],
+  "misread_value": [
+   0.0
+  ]
+ },
+ "evidence": {
+  "checked": 3,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "549f25e152bef9f28f54a84cc04bc2cb9652fa1e8044c2ba8e6597b13af5f78e",
+ "image_size": [
+  1024,
+  310
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 2,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R1",
+   "value": 680.0
+  }
+ ],
+ "perception_partner": "c0116-L0-P2",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R1, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
+ "question_key": {
+  "quantity": "current",
+  "skill": "R2",
+  "target": "R1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R2",
+ "skill_name": "current_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 1.199999184e-08,
+  "supply_current_B": 1.199999184e-08,
+  "supply_current_B_exact": "1/83333390"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "circuit_id": "c0116",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "680 Ω",
+    "label_style": "plain",
+    "value": 680
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "n_components": 2,
+  "profile": "led",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "S1",
+     "t": "L"
+    },
+    {
+     "n": "R1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Serif",
+  "fontsize": 13,
+  "lw": 2.0,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0116-L0-R2",
+ "tier": "L1",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": null,
+ "unit": "mA",
+ "valid_labels": null,
+ "variant": "L0"
+}

@@ -1,0 +1,259 @@
+{
+ "answer": [
+  "D1"
+ ],
+ "answer_display": "D1",
+ "answer_type": "labelset",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0006",
+ "counterfactuals": {
+  "missed_orientation": [
+   [
+    "D1",
+    "D2"
+   ]
+  ]
+ },
+ "evidence": {
+  "checked": 9,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series_parallel",
+ "image": "image.png",
+ "image_sha256": "b93458fdfece2c7d4ff827a2ed2510807291918df497a9bdf1efb05b9a8b8fe7",
+ "image_size": [
+  1070,
+  467
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 330.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R3",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 5,
+   "name": "R4",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 5,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 6,
+   "name": "R5",
+   "value": 1500.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 0,
+   "n2": 6,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R6",
+   "value": 680.0
+  }
+ ],
+ "perception_partner": "c0006-L0-P3",
+ "question": "With the switches exactly as drawn, which LEDs are lit? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
+ "question_key": {
+  "skill": "R3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R3",
+ "skill_name": "led_logic_state",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true,
+   "D2": false
+  },
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.01092437475,
+  "supply_current_B": 0.01092437475,
+  "supply_current_B_exact": "260000509/23800035700"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "circuit_id": "c0006",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "330 Ω",
+    "label_style": "plain",
+    "value": 330
+   },
+   "R2": {
+    "kind": "R",
+    "label": "270Ω",
+    "label_style": "kohm",
+    "value": 270
+   },
+   "R3": {
+    "kind": "R",
+    "label": "120R",
+    "label_style": "rkm",
+    "value": 120
+   },
+   "R4": {
+    "kind": "R",
+    "label": "120 Ω",
+    "label_style": "plain",
+    "value": 120
+   },
+   "R5": {
+    "kind": "R",
+    "label": "1k5",
+    "label_style": "rkm",
+    "value": 1500
+   },
+   "R6": {
+    "kind": "R",
+    "label": "680R",
+    "label_style": "rkm",
+    "value": 680
+   }
+  },
+  "family": "series_parallel",
+  "has_distractor": false,
+  "n_components": 8,
+  "profile": "led",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "D1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "c": [
+      {
+       "n": "R5",
+       "t": "L"
+      },
+      {
+       "n": "D2",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "n": "R6",
+     "t": "L"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Serif",
+  "fontsize": 14,
+  "lw": 1.5,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0006-L0-R3",
+ "tier": "L3",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": [
+  "D1",
+  "D2"
+ ],
+ "variant": "L0"
+}

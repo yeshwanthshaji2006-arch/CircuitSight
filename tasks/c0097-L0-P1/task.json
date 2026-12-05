@@ -1,0 +1,168 @@
+{
+ "answer": 4,
+ "answer_display": "4",
+ "answer_type": "int",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0097",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 4,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "parallel",
+ "image": "image.png",
+ "image_sha256": "3791f5a07bbd32ff2f9e1cd861f8f0139087a23b29330c9701cb22f7e82dbc05",
+ "image_size": [
+  1024,
+  518
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 6.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R1",
+   "value": 1200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R2",
+   "value": 330.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R3",
+   "value": 8200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R4",
+   "value": 5600.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "How many resistors are drawn in this schematic? Count every resistor symbol, including any that is not connected at both ends. Answer with only an integer.",
+ "question_key": {
+  "kind": "R",
+  "skill": "P1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P1",
+ "skill_name": "component_count",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.02498495407,
+  "supply_current_B": 0.02498495407,
+  "supply_current_B_exact": "31551/1262800"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 6.0
+  },
+  "circuit_id": "c0097",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "1.2kΩ",
+    "label_style": "kohm",
+    "value": 1200
+   },
+   "R2": {
+    "kind": "R",
+    "label": "330Ω",
+    "label_style": "kohm",
+    "value": 330
+   },
+   "R3": {
+    "kind": "R",
+    "label": "8.2kΩ",
+    "label_style": "kohm",
+    "value": 8200
+   },
+   "R4": {
+    "kind": "R",
+    "label": "5.6kΩ",
+    "label_style": "kohm",
+    "value": 5600
+   }
+  },
+  "family": "parallel",
+  "has_distractor": false,
+  "n_components": 4,
+  "profile": "resistive",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "n": "R3",
+     "t": "L"
+    },
+    {
+     "n": "R4",
+     "t": "L"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "lw": 1.5,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0097-L0-P1",
+ "tier": "L2",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

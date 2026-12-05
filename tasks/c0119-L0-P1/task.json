@@ -1,0 +1,310 @@
+{
+ "answer": 3,
+ "answer_display": "3",
+ "answer_type": "int",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0119",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 3,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "12357fb026f7f3d8ed127e48e8b8b1653e1a6c61de3985568e810c1f88806cd9",
+ "image_size": [
+  1090,
+  567
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 3900.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 2,
+   "n2": 4,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 5,
+   "name": "R3",
+   "value": 1800.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 5,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 6,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R4",
+   "value": 470.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 2,
+   "n2": 8,
+   "name": "D3",
+   "value": 2.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 8,
+   "n2": 9,
+   "name": "S3",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 9,
+   "n2": 0,
+   "name": "R5",
+   "value": 680.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "How many LEDs (light-emitting diodes) are in this schematic? Answer with only an integer.",
+ "question_key": {
+  "kind": "LED",
+  "skill": "P1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P1",
+ "skill_name": "component_count",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true,
+   "D2": true,
+   "D3": true
+  },
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.003535365106,
+  "supply_current_B": 0.003535365106,
+  "supply_current_B_exact": "19841364087349/5612253188778360"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "circuit_id": "c0119",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D3": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "180R",
+    "label_style": "rkm",
+    "value": 180
+   },
+   "R2": {
+    "kind": "R",
+    "label": "3900 Ω",
+    "label_style": "plain",
+    "stub": true,
+    "value": 3900
+   },
+   "R3": {
+    "kind": "R",
+    "label": "1800 Ω",
+    "label_style": "plain",
+    "value": 1800
+   },
+   "R4": {
+    "kind": "R",
+    "label": "470R",
+    "label_style": "rkm",
+    "value": 470
+   },
+   "R5": {
+    "kind": "R",
+    "label": "680R",
+    "label_style": "rkm",
+    "value": 680
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S3": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": true,
+  "n_components": 11,
+  "profile": "led",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "X"
+    },
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "D1",
+         "t": "L"
+        },
+        {
+         "n": "R3",
+         "t": "L"
+        },
+        {
+         "n": "S1",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "S2",
+         "t": "L"
+        },
+        {
+         "n": "R4",
+         "t": "L"
+        },
+        {
+         "n": "D2",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "D3",
+         "t": "L"
+        },
+        {
+         "n": "S3",
+         "t": "L"
+        },
+        {
+         "n": "R5",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      }
+     ],
+     "t": "P"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Serif",
+  "fontsize": 14,
+  "lw": 2.5,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0119-L0-P1",
+ "tier": "L4",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.0
+ },
+ "twin_group": "c0119-P1",
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

@@ -1,0 +1,36 @@
+{
+ "time": "2026-12-05 16:56:13",
+ "tasks": 479,
+ "text_only": true,
+ "offline": true,
+ "models": [
+  {
+   "model": "gpt-6.2-astra__textonly",
+   "rows": 0,
+   "stats": {
+    "skipped_no_cache": 479
+   }
+  },
+  {
+   "model": "gemini-4-hydrogen__textonly",
+   "rows": 0,
+   "stats": {
+    "skipped_no_cache": 479
+   }
+  },
+  {
+   "model": "claude-opus-5-5__textonly",
+   "rows": 0,
+   "stats": {
+    "skipped_no_cache": 479
+   }
+  },
+  {
+   "model": "qwen3-vl-235b__textonly",
+   "rows": 0,
+   "stats": {
+    "skipped_no_cache": 479
+   }
+  }
+ ]
+}

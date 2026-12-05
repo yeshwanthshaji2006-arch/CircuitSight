@@ -1,0 +1,200 @@
+{
+ "answer": [],
+ "answer_display": "NONE",
+ "answer_type": "labelset",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0033",
+ "counterfactuals": {
+  "missed_orientation": [
+   [
+    "D1"
+   ]
+  ]
+ },
+ "evidence": {
+  "checked": 6,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "parallel",
+ "image": "image.png",
+ "image_sha256": "3bfc2a78106add7b56180b009bc99c44eca1c1f4281260d8ad7f13ba61d81d0a",
+ "image_size": [
+  1024,
+  543
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0033-mp",
+ "minimal_pair_role": "variant",
+ "mutation": {
+  "target": "D1",
+  "to_reversed": true,
+  "type": "reverse_led"
+ },
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 6.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R1",
+   "value": 220.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R2",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R3",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 2,
+   "n2": 1,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R4",
+   "value": 180.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "With the switches exactly as drawn, which LEDs are lit? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
+ "question_key": {
+  "skill": "R3"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R3",
+ "skill_name": "led_logic_state",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": false
+  },
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.1372727333,
+  "supply_current_B": 0.1372727333,
+  "supply_current_B_exact": "7550001689/55000009900"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 6.0
+  },
+  "circuit_id": "c0033",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "220R",
+    "label_style": "rkm",
+    "value": 220
+   },
+   "R2": {
+    "kind": "R",
+    "label": "100R",
+    "label_style": "rkm",
+    "value": 100
+   },
+   "R3": {
+    "kind": "R",
+    "label": "120R",
+    "label_style": "rkm",
+    "value": 120
+   },
+   "R4": {
+    "kind": "R",
+    "label": "180R",
+    "label_style": "rkm",
+    "value": 180
+   }
+  },
+  "family": "parallel",
+  "has_distractor": false,
+  "n_components": 5,
+  "profile": "led",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "n": "R3",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "D1",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Serif",
+  "fontsize": 14,
+  "lw": 1.5,
+  "scan": true,
+  "sketch": false
+ },
+ "task_id": "c0033-M1-R3",
+ "tier": "L2",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": [
+  "D1"
+ ],
+ "variant": "M1"
+}

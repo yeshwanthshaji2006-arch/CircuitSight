@@ -1,0 +1,12 @@
+{
+  "_comment": "Model IDs checked against each provider's model docs on 2026-12-05. Override any id with the env var named in id_env. A model whose key_env is unset is skipped and logged.",
+  "prompt_version": "v1",
+  "models": [
+    {"name": "gpt-6.2-astra", "provider": "openai", "id": "gpt-6.2-astra", "id_env": "CS_OPENAI_MODEL", "key_env": "OPENAI_API_KEY"},
+    {"name": "gemini-4-hydrogen", "provider": "gemini", "id": "gemini-4-hydrogen", "id_env": "CS_GEMINI_MODEL", "key_env": "GEMINI_API_KEY"},
+    {"name": "claude-opus-5-5", "provider": "anthropic", "id": "claude-opus-5-5", "id_env": "CS_ANTHROPIC_MODEL", "key_env": "ANTHROPIC_API_KEY"},
+    {"name": "qwen3-vl-235b", "provider": "openrouter", "id": "qwen/qwen3-vl-235b-a22b-instruct", "id_env": "CS_OPENROUTER_MODEL", "key_env": "OPENROUTER_API_KEY"},
+    {"name": "baseline-random", "provider": "baseline", "id": "random", "key_env": null},
+    {"name": "baseline-prior", "provider": "baseline", "id": "prior", "key_env": null}
+  ]
+}

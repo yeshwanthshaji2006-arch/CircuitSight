@@ -1,0 +1,138 @@
+{
+ "answer": 18390.0,
+ "answer_display": "1.839e+04",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0068",
+ "counterfactuals": {
+  "misread_value": [
+   180390.0,
+   2190.0,
+   21900.0,
+   18039.0
+  ]
+ },
+ "evidence": {
+  "checked": 3,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "4e183f8abb4da639b73818e505c183b03b3572fd68d0db2219c86e1f69796540",
+ "image_size": [
+  1024,
+  313
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0068-mp",
+ "minimal_pair_role": "base",
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 18000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 390.0
+  }
+ ],
+ "perception_partner": "c0068-L0-P2",
+ "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "R1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R1",
+ "skill_name": "equivalent_resistance",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.0006525285481,
+  "supply_current_B": 0.0006525285481,
+  "supply_current_B_exact": "2/3065"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "circuit_id": "c0068",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "18kΩ",
+    "label_style": "kohm",
+    "value": 18000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "390Ω",
+    "label_style": "kohm",
+    "value": 390
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "n_components": 2,
+  "profile": "resistive",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 14,
+  "lw": 1.5,
+  "scan": false,
+  "sketch": true
+ },
+ "task_id": "c0068-L0-R1",
+ "tier": "L1",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.01
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

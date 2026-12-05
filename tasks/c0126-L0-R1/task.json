@@ -1,0 +1,243 @@
+{
+ "answer": 997.7041499,
+ "answer_display": "997.7",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0126",
+ "counterfactuals": {
+  "misread_value": [
+   1714.722222,
+   911.4860259,
+   1001.746334,
+   972.2222222,
+   1321.921072,
+   892.4022572,
+   1022.424242,
+   973.7657204,
+   1013.412698,
+   987.9386225,
+   2977.70415,
+   799.7041499,
+   6037.70415,
+   493.7041499
+  ]
+ },
+ "evidence": {
+  "checked": 8,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "01072a5d098a29b352e3349959d7c06acb204ce7be23701cf16f1ff5cea7aa32",
+ "image_size": [
+  1024,
+  431
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R1",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 4700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 2,
+   "name": "R3",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 2,
+   "name": "R4",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 5,
+   "name": "R6",
+   "value": 220.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 0,
+   "name": "R7",
+   "value": 560.0
+  }
+ ],
+ "perception_partner": "c0126-L0-P1",
+ "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "R1"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R1",
+ "skill_name": "equivalent_resistance",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.0120276136,
+  "supply_current_B": 0.0120276136,
+  "supply_current_B_exact": "8964/745285"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "circuit_id": "c0126",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "100Ω",
+    "label_style": "kohm",
+    "value": 100
+   },
+   "R2": {
+    "kind": "R",
+    "label": "4k7",
+    "label_style": "rkm",
+    "value": 4700
+   },
+   "R3": {
+    "kind": "R",
+    "label": "150Ω",
+    "label_style": "kohm",
+    "value": 150
+   },
+   "R4": {
+    "kind": "R",
+    "label": "390Ω",
+    "label_style": "kohm",
+    "value": 390
+   },
+   "R5": {
+    "kind": "R",
+    "label": "270 Ω",
+    "label_style": "plain",
+    "value": 270
+   },
+   "R6": {
+    "kind": "R",
+    "label": "220Ω",
+    "label_style": "kohm",
+    "value": 220
+   },
+   "R7": {
+    "kind": "R",
+    "label": "560R",
+    "label_style": "rkm",
+    "value": 560
+   }
+  },
+  "family": "bridge",
+  "has_distractor": false,
+  "n_components": 7,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "R6",
+     "t": "L"
+    },
+    {
+     "n": "R7",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 14,
+  "lw": 2.0,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0126-L0-R1",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.01
+ },
+ "twin_group": "c0126-R1",
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

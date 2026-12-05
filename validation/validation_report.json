@@ -1,0 +1,59 @@
+{
+ "tasks": 479,
+ "schema_valid": 479,
+ "schema_errors": [],
+ "hash_mismatch": [],
+ "images_rerendered": 259,
+ "image_inconsistent": [],
+ "answer_rederived_ok": 479,
+ "answer_errors": [],
+ "solver_ab_disagree": [],
+ "twin_groups": 70,
+ "twin_bad": [],
+ "pair_groups": 39,
+ "pair_bad": [],
+ "determinism": {
+  "identical": true,
+  "digest": "280393e03514453ce54def280f6d010a0b04c2b6ab40c05640892eaf408af7a4",
+  "files": 959,
+  "differing_files": []
+ },
+ "ngspice": "ngspice not installed here (it is installed in the Docker image)",
+ "solver_study": {
+  "n": 500,
+  "seed": 42,
+  "agree": 500,
+  "disagree": 0,
+  "agreement_rate": 1.0,
+  "seconds": 6.7,
+  "ngspice": "not installed",
+  "by_family": {
+   "bridge": {
+    "n": 63,
+    "agree": 63
+   },
+   "ladder": {
+    "n": 65,
+    "agree": 65
+   },
+   "parallel": {
+    "n": 105,
+    "agree": 105
+   },
+   "series": {
+    "n": 88,
+    "agree": 88
+   },
+   "series_parallel": {
+    "n": 75,
+    "agree": 75
+   },
+   "switch_led": {
+    "n": 104,
+    "agree": 104
+   }
+  }
+ },
+ "seconds": 140.9,
+ "all_passed": true
+}

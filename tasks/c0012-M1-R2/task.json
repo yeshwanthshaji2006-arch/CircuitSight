@@ -1,0 +1,164 @@
+{
+ "answer": 3.043478261,
+ "answer_display": "3.043",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0012",
+ "counterfactuals": {
+  "misread_value": [
+   0.3167420814,
+   21.875,
+   2.1875,
+   3.167420814
+  ]
+ },
+ "evidence": {
+  "checked": 4,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "df3e6a3f839aa4b2eb3b7cdc5feb9bcf0478f7841133bc02ddcaeea220f14c67",
+ "image_size": [
+  1024,
+  308
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0012-mp",
+ "minimal_pair_role": "variant",
+ "mutation": {
+  "from": 680,
+  "target": "R2",
+  "to": 100,
+  "type": "change_value"
+ },
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 1,
+   "n2": 2,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 2200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R2",
+   "value": 100.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R2, in milliamperes? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only a number in milliamperes (mA), no units.",
+ "question_key": {
+  "quantity": "current",
+  "skill": "R2",
+  "target": "R2"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "R2",
+ "skill_name": "current_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.003043478261,
+  "supply_current_B": 0.003043478261,
+  "supply_current_B_exact": "7/2300"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "circuit_id": "c0012",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "2k2",
+    "label_style": "rkm",
+    "value": 2200
+   },
+   "R2": {
+    "kind": "R",
+    "label": "100R",
+    "label_style": "rkm",
+    "value": 100
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "n_components": 3,
+  "profile": "led",
+  "tier": "L1",
+  "tree": {
+   "c": [
+    {
+     "n": "D1",
+     "t": "L"
+    },
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Serif",
+  "fontsize": 12,
+  "lw": 2.0,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0012-M1-R2",
+ "tier": "L1",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": null,
+ "unit": "mA",
+ "valid_labels": null,
+ "variant": "M1"
+}

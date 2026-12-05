@@ -118,8 +118,11 @@ def answer_for(key, spec, net, sol):
         return spec["battery"]["volts"] / sol["supply_current"]
     if s == "R2":
         n = key["target"]
+        i = abs(sol["current"][n])
+        if i < C.I_SNAP:  # leakage-only current: the ideal circuit carries none
+            return 0.0
         if key["quantity"] == "current":
-            return abs(sol["current"][n]) * 1000.0
+            return i * 1000.0
         return abs(sol["drop"][n])
     if s == "R3":
         return lit_set(spec, sol)

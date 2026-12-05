@@ -1,0 +1,312 @@
+{
+ "answer": 680,
+ "answer_display": "680",
+ "answer_type": "float",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0095",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series_parallel",
+ "image": "image.png",
+ "image_sha256": "b4e156d6423ab55e3531a87e3ba16f63d7ae49b6c9a02af366216852ef63e4b4",
+ "image_size": [
+  1244,
+  545
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 1,
+   "n2": 2,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R2",
+   "value": 680.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 5,
+   "name": "R3",
+   "value": 470.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 5,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 6,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 6,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 0,
+   "name": "R4",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 8,
+   "name": "R5",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 8,
+   "n2": 0,
+   "name": "R6",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 0,
+   "n2": 9,
+   "name": "R7",
+   "value": 5600.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the resistance of R2, in ohms? Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "P2",
+  "target": "R2"
+ },
+ "schema_version": "1.0",
+ "seed": 42,
+ "skill": "P2",
+ "skill_name": "value_reading",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true,
+   "D2": false
+  },
+  "diode_state_method_A": "iterative",
+  "supply_current_A": 0.030000016,
+  "supply_current_B": 0.030000016,
+  "supply_current_B_exact": "7500016450005061/250000415000046200"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "circuit_id": "c0095",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "390R",
+    "label_style": "rkm",
+    "value": 390
+   },
+   "R2": {
+    "kind": "R",
+    "label": "680 Ω",
+    "label_style": "plain",
+    "value": 680
+   },
+   "R3": {
+    "kind": "R",
+    "label": "470Ω",
+    "label_style": "kohm",
+    "value": 470
+   },
+   "R4": {
+    "kind": "R",
+    "label": "120R",
+    "label_style": "rkm",
+    "value": 120
+   },
+   "R5": {
+    "kind": "R",
+    "label": "120R",
+    "label_style": "rkm",
+    "value": 120
+   },
+   "R6": {
+    "kind": "R",
+    "label": "180 Ω",
+    "label_style": "plain",
+    "value": 180
+   },
+   "R7": {
+    "kind": "R",
+    "label": "5.6kΩ",
+    "label_style": "kohm",
+    "stub": true,
+    "value": 5600
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "series_parallel",
+  "has_distractor": true,
+  "n_components": 11,
+  "profile": "led",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "D1",
+         "t": "L"
+        },
+        {
+         "n": "R1",
+         "t": "L"
+        },
+        {
+         "n": "R2",
+         "t": "L"
+        },
+        {
+         "n": "R3",
+         "t": "L"
+        },
+        {
+         "n": "S1",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "S2",
+         "t": "L"
+        },
+        {
+         "n": "D2",
+         "t": "L"
+        },
+        {
+         "n": "R4",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "R5",
+         "t": "L"
+        },
+        {
+         "n": "R6",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      }
+     ],
+     "t": "P"
+    },
+    {
+     "n": "R7",
+     "t": "X"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans",
+  "fontsize": 12,
+  "lw": 2.0,
+  "scan": false,
+  "sketch": true
+ },
+ "task_id": "c0095-L0-P2",
+ "tier": "L4",
+ "tolerance": {
+  "abs": 1e-06,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

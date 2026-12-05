@@ -1,0 +1,14 @@
+[
+ {
+  "circuit_id": "c0037",
+  "attempt": 0,
+  "reason": "led_near_threshold",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0099",
+  "attempt": 0,
+  "reason": "led_near_threshold",
+  "diffs": []
+ }
+]
