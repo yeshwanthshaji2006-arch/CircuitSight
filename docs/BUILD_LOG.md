@@ -41,6 +41,11 @@ What we did, what broke, and every manual fix, in order. Dates are IST.
 - **Leak-check measurement fixes:** (a) count base drawings only, since layout twins repeat one question 3 times; (b) the prior guesser uses the mode, not the median, for integer answers; (c) templates with fewer than 10 questions are reported but not judged.
 - Result on the official set: prior guesser 22.3% vs random 14.2%; no template judged leaky.
 
+### Change of plan: zero-cost evaluation
+- Per the team's decision, evaluation now uses free tiers: Gemini Flash plus Groq's Llama 4 Scout and Qwen 3.6 27B (Llama 4 Maverick as fallback). OpenAI/Anthropic/OpenRouter are optional.
+- Added: a Groq client; `python -m circuitsight models --write` (checks IDs against the providers' model lists and probes image input with one tiny request); a per-model rate limiter (Groq 25/min, Gemini 5/min); rate-limit header handling; 429 backoff; clean stop on daily quota with resume from cache; seeded circuit order; a 100-task seeded leak-check sample; coverage and common-subset metrics in the report. 16 new unit tests use a fake clock and a fake HTTP layer.
+- **Risk found while researching limits (unconfirmed, third-party sources, Dec 2026):** Gemini's newest Flash models may allow only about 5 requests/min and **20 requests/day** on the free tier. Flash-Lite may allow about 15/min and 500/day. At 20/day the full 479-task set would take weeks, so the probe falls back to Flash-Lite when needed, and partial coverage is reported honestly. Sources also suggested Groq's Qwen model may be named 3.8 rather than 3.6, and that Llama 4 Scout vision may be paid-only; the probe verifies both.
+
 ### Not done / blocked
 - **Model evaluation is not run yet: no API keys in this session.** The harness is unit-tested against a fake HTTP layer (`tests/test_providers.py`). The team must set keys and run `make evaluate leakcheck report` (see README).
 - **ngspice (Solver C) was never executed on the dev machine.** ngspice is not installed here, and running a downloaded Windows binary was blocked by the agent's safety policy. The deck writer and output parser are written against ngspice's documented `print all` format but are **untested until the first Docker run**. Check `validation/validation_report.md` row 7 after `make validate` in Docker.

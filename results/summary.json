@@ -478,5 +478,25 @@
    "leaky": false,
    "judged": true
   }
+ },
+ "leak_pooled": {},
+ "coverage": {
+  "coverage": {
+   "baseline-prior": {
+    "answered": 479,
+    "of": 479,
+    "fraction": 1.0
+   },
+   "baseline-random": {
+    "answered": 479,
+    "of": 479,
+    "fraction": 1.0
+   }
+  },
+  "common_subset": {
+   "n_tasks": 0,
+   "models": [],
+   "accuracy": {}
+  }
  }
 }

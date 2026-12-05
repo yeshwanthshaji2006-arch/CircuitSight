@@ -1,12 +1,14 @@
 """Run models on the tasks, cache every response on disk, grade with checker.py.
 
-    python -m circuitsight evaluate --models all [--limit 30] [--text-only] [--offline]
+    python -m circuitsight evaluate --models all [--limit 30] [--text-only [--sample 100]] [--offline]
 
 * Responses are cached in results/cache/<model>/<sha256>.json, keyed by model id + prompt version
   + question + image hash + mode. Re-runs are free and repeatable; --offline uses the cache only
   (this is how `make demo` reproduces the report without API keys).
 * Models without an API key are skipped and logged (results/run_log.json).
-* --text-only sends the question WITHOUT the image (leak check).
+* --text-only sends the question WITHOUT the image (leak check), on a seeded 100-task sample.
+* Free-tier models carry an `rpm` in models.json: requests are sequential and throttled, 429s are
+  waited out, and a daily-quota error stops that model cleanly (rerun later to resume from cache).
 * Two offline baselines always run: baseline-random (chance) and baseline-prior (answers from the
   task set's answer distribution, i.e. the best any text-only guesser could do with no image).
 """
@@ -17,6 +19,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import statistics
 import time
 from collections import Counter, defaultdict
@@ -48,23 +51,36 @@ def load_dotenv(path=".env"):
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)
-                if v.strip() and k.strip() not in os.environ:
-                    os.environ[k.strip()] = v.strip().strip('"').strip("'")
+                v = re.split(r"\s+#", " " + v, maxsplit=1)[0].strip().strip('"').strip("'")  # drop inline comment
+                if v and not v.startswith("#") and k.strip() not in os.environ:
+                    os.environ[k.strip()] = v
 
 
-def select_tasks(tasks, limit):
-    """Deterministic subset that keeps whole circuits (so twin / pair groups stay complete)."""
-    if not limit or limit >= len(tasks):
-        return tasks
+def select_tasks(tasks, limit, seed=42):
+    """Deterministic subset made of WHOLE circuits (so twin / pair groups stay complete).
+
+    Circuits are taken in a seeded random order, so a run that stops early (limit, or a daily
+    free-tier quota) is still an unbiased sample across tiers and families."""
     by_c = defaultdict(list)
     for t in tasks:
         by_c[t["circuit_id"]].append(t)
+    order = sorted(by_c)
+    random.Random(f"eval-order|{seed}").shuffle(order)
     out = []
-    for cid in sorted(by_c):
-        if len(out) >= limit:
+    for cid in order:
+        if limit and len(out) >= limit:
             break
         out.extend(by_c[cid])
     return out
+
+
+def text_only_sample(tasks, k=100, seed=42):
+    """Seeded random sample of k base-drawing tasks for the no-image leak check."""
+    base = [t for t in tasks if t["variant"] == "L0"]
+    if k <= 0 or k >= len(base):
+        return base
+    pick = random.Random(f"leak-sample|{seed}").sample(base, k)
+    return sorted(pick, key=lambda t: t["task_id"])
 
 
 def render_key(task):
@@ -146,6 +162,9 @@ def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, pr
     cache_dir = os.path.join(out_dir, "cache", m["name"])
     os.makedirs(cache_dir, exist_ok=True)
     stats = Counter()
+    limiter = providers.RateLimiter(m["rpm"]) if m.get("rpm") else None
+    stop = {"reason": None}
+    t_start = time.time()
 
     def one(t):
         ck = cache_key(m["id"], cfg["prompt_version"], t, text_only)
@@ -159,8 +178,17 @@ def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, pr
         if offline or not key:
             stats["skipped_no_cache"] += 1
             return None
+        if stop["reason"]:
+            stats["not_run_quota"] += 1
+            return None
         png = None if text_only else read_png(tasks_dir, t)
-        rec = providers.call(m["provider"], m["id"], key, t["question"], png)
+        try:
+            rec = providers.call(m["provider"], m["id"], key, t["question"], png, limiter=limiter)
+        except providers.QuotaExhausted as exc:
+            stop["reason"] = str(exc)
+            stats["not_run_quota"] += 1
+            log(f"  {name}: QUOTA EXHAUSTED -> stopping this model; rerun later to resume from cache. ({exc})")
+            return None
         rec.update({"model_id": m["id"], "task_id": t["task_id"], "mode": "text-only" if text_only else "image",
                     "prompt_version": cfg["prompt_version"]})
         stats["api_call"] += 1
@@ -169,17 +197,24 @@ def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, pr
                 json.dump(rec, f, indent=1, ensure_ascii=False)
         else:
             stats["api_error"] += 1
+        if stats["api_call"] % 25 == 0:
+            rate = stats["api_call"] / max(1e-9, time.time() - t_start) * 60
+            log(f"  {name}: {stats['api_call']} calls, {stats['cache_hit']} cached, {stats['api_error']} errors "
+                f"({rate:.1f}/min)")
         return _row(m, t, {**rec, "cached": False})
 
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        for r in ex.map(one, tasks):
-            if r is not None:
-                rows.append(r)
+    if limiter:  # rate-limited free tier: strictly sequential, throttled
+        results = [one(t) for t in tasks]
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            results = list(ex.map(one, tasks))
+    rows = [r for r in results if r is not None]
     log(f"  {name}: {len(rows)}/{len(tasks)} rows ({dict(stats)})")
+    status = "complete" if len(rows) == len(tasks) else ("quota_exhausted" if stop["reason"] else "partial")
     if not rows:
-        return {"model": name, "rows": 0, "stats": dict(stats)}
+        return {"model": name, "rows": 0, "stats": dict(stats), "status": status, "stop_reason": stop["reason"]}
     out = _write(rows, out_dir, name)
-    out["stats"] = dict(stats)
+    out.update({"stats": dict(stats), "status": status, "stop_reason": stop["reason"]})
     return out
 
 
@@ -204,32 +239,50 @@ def _write(rows, out_dir, name):
 
 
 def run(tasks_dir="tasks", out_dir="results", models="all", limit=0, text_only=False, offline=False,
-        workers=4, log=print):
+        workers=4, sample=100, log=print):
     load_dotenv()
     cfg = load_models()
-    tasks = select_tasks(load_tasks(tasks_dir), limit)
-    prior = make_prior(load_tasks(tasks_dir))
+    all_tasks = load_tasks(tasks_dir)
+    tasks = text_only_sample(all_tasks, sample) if text_only else select_tasks(all_tasks, limit)
+    if text_only and limit:
+        tasks = tasks[:limit]
+    prior = make_prior(all_tasks)
     wanted = None if models == "all" else set(models.split(","))
     run_log = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "tasks": len(tasks), "text_only": text_only,
                "offline": offline, "models": []}
-    log(f"evaluating {len(tasks)} tasks ({'TEXT ONLY' if text_only else 'with images'}"
+    log(f"evaluating {len(tasks)} tasks ({'TEXT ONLY, seeded sample of base drawings' if text_only else 'with images'}"
         f"{', offline/cache only' if offline else ''})")
+    todo = []
     for m in cfg["models"]:
         if wanted and m["name"] not in wanted:
             continue
+        if m.get("enabled") is False:
+            continue
         if m["provider"] != "baseline" and not os.environ.get(m["key_env"]) and not offline:
             has_cache = os.path.isdir(os.path.join(out_dir, "cache", m["name"]))
-            log(f"  {m['name']}: {m['key_env']} not set -> {'using cache only' if has_cache else 'SKIPPED'}")
+            note = "optional" if m.get("optional") else "required"
+            log(f"  {m['name']}: {m['key_env']} not set ({note}) -> {'using cache only' if has_cache else 'SKIPPED'}")
             run_log["models"].append({"model": m["name"], "status": f"no key ({m['key_env']})",
-                                      "cache_only": has_cache})
+                                      "optional": bool(m.get("optional")), "cache_only": has_cache})
             if not has_cache:
                 continue
-        res = run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, prior, log)
-        if res:
-            run_log["models"].append(res)
+        if m.get("rpm") and not offline and os.environ.get(m.get("key_env") or ""):
+            log(f"  {m['name']}: throttled to {m['rpm']} requests/min "
+                f"(~{len(tasks) / m['rpm']:.0f} min if nothing is cached)")
+        todo.append(m)
+    # each model in its own thread so free-tier throttling of one does not hold up the others
+    results = {}
+    with ThreadPoolExecutor(max_workers=max(1, len(todo))) as ex:
+        futs = {m["name"]: ex.submit(run_model, m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers,
+                                     prior, log) for m in todo}
+        for name, fu in futs.items():
+            results[name] = fu.result()
+    for m in todo:
+        if results.get(m["name"]):
+            run_log["models"].append(results[m["name"]])
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "run_log_textonly.json" if text_only else "run_log.json"), "w",
-              encoding="utf-8") as f:
+              encoding="utf-8", newline="\n") as f:
         json.dump(run_log, f, indent=1)
     return run_log
 
@@ -239,12 +292,15 @@ def main(argv=None):
     ap.add_argument("--tasks", default="tasks")
     ap.add_argument("--out", default="results")
     ap.add_argument("--models", default="all", help="'all' or comma-separated names from models.json")
-    ap.add_argument("--limit", "--n", type=int, default=0, help="evaluate only the first ~N tasks (whole circuits)")
+    ap.add_argument("--limit", "--n", type=int, default=0,
+                    help="evaluate only ~N tasks (whole circuits, seeded random order)")
     ap.add_argument("--text-only", action="store_true", help="leak check: send questions without images")
+    ap.add_argument("--sample", type=int, default=100,
+                    help="text-only: seeded random sample size of base-drawing tasks (0 = all)")
     ap.add_argument("--offline", action="store_true", help="never call APIs; use cached responses only")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=4, help="parallel requests for models WITHOUT an rpm limit")
     a = ap.parse_args(argv)
-    run(a.tasks, a.out, a.models, a.limit, a.text_only, a.offline, a.workers)
+    run(a.tasks, a.out, a.models, a.limit, a.text_only, a.offline, a.workers, a.sample)
 
 
 if __name__ == "__main__":

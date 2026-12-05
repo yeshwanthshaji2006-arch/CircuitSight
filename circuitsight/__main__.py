@@ -4,6 +4,7 @@
     python -m circuitsight validate                         # schema, determinism, consistency, solver study
     python -m circuitsight mutate                           # mutation tests -> validation/mutation_report.md
     python -m circuitsight evaluate  --models all           # query models (cached) -> results/raw/
+    python -m circuitsight models    [--write]              # verify model ids + image input, pick Gemini Flash
     python -m circuitsight report                           # metrics, CIs, figures, FINDINGS numbers
     python -m circuitsight samples                          # write 20 sample images to validation/samples/
     python -m circuitsight solver-study --n 500             # Solver A vs B (vs ngspice) agreement study
@@ -27,6 +28,8 @@ def main():
         from .mutate import main as m
     elif cmd == "evaluate":
         from .evaluate import main as m
+    elif cmd == "models":
+        from .models_probe import main as m
     elif cmd == "report":
         from .report import main as m
     elif cmd == "samples":

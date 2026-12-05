@@ -1,11 +1,23 @@
 {
-  "_comment": "Model IDs checked against each provider's model docs on 2026-12-05. Override any id with the env var named in id_env. A model whose key_env is unset is skipped and logged.",
+  "_comment": "Zero-cost plan: Gemini Flash (free tier) + two Groq vision models (free tier). OpenAI/Anthropic/OpenRouter are optional and skipped without a key. Run `python -m circuitsight models --write` to verify ids against each provider's models endpoint, probe image input, pick the Gemini Flash id and enable fallbacks. rpm = our self-imposed request cap per model (<= 25). Override any id with the env var in id_env.",
   "prompt_version": "v1",
   "models": [
-    {"name": "gpt-6.2-astra", "provider": "openai", "id": "gpt-6.2-astra", "id_env": "CS_OPENAI_MODEL", "key_env": "OPENAI_API_KEY"},
-    {"name": "gemini-4-hydrogen", "provider": "gemini", "id": "gemini-4-hydrogen", "id_env": "CS_GEMINI_MODEL", "key_env": "GEMINI_API_KEY"},
-    {"name": "claude-opus-5-5", "provider": "anthropic", "id": "claude-opus-5-5", "id_env": "CS_ANTHROPIC_MODEL", "key_env": "ANTHROPIC_API_KEY"},
-    {"name": "qwen3-vl-235b", "provider": "openrouter", "id": "qwen/qwen3-vl-235b-a22b-instruct", "id_env": "CS_OPENROUTER_MODEL", "key_env": "OPENROUTER_API_KEY"},
+    {"name": "gemini-flash", "provider": "gemini", "id": "gemini-flash-latest", "id_env": "CS_GEMINI_MODEL",
+     "key_env": "GEMINI_API_KEY", "rpm": 5, "free_tier": true,
+     "prefer": ["flash"], "avoid": ["lite", "tts", "live", "image", "audio", "thinking", "exp", "preview"]},
+    {"name": "groq-llama-4-scout", "provider": "groq", "id": "meta-llama/llama-4-scout-17b-16e-instruct",
+     "id_env": "CS_GROQ_MODEL_1", "key_env": "GROQ_API_KEY", "rpm": 25, "free_tier": true},
+    {"name": "groq-qwen3.6-27b", "provider": "groq", "id": "qwen/qwen3.6-27b",
+     "id_env": "CS_GROQ_MODEL_2", "key_env": "GROQ_API_KEY", "rpm": 25, "free_tier": true},
+    {"name": "groq-llama-4-maverick", "provider": "groq", "id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+     "id_env": "CS_GROQ_MODEL_FALLBACK", "key_env": "GROQ_API_KEY", "rpm": 25, "free_tier": true,
+     "enabled": false, "fallback_for": ["groq-llama-4-scout", "groq-qwen3.6-27b"]},
+    {"name": "gpt-6.2-astra", "provider": "openai", "id": "gpt-6.2-astra", "id_env": "CS_OPENAI_MODEL",
+     "key_env": "OPENAI_API_KEY", "optional": true},
+    {"name": "claude-opus-5-5", "provider": "anthropic", "id": "claude-opus-5-5", "id_env": "CS_ANTHROPIC_MODEL",
+     "key_env": "ANTHROPIC_API_KEY", "optional": true},
+    {"name": "qwen3-vl-235b", "provider": "openrouter", "id": "qwen/qwen3-vl-235b-a22b-instruct",
+     "id_env": "CS_OPENROUTER_MODEL", "key_env": "OPENROUTER_API_KEY", "optional": true},
     {"name": "baseline-random", "provider": "baseline", "id": "random", "key_env": null},
     {"name": "baseline-prior", "provider": "baseline", "id": "prior", "key_env": null}
   ]

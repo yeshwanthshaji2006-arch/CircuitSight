@@ -40,8 +40,9 @@ pip install -r requirements.txt
 python -m circuitsight generate --n 150 --seed 42   # tasks/
 python -m circuitsight validate --solver-study 500  # validation/validation_report.md
 python -m circuitsight mutate                       # validation/mutation_report.md
-python -m circuitsight evaluate --models all        # needs keys in .env (see .env.example)
-python -m circuitsight evaluate --models all --text-only   # leak check
+python -m circuitsight models --write              # verify model ids + image input (needs keys in .env)
+python -m circuitsight evaluate --models all        # throttled, cached, resumable
+python -m circuitsight evaluate --models all --text-only   # leak check on a seeded 100-task sample
 python -m circuitsight report                       # results/ + docs/FINDINGS_NUMBERS.md
 python -m pytest -q tests                           # 93 unit tests
 ```
@@ -69,7 +70,9 @@ Quick smoke run: `python -m circuitsight evaluate --limit 30` evaluates only the
 Details: [`validation/`](validation/) and [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) (every manual fix).
 
 ## Model results
-> **Status:** the evaluation harness is complete and tested, but frontier-model runs are pending API keys. Currently `results/` holds the two offline baselines (random 14.2 %, answer-prior 22.3 %). After `make evaluate leakcheck report` with keys, `docs/FINDINGS_NUMBERS.md` and `results/` hold every number. Then commit `results/cache/` so `make demo` reproduces the report offline.
+> **Zero-cost plan:** Gemini Flash (free tier) as the frontier model, plus Llama 4 Scout and Qwen 3.6 27B on Groq's free tier. Paid providers are optional. Requests are throttled to the free limits, and a run stopped by a daily quota resumes from the cache.
+>
+> **Status:** the evaluation harness is complete and tested, but model runs are pending API keys. Currently `results/` holds the two offline baselines (random 14.2 %, answer-prior 22.3 %). After `make evaluate leakcheck report` with keys, `docs/FINDINGS_NUMBERS.md` and `results/` hold every number. Then commit `results/cache/` so `make demo` reproduces the report offline.
 
 ## Repo map
 ```
@@ -85,4 +88,4 @@ models.json        evaluated models (ids overridable by env var)
 ```
 
 ## Declared tools and models
-schemdraw (MIT), matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytesseract/tesseract, ngspice (BSD), pytest. Models: OpenAI GPT, Google Gemini, Anthropic Claude, Qwen3-VL via OpenRouter (see [`models.json`](models.json)). Built with the Claude Code coding agent. Full list with licences: [`docs/TECHNICAL.md`](docs/TECHNICAL.md#7-reused-components-and-tools-all-declared).
+schemdraw (MIT), matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytesseract/tesseract, ngspice (BSD), pytest. Models: Gemini Flash (free tier), Llama 4 Scout and Qwen 3.6 27B via Groq (free tier); optional GPT, Claude, Qwen3-VL via OpenRouter (see [`models.json`](models.json)). Built with the Claude Code coding agent. Full list with licences: [`docs/TECHNICAL.md`](docs/TECHNICAL.md#7-reused-components-and-tools-all-declared).

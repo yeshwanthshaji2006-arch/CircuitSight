@@ -104,11 +104,16 @@ The model under evaluation never sees or influences the reference answers:
 
 ## 6. Evaluation design
 
-- Models: one OpenAI GPT model, one Google Gemini model, one Anthropic Claude model, and one open-weights VLM (Qwen3-VL via OpenRouter). IDs are in `models.json`, overridable by env var. Missing key = skipped and logged.
-- Fixed system prompt + question, temperature 0 (dropped automatically for models that reject it), one retry on API error, responses cached on disk by (model id, prompt version, question, image hash, mode).
+- **Models (zero-cost plan):** the team had no paid API credits, so we evaluate on **free tiers**:
+  - **Gemini Flash** (Google, free tier): the frontier model. `python -m circuitsight models --write` lists the models the key can see, keeps "flash" models that support generateContent, and probes them newest first with one tiny image request. It picks the first that answers, falling back to Flash-Lite if no full Flash model is free on the key.
+  - **Llama 4 Scout 17B** and **Qwen 3.6 27B** on **Groq** (free tier, open-weights vision models, OpenAI-compatible API). The same command checks both IDs against Groq's `/models` endpoint and sends one test image. If either is missing or cannot take images, **Llama 4 Maverick 17B** replaces it.
+  - OpenAI, Anthropic and OpenRouter clients are implemented and tested but **optional**: skipped when no key is present.
+  - *Why free tiers:* the deliverable must be reproducible by a student team at zero cost. Free-tier models also represent what most students and hobbyists actually paste schematics into. *Limitation:* these are not the strongest models of each provider, so results bound "what free assistants can do", not the state of the art.
+- **Staying inside free limits:** each model is capped at its `rpm` from `models.json` (25/min for Groq, 5/min for Gemini Flash; both at or below the published free limits). Requests to one model are sequential. `x-ratelimit-remaining/reset` headers are honoured. A 429 is waited out (`retry-after`, Gemini `retryDelay`, or exponential 15 s→5 min), never retried in a tight loop. A **daily** quota error stops that model cleanly, and the next run resumes from the disk cache. Circuits are processed in a seeded random order, so a run cut short by a quota is still an unbiased sample with complete twin and pair groups. The report shows each model's coverage and a head-to-head on the tasks all models answered.
+- Fixed system prompt + question, temperature 0 (dropped automatically for models that reject it), responses cached on disk by (model id, prompt version, question, render inputs, mode).
 - Metrics: accuracy per model × skill × tier × style with 95 % bootstrap CIs; perception→reasoning gap; layout consistency; minimal-pair sensitivity; format failure rate; error taxonomy.
 - **Error taxonomy is solver-backed.** At generation time we also solve *counterfactual* circuits: all switches closed/open or one flipped, LEDs un-reversed, each resistor misread ×10 or ÷10, stub treated as connected. Each wrong numeric answer is matched against these alternative answers. That is how an error is tagged "ignored switch", "misread value", "missed orientation" or "used distractor"; remaining near-misses are "arithmetic slip".
-- **Leak check:** the same questions without images, for every model with a key, plus the `baseline-prior` guesser.
+- **Leak check:** the same questions without images on a **seeded random sample of 100 base-drawing tasks** (to save free quota), for every model with a key. It is compared with the same model *with* the image on the same 100 tasks, and with the `baseline-prior` guesser on all tasks.
 
 ## 7. Reused components and tools (all declared)
 
@@ -127,7 +132,7 @@ The model under evaluation never sees or influences the reference answers:
 | pytest 9 | unit tests | MIT |
 | DejaVu fonts (bundled with matplotlib) | label text | Bitstream Vera / public domain |
 | Claude Code (Anthropic) | coding agent used to build the repo | - |
-| Evaluated models | GPT (OpenAI), Gemini (Google), Claude (Anthropic), Qwen3-VL (Alibaba, via OpenRouter) | provider terms |
+| Evaluated models | Gemini Flash (Google, free tier); Llama 4 Scout / Maverick (Meta) and Qwen 3.6 27B (Alibaba) served by Groq (free tier); optional GPT, Claude, Qwen3-VL via OpenRouter | provider terms; Llama 4 Community Licence, Apache-2.0 (Qwen) |
 
 No task needs network access at grading time. No credentials are stored in the repo.
 
