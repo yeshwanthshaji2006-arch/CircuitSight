@@ -5,7 +5,7 @@ the Docker image). Task acceptance itself is gated on Solver A vs Solver B so th
 benchmark is byte-identical on machines with and without ngspice.
 
 LED/diode model: a near-ideal SPICE diode (very small emission coefficient N, so it switches
-on with only ~10 mV of extra drop) in series with a Vf DC source. This approximates the ideal
+on with only ~1-2 mV of extra drop) in series with a Vf DC source. This approximates the ideal
 fixed-drop model; agreement is therefore checked with a looser tolerance (2 % / 2 uA).
 """
 from __future__ import annotations
@@ -48,7 +48,7 @@ def to_deck(netlist, title="circuitsight") -> str:
             mid = f"x{n}"
             lines.append(f"D{n} {a} {mid} DIDEAL")
             lines.append(f"VD{n} {mid} {b} DC {e['value']}")
-    lines.append(".model DIDEAL D(IS=1e-14 N=0.02)")
+    lines.append(".model DIDEAL D(IS=1e-14 N=0.002)")
     lines.append(".options gmin=1e-15 reltol=1e-6 abstol=1e-15 vntol=1e-9 itl1=500")
     lines.append(".control")
     lines.append("op")

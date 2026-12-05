@@ -1,0 +1,10 @@
+{
+ "raw": "NONE",
+ "error": null,
+ "latency_s": 1.01,
+ "attempts": 1,
+ "model_id": "qwen/qwen3.8-27b",
+ "task_id": "c0054-L0-R3",
+ "mode": "image",
+ "prompt_version": "v1"
+}

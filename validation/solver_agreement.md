@@ -7,9 +7,9 @@ Random circuits: **500** (seed 42, all tiers L1-L4, all families).
 | Solver A (numpy MNA) vs Solver B (sympy exact nodal), solvable circuits | **450/450 agree (100.0%)** |
 | Shorted-source circuits (closed switches across the battery: no finite solution) | 50; short confirmed by graph + tree + 1 mOhm solve: 50/50 |
 | Disagreements (logged in `solver_disagreements.json`) | 0 |
-| Solver C (ngspice) | not installed on this machine; runs inside Docker |
+| Solver C (ngspice) vs A, conducting parts, 2 % tol | 450/450 agree |
 
-Run time: 5.3 s
+Run time: 14.8 s
 
 ## By family
 

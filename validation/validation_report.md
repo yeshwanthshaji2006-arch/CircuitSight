@@ -1,6 +1,6 @@
 # Validation report
 
-Tasks checked: **524**. Overall: **PASS** (122.4 s)
+Tasks checked: **524**. Overall: **PASS** (295.6 s)
 
 | # | Check | Result |
 |---|---|---|
@@ -11,6 +11,6 @@ Tasks checked: **524**. Overall: **PASS** (122.4 s)
 | 4 | Answer re-derived offline two independent ways (Solver A + independent rule code, Solver B + primary rule code; graph + tree for the 34 shorted-source tasks) | 524/524 |
 | 5a | Layout twins: same answer, different image | 67/67 groups |
 | 5b | Minimal pairs: answer changes | 40/40 pairs |
-| 6 | Determinism: regenerate from seed, compare every file hash | IDENTICAL - 1049 files, digest `5b1a4899aa349788` |
-| 7 | ngspice (Solver C) cross-check | ngspice not installed here (it is installed in the Docker image) |
+| 6 | Determinism: regenerate from seed, compare every file hash | IDENTICAL - 1049 files, digest `625033125c13af59` |
+| 7 | ngspice (Solver C) cross-check | 203/203 netlists agree |
 | 8 | Solver study on 500 fresh random circuits (A vs B) | 450/450 solvable circuits agree; 50/50 shorted sources confirmed by graph + tree + 1 mOhm solve |

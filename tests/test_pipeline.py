@@ -15,6 +15,26 @@ def test_render_is_deterministic():
         assert a == b
 
 
+def test_png_encoder_is_lossless_and_portable():
+    """encode_png uses stdlib zlib (not Pillow's platform-dependent zlib-ng/zlib) and round-trips exactly."""
+    import io
+    import zlib
+
+    import numpy as np
+    from PIL import Image
+
+    from circuitsight.render import encode_png
+
+    rng = np.random.default_rng(0)
+    px = rng.integers(0, 256, size=(37, 53, 3), dtype=np.uint8)
+    png = encode_png(Image.fromarray(px, "RGB"))
+    assert png.startswith(b"\x89PNG\r\n\x1a\n")
+    back = np.asarray(Image.open(io.BytesIO(png)).convert("RGB"))
+    assert (back == px).all()
+    assert encode_png(Image.fromarray(px, "RGB")) == png
+    assert zlib.ZLIB_RUNTIME_VERSION  # the encoder's only compression dependency
+
+
 def test_spec_is_deterministic():
     a = NL.generate_spec(random.Random("x"), "L3", "c0001")
     b = NL.generate_spec(random.Random("x"), "L3", "c0001")

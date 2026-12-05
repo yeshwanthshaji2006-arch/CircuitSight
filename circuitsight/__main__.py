@@ -8,6 +8,7 @@
     python -m circuitsight report                           # metrics, CIs, figures, FINDINGS numbers
     python -m circuitsight samples                          # write 20 sample images to validation/samples/
     python -m circuitsight solver-study --n 500             # Solver A vs B (vs ngspice) agreement study
+    python -m circuitsight viewer                           # viewer.html: browse tasks + model answers offline
 """
 import os
 import sys
@@ -36,6 +37,8 @@ def main():
         from .validate import samples_main as m
     elif cmd == "solver-study":
         from .validate_solvers import main as m
+    elif cmd == "viewer":
+        from .viewer import main as m
     else:
         print(f"unknown command {cmd!r}\n{__doc__}")
         return 2

@@ -1,6 +1,6 @@
 # Generation report
 
-Seed **42**, 140 circuits requested, 140 accepted, **524 tasks**, 232 unique images, 84.0 s.
+Seed **42**, 140 circuits requested, 140 accepted, **524 tasks**, 232 unique images, 212.0 s.
 
 ## Ground-truth and evidence gates
 
@@ -16,7 +16,7 @@ Seed **42**, 140 circuits requested, 140 accepted, **524 tasks**, 232 unique ima
 | Shorted-source circuits: short proven by graph + tree + 1 mOhm solve (A/B not applicable) | 13 accepted, 0 rejected |
 | Design questions dropped because their two derivations disagreed | 0 |
 | Net-label check (every net label visible and paired) | part of the evidence gate above; 34 circuits drawn with net labels |
-| OCR re-read of component names | tesseract not installed (runs in Docker) |
+| OCR re-read of component names | 57.4% of 863 labels |
 
 ## Task mix
 

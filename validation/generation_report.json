@@ -1,7 +1,7 @@
 {
  "seed": 42,
  "n_circuits_requested": 140,
- "seconds": 84.0,
+ "seconds": 212.0,
  "tasks": 524,
  "by_skill": {
   "D1": 23,
@@ -105,5 +105,10 @@
  "solver_agreement_rate": 1.0,
  "solver_drop_rate": 0.0,
  "evidence_pass_rate": 1.0,
- "ocr": "tesseract not installed (runs in Docker)"
+ "ocr": {
+  "images": 140,
+  "labels_recovered": 495,
+  "labels_total": 863,
+  "rate": 0.574
+ }
 }

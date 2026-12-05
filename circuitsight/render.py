@@ -8,7 +8,6 @@ handed to schemdraw with explicit .at()/.to(), so the drawing is fully determini
 """
 from __future__ import annotations
 
-import io
 
 import matplotlib
 
@@ -350,10 +349,33 @@ def render(spec: dict, layout: dict, style: dict) -> tuple[bytes, dict]:
         lab["bbox"] = [round(x0 + ox, 1), round(y0 + oy, 1), round(x1 + ox, 1), round(y1 + oy, 1)]
     if style.get("scan"):
         out = scan_effect(out, seed=hash_seed(spec["circuit_id"]))
-    buf = io.BytesIO()
-    out.save(buf, format="PNG", optimize=False)
     meta = {"width": w, "height": h, "labels": labels, "tree": tree}
-    return buf.getvalue(), meta
+    return encode_png(out), meta
+
+
+def encode_png(img: Image.Image) -> bytes:
+    """Byte-reproducible PNG writer (stdlib zlib, fixed Sub filter, level 9).
+
+    Pillow's own PNG writer is not byte-identical across platforms: the Windows wheel bundles
+    zlib-ng, the Linux wheel classic zlib, so the same pixels compress to different bytes and
+    every image hash would differ between Windows and Docker. Python's `zlib` module is classic
+    zlib on both, and deflate output is deterministic for a given zlib version and settings."""
+    import struct
+    import zlib
+
+    a = np.asarray(img.convert("RGB"), dtype=np.uint8)
+    h, w, _ = a.shape
+    rows = a.reshape(h, w * 3)
+    sub = rows.copy()
+    sub[:, 3:] = rows[:, 3:] - rows[:, :-3]  # PNG filter type 1 (Sub), uint8 wrap-around
+    raw = np.concatenate([np.ones((h, 1), np.uint8), sub], axis=1).tobytes()
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    ihdr = struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)  # 8-bit RGB, no interlace
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw, 9))
+            + chunk(b"IEND", b""))
 
 
 def hash_seed(s: str) -> int:

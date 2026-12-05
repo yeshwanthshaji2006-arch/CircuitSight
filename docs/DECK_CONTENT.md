@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 ## 8. Technologies
-Python 3.12, schemdraw, matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytest, ngspice, tesseract OCR, Docker. Models (free tiers): Google Gemini Flash; Llama 4 and Qwen vision models on Groq. OpenAI / Anthropic / OpenRouter optional. Built with the Claude Code coding agent.
+Python 3.12, schemdraw, matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytest, ngspice, tesseract OCR, Docker. Models (free tiers): Google Gemini Flash; Qwen 3.8 27B vision on Groq. OpenAI / Anthropic / OpenRouter optional. Built with the Claude Code coding agent.
 
 ## 9. Cost
 - All tools are open source (MIT/BSD/Apache).

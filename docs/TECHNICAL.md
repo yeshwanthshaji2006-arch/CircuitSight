@@ -39,7 +39,7 @@ flowchart LR
 | `design.py` | Design-review rules D1-D4, each derived twice by separately written code (see section 3). |
 | `solver_mna.py` | **Solver A.** Modified Nodal Analysis in float64. Closed switches and ON diodes are MNA voltage sources. Ideal-diode states are found by iteration, with enumeration as fallback. |
 | `solver_sympy.py` | **Solver B.** Written separately: exact rational arithmetic (sympy). Closed switches merge nodes (union-find) instead of adding sources. The battery fixes node voltages. *Every* diode-state combination is tried and exactly one must be self-consistent. |
-| `solver_spice.py` | **Solver C.** Exports a SPICE deck and runs ngspice in batch mode. A near-ideal diode (N=0.02) plus a Vf source approximates the fixed-drop model, so it is compared at 2 % tolerance. External cross-check only. |
+| `solver_spice.py` | **Solver C.** Exports a SPICE deck and runs ngspice in batch mode. A near-ideal diode (N=0.002) plus a Vf source approximates the fixed-drop model, so it is compared at 2 % tolerance. External cross-check only. |
 | `render.py`, `layouts.py` | Own box-layout engine; schemdraw draws each part at explicit coordinates. Returns the PNG and the pixel bounding box of every label. Layout twins reorder commutative parts and mirror the drawing. Optional net-label drawing (wires replaced by matching VCC / GND / N1 labels) and a KiCad-like style. |
 | `questions.py` | 11 skills (perception, reasoning, design review), strict answer formats, answer functions of (spec, netlist, solver output). |
 | `checker.py` | Tolerant parser + grader. |

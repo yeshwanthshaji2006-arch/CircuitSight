@@ -27,7 +27,7 @@ Each `tasks/<task_id>/` holds `image.png` and `task.json`. The JSON has the ques
 
 ```bash
 docker build -t circuitsight .
-docker run --rm -v "$PWD/out:/app/out" circuitsight make demo        # no API keys needed
+docker run --rm circuitsight                                         # make demo: no API keys needed
 docker run --rm --env-file .env circuitsight make all                # full run with your keys
 ```
 
@@ -45,7 +45,8 @@ python -m circuitsight models --write              # verify model ids + image in
 python -m circuitsight evaluate --models all        # throttled, cached, resumable
 python -m circuitsight evaluate --models all --text-only   # leak check on a seeded 100-task sample
 python -m circuitsight report                       # results/ + docs/FINDINGS_NUMBERS.md
-python -m pytest -q tests                           # 143 unit tests
+python -m pytest -q tests                           # 145 unit tests
+python -m circuitsight viewer                       # viewer.html: browse every task + model answer offline
 ```
 
 Quick smoke run: `python -m circuitsight evaluate --limit 30` evaluates only the first ~30 tasks (whole circuits, so twin and pair groups stay complete).
@@ -57,11 +58,13 @@ Quick smoke run: `python -m circuitsight evaluate --limit 30` evaluates only the
 | Solver A (numpy MNA) vs Solver B (sympy exact) on every solvable accepted circuit | 130/130 agree, drop rate 0 % |
 | Shorted-source circuits (no DC solution): short proven by graph + tree + 1 mΩ solve | 13/13 |
 | Solver agreement study on 500 fresh random circuits | 450/450 solvable agree; 50/50 shorted confirmed |
+| Solver C (ngspice 44.2, in Docker) vs Solver A | 203/203 benchmark netlists; 450/450 random circuits |
 | Textbook circuits, both solvers / design rules | 13/13 circuits / 18 rule cases |
 | Label-visibility evidence gate (incl. every net label paired) | 140/140 circuits; 232/232 images on re-render |
 | Stored answers re-derived offline two independent ways | 524/524 |
-| Images re-rendered from the netlist, byte-identical | 232/232 |
-| Regenerate from seed → same SHA-256 manifest | identical (1049 files) |
+| Images re-rendered from the netlist, byte-identical | 232/232 (Windows and Linux/Docker) |
+| Regenerate from seed → same SHA-256 manifest | identical (1049 files, digest `625033125c13af59`) on Windows **and** in Docker |
+| `make demo` in Docker, clean state, `--network none`, no API keys | all checks pass, all mutations caught, report rebuilt from cache |
 | Layout twins keep the answer / minimal pairs change it | 67/67 and 40/40 |
 | **Mutation tests:** corrupted answers caught | 1627/1627 |
 | **Mutation tests:** altered images caught (incl. erased net labels) | 224/224 |
@@ -73,22 +76,24 @@ Quick smoke run: `python -m circuitsight evaluate --limit 30` evaluates only the
 Details: [`validation/`](validation/) and [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) (every manual fix).
 
 ## Model results
-> **Zero-cost plan:** Gemini Flash (free tier) as the frontier model, plus Llama 4 Scout and Qwen 3.6 27B on Groq's free tier. Paid providers are optional. Requests are throttled to the free limits, and a run stopped by a daily quota resumes from the cache.
+> **Zero-cost plan:** Gemini 3.8 Flash (Google free tier) and Qwen 3.8 27B (Groq free tier). Paid providers are optional. Requests are throttled to the free limits, and a run stopped by a daily quota resumes from the cache.
 >
-> **Status:** the evaluation harness is complete and tested, but model runs are pending API keys. Currently `results/` holds the two offline baselines (random 14.2 %, answer-prior 22.3 %). After `make evaluate leakcheck report` with keys, `docs/FINDINGS_NUMBERS.md` and `results/` hold every number. Then commit `results/cache/` so `make demo` reproduces the report offline.
+> **Verified free-tier limits (5 Dec 2026):** Gemini 3.8 Flash allows **20 requests/day**; Groq's Qwen 3.8 27B allows **200,000 tokens/day** (about 60-90 image questions). Neither can cover all 524 tasks in a day, so both run on a seeded **stratified sample** (15 tasks per skill, 165 tasks) and are reported as samples with confidence intervals.
+>
+> **Status:** partial. Final numbers are in [`docs/FINDINGS.md`](docs/FINDINGS.md) and [`docs/FINDINGS_NUMBERS.md`](docs/FINDINGS_NUMBERS.md) once the sample is complete. `results/cache/` is committed, so `make demo` rebuilds the report offline with no keys. Browse every task and model answer in `viewer.html` (`python -m circuitsight viewer`).
 
 ## Repo map
 ```
 circuitsight/      netlist.py render.py layouts.py solver_mna.py solver_sympy.py solver_spice.py
                    questions.py checker.py evidence.py factory.py validate.py mutate.py
-                   providers.py evaluate.py report.py
+                   providers.py evaluate.py report.py viewer.py
 tasks/             generated benchmark (image.png + task.json per task, manifest.json)
 validation/        generation, validation, mutation and solver-agreement reports, samples/
 results/           raw model answers, cache/, summary.json, per_task.csv, figures/, error_gallery.md
 docs/              TECHNICAL.md FINDINGS.md FINDINGS_NUMBERS.md BUILD_LOG.md VIDEO_SCRIPT.md DECK_CONTENT.md
-tests/             143 pytest tests
+tests/             145 pytest tests
 models.json        evaluated models (ids overridable by env var)
 ```
 
 ## Declared tools and models
-schemdraw (MIT), matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytesseract/tesseract, ngspice (BSD), pytest. Models: Gemini Flash (free tier), Llama 4 Scout and Qwen 3.6 27B via Groq (free tier); optional GPT, Claude, Qwen3-VL via OpenRouter (see [`models.json`](models.json)). Built with the Claude Code coding agent. Full list with licences: [`docs/TECHNICAL.md`](docs/TECHNICAL.md#7-reused-components-and-tools-all-declared).
+schemdraw (MIT), matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytesseract/tesseract, ngspice (BSD), pytest. Models: Gemini 3.8 Flash (free tier) and Qwen 3.8 27B via Groq (free tier); optional GPT, Claude, Qwen3-VL via OpenRouter (see [`models.json`](models.json)). Built with the Claude Code coding agent. Full list with licences: [`docs/TECHNICAL.md`](docs/TECHNICAL.md#7-reused-components-and-tools-all-declared).

@@ -7,8 +7,11 @@
  "shorted": 50,
  "shorted_confirmed": 50,
  "agreement_rate": 1.0,
- "seconds": 5.3,
- "ngspice": "not installed",
+ "seconds": 14.8,
+ "ngspice": {
+  "checked": 450,
+  "agree": 450
+ },
  "by_family": {
   "bridge": {
    "n": 56,

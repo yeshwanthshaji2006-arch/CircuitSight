@@ -16,7 +16,7 @@
  },
  "family": "switch_led",
  "image": "image.png",
- "image_sha256": "248e48e4724d79441c0040f1851616bceb844efe239312cd8f70eb221ae3daf6",
+ "image_sha256": "44d29917215d0e647c7deb0c7326fe8bc1a625ff5fbd25022a8114e1d06992e8",
  "image_size": [
   1024,
   489
