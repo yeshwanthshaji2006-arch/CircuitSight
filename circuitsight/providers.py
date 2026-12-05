@@ -209,13 +209,24 @@ class RateLimiter:
         with self.lock:
             self.next_at = max(self.next_at, self.clock() + seconds)
 
+    TOKEN_RESERVE = 1500  # one image request costs ~1.1k tokens; below this, wait for the token window
+
     def observe(self, headers):
-        """Groq/OpenAI-style headers: if no requests are left in the window, wait for its reset."""
+        """Groq/OpenAI-style headers: if no requests (or too few tokens) are left in the window, wait
+        for its reset instead of provoking a 429."""
         if not headers:
             return
         rem = headers.get("x-ratelimit-remaining-requests")
         if rem is not None and str(rem).strip() in ("0", "0.0"):
             reset = parse_duration(headers.get("x-ratelimit-reset-requests")) or 60.0
+            self.pause(reset + 1.0)
+        tok = headers.get("x-ratelimit-remaining-tokens")
+        try:
+            low = tok is not None and float(tok) < self.TOKEN_RESERVE
+        except ValueError:
+            low = False
+        if low:
+            reset = parse_duration(headers.get("x-ratelimit-reset-tokens")) or 60.0
             self.pause(reset + 1.0)
 
 

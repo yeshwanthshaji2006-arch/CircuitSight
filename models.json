@@ -1,24 +1,100 @@
 {
-  "_comment": "Zero-cost plan: Gemini Flash (free tier) + two Groq vision models (free tier). OpenAI/Anthropic/OpenRouter are optional and skipped without a key. Run `python -m circuitsight models --write` to verify ids against each provider's models endpoint, probe image input, pick the Gemini Flash id and enable fallbacks. rpm = our self-imposed request cap per model (<= 25). Override any id with the env var in id_env.",
+  "_comment": "Zero-cost plan, verified 2026-12-05 with `python -m circuitsight models`: Gemini 3.8 Flash (free tier) and Qwen 3.8 27B on Groq (free tier; the only vision model the Groq key offers - Llama 4 Scout, Qwen 3.6 and Llama 4 Maverick are not available). OpenAI/Anthropic/OpenRouter are optional and skipped without a key. rpm = our self-imposed request cap per model. Override any id with the env var in id_env.",
   "prompt_version": "v1",
   "models": [
-    {"name": "gemini-flash", "provider": "gemini", "id": "gemini-flash-latest", "id_env": "CS_GEMINI_MODEL",
-     "key_env": "GEMINI_API_KEY", "rpm": 5, "free_tier": true,
-     "prefer": ["flash"], "avoid": ["lite", "tts", "live", "image", "audio", "thinking", "exp", "preview"]},
-    {"name": "groq-llama-4-scout", "provider": "groq", "id": "meta-llama/llama-4-scout-17b-16e-instruct",
-     "id_env": "CS_GROQ_MODEL_1", "key_env": "GROQ_API_KEY", "rpm": 25, "free_tier": true},
-    {"name": "groq-qwen3.6-27b", "provider": "groq", "id": "qwen/qwen3.6-27b",
-     "id_env": "CS_GROQ_MODEL_2", "key_env": "GROQ_API_KEY", "rpm": 25, "free_tier": true},
-    {"name": "groq-llama-4-maverick", "provider": "groq", "id": "meta-llama/llama-4-maverick-17b-128e-instruct",
-     "id_env": "CS_GROQ_MODEL_FALLBACK", "key_env": "GROQ_API_KEY", "rpm": 25, "free_tier": true,
-     "enabled": false, "fallback_for": ["groq-llama-4-scout", "groq-qwen3.6-27b"]},
-    {"name": "gpt-6.2-astra", "provider": "openai", "id": "gpt-6.2-astra", "id_env": "CS_OPENAI_MODEL",
-     "key_env": "OPENAI_API_KEY", "optional": true},
-    {"name": "claude-opus-5-5", "provider": "anthropic", "id": "claude-opus-5-5", "id_env": "CS_ANTHROPIC_MODEL",
-     "key_env": "ANTHROPIC_API_KEY", "optional": true},
-    {"name": "qwen3-vl-235b", "provider": "openrouter", "id": "qwen/qwen3-vl-235b-a22b-instruct",
-     "id_env": "CS_OPENROUTER_MODEL", "key_env": "OPENROUTER_API_KEY", "optional": true},
-    {"name": "baseline-random", "provider": "baseline", "id": "random", "key_env": null},
-    {"name": "baseline-prior", "provider": "baseline", "id": "prior", "key_env": null}
+    {
+      "name": "gemini-flash",
+      "provider": "gemini",
+      "id": "gemini-3.8-flash",
+      "id_env": "CS_GEMINI_MODEL",
+      "key_env": "GEMINI_API_KEY",
+      "rpm": 5,
+      "free_tier": true,
+      "prefer": [
+        "flash"
+      ],
+      "avoid": [
+        "lite",
+        "tts",
+        "live",
+        "image",
+        "audio",
+        "thinking",
+        "exp",
+        "preview"
+      ],
+      "enabled": true,
+      "verified": "2026-12-05: newest Flash listed for the key; answered the probe image correctly"
+    },
+    {
+      "name": "groq-llama-4-scout",
+      "provider": "groq",
+      "id": "meta-llama/llama-4-scout-17b-16e-instruct",
+      "id_env": "CS_GROQ_MODEL_1",
+      "key_env": "GROQ_API_KEY",
+      "rpm": 25,
+      "free_tier": true,
+      "enabled": false,
+      "verified": "2026-12-05: not offered to this Groq key (absent from /openai/v1/models)"
+    },
+    {
+      "name": "groq-qwen3.8-27b",
+      "provider": "groq",
+      "id": "qwen/qwen3.8-27b",
+      "id_env": "CS_GROQ_MODEL_2",
+      "key_env": "GROQ_API_KEY",
+      "rpm": 6,
+      "free_tier": true,
+      "enabled": true,
+      "verified": "2026-12-05: the only vision model on this Groq key; answered the probe image correctly. Headers: 1000 requests/day, 8000 tokens/min; ~1130 tokens per image task, so rpm 6",
+      "replaces": "qwen/qwen3.6-27b (not offered)"
+    },
+    {
+      "name": "groq-llama-4-maverick",
+      "provider": "groq",
+      "id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+      "id_env": "CS_GROQ_MODEL_FALLBACK",
+      "key_env": "GROQ_API_KEY",
+      "rpm": 25,
+      "free_tier": true,
+      "enabled": false,
+      "verified": "2026-12-05: not offered to this Groq key (absent from /openai/v1/models)"
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "provider": "openai",
+      "id": "gpt-6.2-astra",
+      "id_env": "CS_OPENAI_MODEL",
+      "key_env": "OPENAI_API_KEY",
+      "optional": true
+    },
+    {
+      "name": "claude-opus-5-5",
+      "provider": "anthropic",
+      "id": "claude-opus-5-5",
+      "id_env": "CS_ANTHROPIC_MODEL",
+      "key_env": "ANTHROPIC_API_KEY",
+      "optional": true
+    },
+    {
+      "name": "qwen3-vl-235b",
+      "provider": "openrouter",
+      "id": "qwen/qwen3-vl-235b-a22b-instruct",
+      "id_env": "CS_OPENROUTER_MODEL",
+      "key_env": "OPENROUTER_API_KEY",
+      "optional": true
+    },
+    {
+      "name": "baseline-random",
+      "provider": "baseline",
+      "id": "random",
+      "key_env": null
+    },
+    {
+      "name": "baseline-prior",
+      "provider": "baseline",
+      "id": "prior",
+      "key_env": null
+    }
   ]
 }

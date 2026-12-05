@@ -33,11 +33,20 @@ def probe_png() -> bytes:
     return buf.getvalue()
 
 
+LIMIT_HEADERS = ("x-ratelimit-limit-requests", "x-ratelimit-remaining-requests", "x-ratelimit-reset-requests",
+                 "x-ratelimit-limit-tokens", "x-ratelimit-remaining-tokens", "x-ratelimit-reset-tokens")
+LIMITS = {}  # (provider, model id) -> rate-limit headers seen on the probe response
+
+
 def probe(provider, model_id, key):
+    providers._last.headers = {}
     try:
         out = providers.call(provider, model_id, key, PROBE_Q, probe_png(), retries=0, max_rate_waits=1)
     except providers.QuotaExhausted as exc:
         return "no_quota", str(exc)[:160]
+    finally:
+        h = getattr(providers._last, "headers", {}) or {}
+        LIMITS[(provider, model_id)] = {k: h[k] for k in LIMIT_HEADERS if k in h}
     if out["raw"] is not None:
         ok = "red" in out["raw"].lower()
         return ("ok_vision" if ok else "answered_wrong"), out["raw"].strip()[:60]
@@ -140,7 +149,12 @@ def run(write=False, log=print):
         log(f"models.json updated")
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     with open(os.path.join(ROOT, "results", "model_probe.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump([{"name": a, "id": b, "status": c, "detail": d} for a, b, c, d in report], f, indent=1)
+        json.dump([{"name": a, "id": b, "status": c, "detail": d,
+                    "rate_limit_headers": LIMITS.get(("groq" if "groq" in a else "gemini", b), {})}
+                   for a, b, c, d in report], f, indent=1)
+    for (prov, mid), h in LIMITS.items():
+        if h:
+            log(f"  limits {prov}:{mid}: " + ", ".join(f"{k.replace('x-ratelimit-', '')}={v}" for k, v in h.items()))
     return report
 
 

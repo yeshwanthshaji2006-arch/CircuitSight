@@ -200,3 +200,12 @@ def test_dotenv_ignores_inline_comments(tmp_path, monkeypatch):
     assert os.environ["CS_T3"] == "q#x"
     for k in ("CS_T2", "CS_T3"):
         monkeypatch.delenv(k, raising=False)
+
+
+def test_rate_limiter_waits_when_token_window_is_nearly_used():
+    fc = FakeClock()
+    lim = providers.RateLimiter(25, sleep=fc.sleep, clock=fc.clock)
+    lim.acquire()
+    lim.observe({"x-ratelimit-remaining-tokens": "900", "x-ratelimit-reset-tokens": "20s"})
+    lim.acquire()
+    assert fc.t >= 21

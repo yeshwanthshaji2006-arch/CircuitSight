@@ -1,0 +1,30 @@
+[
+ {
+  "name": "groq-llama-4-scout",
+  "id": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "status": "not_listed",
+  "detail": "not in /models",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "groq-qwen3.6-27b",
+  "id": "qwen/qwen3.6-27b",
+  "status": "not_listed",
+  "detail": "not in /models",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "groq-llama-4-maverick",
+  "id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+  "status": "not_listed",
+  "detail": "not in /models",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemini-flash",
+  "id": "gemini-3.8-flash",
+  "status": "ok_vision",
+  "detail": "Red",
+  "rate_limit_headers": {}
+ }
+]
