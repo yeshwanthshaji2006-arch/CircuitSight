@@ -306,6 +306,7 @@ def generate_spec(rng: random.Random, tier: str, circuit_id: str, family: str | 
         if c["kind"] == "R":
             style = rng.choice(["kohm", "rkm", "plain"]) if tier in ("L3", "L4") else circuit_style
             c["label"] = format_ohms(c["value"], style)
+            c["label_style"] = style
 
     volts = rng.choice(C.BATTERY_VOLTS if profile == "resistive" else [5, 6, 9, 12])
     n_drawn = sum(1 for _ in iter_leaves(tree))

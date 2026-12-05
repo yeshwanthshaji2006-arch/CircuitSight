@@ -1,0 +1,243 @@
+"""Question templates. A question is identified by a *key* (skill + target); its reference
+answer is a pure function of (spec, netlist, solver result), so the same key can be
+re-answered on layout twins and minimal-pair variants."""
+from __future__ import annotations
+
+from collections import defaultdict
+
+from . import config as C
+
+SKILLS = {
+    "P1": ("component_count", "perception"),
+    "P2": ("value_reading", "perception"),
+    "P3": ("topology", "perception"),
+    "R1": ("equivalent_resistance", "reasoning"),
+    "R2": ("current_voltage", "reasoning"),
+    "R3": ("led_logic_state", "reasoning"),
+    "R4": ("fault_reversed_led", "reasoning"),
+}
+
+FMT_INT = "Answer with only an integer."
+FMT_OHMS = "Answer with only a number in ohms (for example 4700), no units."
+FMT_MA = "Answer with only a number in milliamperes (mA), no units."
+FMT_V = "Answer with only a number in volts, no units."
+FMT_ENUM = "Answer with exactly one word: series, parallel, or neither."
+FMT_SET = "Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none."
+
+
+# ------------------------------------------------------------------ helpers
+def comps_of(spec, kind, include_stub=True):
+    return [n for n, c in spec["components"].items()
+            if c["kind"] == kind and (include_stub or not c.get("stub"))]
+
+
+def has_led_or_diode(spec):
+    return any(c["kind"] in ("LED", "DIODE") for c in spec["components"].values())
+
+
+def led_lit(sol, name):
+    return sol["current"][name] > C.LED_ON_THRESHOLD
+
+
+def lit_set(spec, sol):
+    return sorted((n for n in comps_of(spec, "LED") if led_lit(sol, n)), key=_lab)
+
+
+def _lab(s):
+    return (s[0], int(s[1:]))
+
+
+# ------------------------------------------------------------------ topology (P3)
+def relation_graph(net, a, b):
+    """Series / parallel / neither from the wiring graph (the definition an engineer applies)."""
+    elems = [dict(e) for e in net]
+    changed = True
+    while changed:  # prune dangling parts (e.g. a distractor stub): they carry no current
+        changed = False
+        deg = defaultdict(int)
+        for e in elems:
+            deg[e["n1"]] += 1
+            deg[e["n2"]] += 1
+        keep = [e for e in elems if deg[e["n1"]] > 1 and deg[e["n2"]] > 1]
+        if len(keep) != len(elems):
+            elems, changed = keep, True
+    by = {e["name"]: e for e in elems}
+    if a not in by or b not in by:
+        return "neither"
+    ea, eb = by[a], by[b]
+    if {ea["n1"], ea["n2"]} == {eb["n1"], eb["n2"]}:
+        return "parallel"
+    deg = defaultdict(list)
+    for e in elems:
+        deg[e["n1"]].append(e["name"])
+        deg[e["n2"]].append(e["name"])
+    parent = {e["name"]: e["name"] for e in elems}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for node, names in deg.items():
+        if len(names) == 2:  # a node joining exactly two parts -> those parts carry the same current
+            parent[find(names[0])] = find(names[1])
+    return "series" if find(a) == find(b) else "neither"
+
+
+def relation_tree(tree, a, b):
+    """Same relation, derived independently from the structure tree."""
+    found = {"rel": "neither"}
+
+    def walk(node):
+        if node["t"] in ("L", "X"):
+            return
+        leaves = [c["n"] for c in node["c"] if c["t"] == "L"]
+        if a in leaves and b in leaves:
+            found["rel"] = {"S": "series", "P": "parallel"}.get(node["t"], "neither")
+        for c in node["c"]:
+            walk(c)
+
+    walk(tree)
+    return found["rel"]
+
+
+# ------------------------------------------------------------------ answers
+def answer_for(key, spec, net, sol):
+    s = key["skill"]
+    if s == "P1":
+        k = key["kind"]
+        if k == "SW_CLOSED":
+            return sum(1 for n in comps_of(spec, "SW") if spec["components"][n]["closed"])
+        return len(comps_of(spec, k))
+    if s == "P2":
+        return int(spec["components"][key["target"]]["value"])
+    if s == "P3":
+        return relation_graph(net, key["a"], key["b"])
+    if s == "R1":
+        return spec["battery"]["volts"] / sol["supply_current"]
+    if s == "R2":
+        n = key["target"]
+        if key["quantity"] == "current":
+            return abs(sol["current"][n]) * 1000.0
+        return abs(sol["drop"][n])
+    if s == "R3":
+        return lit_set(spec, sol)
+    if s == "R4":
+        return sorted((n for n in comps_of(spec, "LED") if spec["components"][n].get("rev")), key=_lab)
+    raise ValueError(s)
+
+
+def answer_meta(key):
+    s = key["skill"]
+    if s == "P1":
+        return {"answer_type": "int", "unit": None, "tolerance": {"rel": 0.0, "abs": 0.0}}
+    if s == "P2":
+        return {"answer_type": "float", "unit": "ohm", "tolerance": {"rel": 0.0, "abs": 1e-6}}
+    if s == "P3":
+        return {"answer_type": "enum", "unit": None, "tolerance": None,
+                "choices": ["series", "parallel", "neither"]}
+    if s == "R1":
+        return {"answer_type": "float", "unit": "ohm", "tolerance": {"rel": C.TOL_REQ, "abs": 0.0}}
+    if s == "R2":
+        if key["quantity"] == "current":
+            return {"answer_type": "float", "unit": "mA", "tolerance": {"rel": C.TOL_IV, "abs": C.ABS_FLOOR_MA}}
+        return {"answer_type": "float", "unit": "V", "tolerance": {"rel": C.TOL_IV, "abs": C.ABS_FLOOR_V}}
+    return {"answer_type": "labelset", "unit": None, "tolerance": None}
+
+
+def question_text(key, spec):
+    s = key["skill"]
+    if s == "P1":
+        what = {"R": "resistors are drawn in this schematic? Count every resistor symbol, including any "
+                     "that is not connected at both ends.",
+                "LED": "LEDs (light-emitting diodes) are in this schematic?",
+                "SW": "switches are in this schematic?",
+                "SW_CLOSED": "switches in this schematic are drawn in the closed position?"}[key["kind"]]
+        return f"How many {what} {FMT_INT}"
+    if s == "P2":
+        return f"What is the resistance of {key['target']}, in ohms? {FMT_OHMS}"
+    if s == "P3":
+        return (f"Look at how {key['a']} and {key['b']} are wired, regardless of switch positions. "
+                f"Are they connected in series, in parallel, or neither? {FMT_ENUM}")
+    if s == "R1":
+        return ("What is the total equivalent resistance seen by the battery, in ohms, with the switches "
+                "exactly as drawn? Treat a closed switch as a wire and an open switch as a break. "
+                f"{FMT_OHMS}")
+    if s == "R2":
+        n = key["target"]
+        tail = C.ASSUMPTIONS_TEXT if has_led_or_diode(spec) else (
+            "Assume ideal wires; a closed switch is a wire and an open switch is a break.")
+        if key["quantity"] == "current":
+            return (f"With the switches exactly as drawn, what is the magnitude of the current through {n}, "
+                    f"in milliamperes? {tail} {FMT_MA}")
+        return (f"With the switches exactly as drawn, what is the magnitude of the voltage across {n}, "
+                f"in volts? {tail} {FMT_V}")
+    if s == "R3":
+        return (f"With the switches exactly as drawn, which LEDs are lit? {C.ASSUMPTIONS_TEXT} "
+                f"Plain diodes are not LEDs. {FMT_SET}")
+    if s == "R4":
+        return ("Which LEDs are connected backwards, that is, with the anode facing the battery's negative "
+                "side so the battery can never push forward current through them? Plain diodes are not "
+                f"LEDs. {FMT_SET}")
+    raise ValueError(s)
+
+
+def display(answer, key):
+    s = key["skill"]
+    if isinstance(answer, list):
+        return ", ".join(answer) if answer else "NONE"
+    if s in ("P1", "P2", "P3"):
+        return str(answer)
+    if s == "R1":
+        return f"{answer:.4g}" if answer < 1e5 else f"{answer:.0f}"
+    return f"{answer:.4g}"
+
+
+# ------------------------------------------------------------------ candidate keys
+def candidate_keys(spec, net, sol) -> dict[str, list[dict]]:
+    """All askable keys per skill for this circuit (unambiguous and well-defined only)."""
+    out = {k: [] for k in SKILLS}
+    rs = comps_of(spec, "R", include_stub=False)
+    all_rs = comps_of(spec, "R")
+    leds = comps_of(spec, "LED")
+    sws = comps_of(spec, "SW")
+    out["P1"].append({"skill": "P1", "kind": "R"})
+    if leds:
+        out["P1"].append({"skill": "P1", "kind": "LED"})
+    if sws:
+        out["P1"].append({"skill": "P1", "kind": "SW"})
+        out["P1"].append({"skill": "P1", "kind": "SW_CLOSED"})
+    for r in all_rs:
+        out["P2"].append({"skill": "P2", "target": r})
+    for i, a in enumerate(rs):
+        for b in rs[i + 1:]:
+            rg = relation_graph(net, a, b)
+            if rg == relation_tree(spec["tree"], a, b):
+                out["P3"].append({"skill": "P3", "a": a, "b": b, "_rel": rg})
+    if not has_led_or_diode(spec) and sol["supply_current"] > 1e-6:
+        out["R1"].append({"skill": "R1"})
+    for r in all_rs:
+        out["R2"].append({"skill": "R2", "target": r, "quantity": "current"})
+        out["R2"].append({"skill": "R2", "target": r, "quantity": "voltage"})
+    if leds:
+        out["R3"].append({"skill": "R3"})
+        out["R4"].append({"skill": "R4"})
+    return out
+
+
+def depends_on(key, spec):
+    """Labels that must be visible in the image for the question to be answerable."""
+    s = key["skill"]
+    if s == "P2":
+        return [key["target"]]
+    if s == "P3":
+        return [key["a"], key["b"]]
+    if s == "P1":
+        kind = "SW" if key["kind"] == "SW_CLOSED" else key["kind"]
+        return comps_of(spec, kind)
+    return list(spec["components"]) + [spec["battery"]["name"]]
+
+
+def clean_key(key):
+    return {k: v for k, v in key.items() if not k.startswith("_")}

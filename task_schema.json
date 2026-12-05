@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/circuitsight/task_schema.json",
+  "title": "CircuitSight task",
+  "description": "One visual question about one rendered schematic. Contains everything needed to re-check the answer offline: the circuit spec, the netlist, the layout and style used to render it, and solver evidence.",
+  "type": "object",
+  "required": ["schema_version", "task_id", "seed", "circuit_id", "variant", "skill", "skill_name", "category",
+               "tier", "family", "question", "answer", "answer_display", "answer_type", "unit", "tolerance",
+               "question_key", "image", "image_sha256", "image_size", "layout", "style", "spec", "netlist",
+               "solver_evidence", "evidence", "twin_group", "minimal_pair_group", "minimal_pair_role",
+               "mutation", "perception_partner", "counterfactuals", "choices", "valid_labels"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "task_id": {"type": "string", "pattern": "^c\\d{4}-(L\\d|M\\d)-(P[1-3]|R[1-4])$"},
+    "seed": {"type": "integer"},
+    "circuit_id": {"type": "string", "pattern": "^c\\d{4}$"},
+    "variant": {"type": "string", "pattern": "^(L\\d|M\\d)$"},
+    "skill": {"enum": ["P1", "P2", "P3", "R1", "R2", "R3", "R4"]},
+    "skill_name": {"enum": ["component_count", "value_reading", "topology", "equivalent_resistance",
+                            "current_voltage", "led_logic_state", "fault_reversed_led"]},
+    "category": {"enum": ["perception", "reasoning"]},
+    "tier": {"enum": ["L1", "L2", "L3", "L4"]},
+    "family": {"enum": ["series", "parallel", "series_parallel", "ladder", "bridge", "switch_led"]},
+    "question": {"type": "string", "minLength": 20},
+    "answer": {"oneOf": [
+      {"type": "number"},
+      {"enum": ["series", "parallel", "neither"]},
+      {"type": "array", "items": {"type": "string", "pattern": "^D\\d+$"}, "uniqueItems": true}
+    ]},
+    "answer_display": {"type": "string"},
+    "answer_type": {"enum": ["int", "float", "enum", "labelset"]},
+    "unit": {"enum": [null, "ohm", "mA", "V"]},
+    "tolerance": {"oneOf": [
+      {"type": "null"},
+      {"type": "object", "required": ["rel", "abs"], "properties": {"rel": {"type": "number", "minimum": 0},
+                                                                      "abs": {"type": "number", "minimum": 0}}}
+    ]},
+    "choices": {"type": ["array", "null"]},
+    "valid_labels": {"type": ["array", "null"]},
+    "question_key": {"type": "object", "required": ["skill"]},
+    "image": {"const": "image.png"},
+    "image_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "image_size": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
+    "layout": {"type": "object", "required": ["variant", "mirror", "perm_seed", "spacing"]},
+    "style": {"type": "object", "required": ["lw", "font", "fontsize", "sketch", "scan", "elem_len"]},
+    "twin_group": {"type": ["string", "null"]},
+    "minimal_pair_group": {"type": ["string", "null"]},
+    "minimal_pair_role": {"enum": [null, "base", "variant"]},
+    "mutation": {"type": ["object", "null"]},
+    "perception_partner": {"type": ["string", "null"]},
+    "spec": {
+      "type": "object",
+      "required": ["circuit_id", "family", "profile", "tier", "n_components", "battery", "components", "tree"],
+      "properties": {
+        "battery": {"type": "object", "required": ["name", "volts"]},
+        "components": {"type": "object", "minProperties": 2},
+        "tree": {"type": "object", "required": ["t"]}
+      }
+    },
+    "netlist": {
+      "type": "array", "minItems": 3,
+      "items": {"type": "object", "required": ["name", "kind", "n1", "n2", "value", "closed"],
+                "properties": {"kind": {"enum": ["V", "R", "LED", "DIODE", "SW"]},
+                               "n1": {"type": "integer", "minimum": 0}, "n2": {"type": "integer", "minimum": 0}}}
+    },
+    "solver_evidence": {"type": "object", "required": ["A_vs_B", "supply_current_A", "supply_current_B"],
+                        "properties": {"A_vs_B": {"const": "agree"}}},
+    "evidence": {"type": "object", "required": ["visible", "problems"], "properties": {"visible": {"const": true}}},
+    "counterfactuals": {"type": "object"}
+  }
+}
