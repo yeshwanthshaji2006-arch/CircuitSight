@@ -1,0 +1,10 @@
+# Pinned versions (tested on Python 3.12, Windows 11 and python:3.12-slim Docker)
+schemdraw==0.23
+matplotlib==3.11.2
+numpy==2.5.5
+sympy==1.14.0
+pillow==13.0.0
+jsonschema==4.26.0
+requests==2.34.2
+pytesseract==0.3.13
+pytest==9.2.0
