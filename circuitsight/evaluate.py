@@ -277,6 +277,8 @@ def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, pr
                 json.dump(rec, f, indent=1, ensure_ascii=False)
         else:
             stats["api_error"] += 1
+            if stats["api_error"] <= 3:          # show the first few so a systematic failure is visible
+                log(f"  {name}: API error on {t['task_id']}: {str(rec.get('error'))[:200]}")
         if stats["api_call"] % 25 == 0:
             rate = stats["api_call"] / max(1e-9, time.time() - t_start) * 60
             log(f"  {name}: {stats['api_call']} calls, {stats['cache_hit']} cached, {stats['api_error']} errors "

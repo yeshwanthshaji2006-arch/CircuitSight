@@ -214,6 +214,14 @@ def model_metrics(rows, tmap):
                           for k in order if any(tmap[r["task_id"]][key] == k for r in rows)}
     m["by_category"] = {c: acc_block([r for r in rows if tmap[r["task_id"]]["category"] == c], ci=True)
                         for c in CATEGORIES}
+    # YES/NO questions split by the reference answer: a model that always says YES looks fine overall
+    # but fails every NO (e.g. P4: crossing wires without a dot read as connected)
+    m["yes_no"] = {}
+    for sk in SKILL_ORDER:
+        yn = [r for r in rows if tmap[r["task_id"]]["skill"] == sk and tmap[r["task_id"]]["answer"] in ("YES", "NO")]
+        if yn:
+            m["yes_no"][sk] = {a: acc_block([r for r in yn if tmap[r["task_id"]]["answer"] == a], ci=True)
+                               for a in ("YES", "NO")}
     pv = [1 if r["correct"] else 0 for r in rows if tmap[r["task_id"]]["category"] == "perception"]
     rv = [1 if r["correct"] else 0 for r in rows if tmap[r["task_id"]]["category"] == "reasoning"]
     dv = [1 if r["correct"] else 0 for r in rows if tmap[r["task_id"]]["category"] == "design"]
@@ -683,6 +691,14 @@ def write_numbers_md(summary, path):
     L += ["", "## Accuracy by tier", "", "| Model | " + " | ".join(TIER_ORDER) + " |", "|---|" + "---|" * len(TIER_ORDER)]
     for m in models:
         L.append(f"| {m} | " + " | ".join(pct(S[m]["by_tier"].get(t, {}).get("accuracy")) for t in TIER_ORDER) + " |")
+    L += ["", "## YES/NO questions split by the correct answer (95% CI)", "",
+          "A model biased towards YES scores well on YES questions and badly on NO questions. "
+          "P4 NO = the test points are NOT connected (typically a crossing without a dot).", "",
+          "| Model | Skill | correct = YES | correct = NO |", "|---|---|---|---|"]
+    for name in models:
+        for sk, e in S[name].get("yes_no", {}).items():
+            cell = lambda b: f"{pct(b['accuracy'])} {ci(b.get("ci95"))} (n={b['n']})" if b["n"] else "-"
+            L.append(f"| {name} | {sk} | {cell(e['YES'])} | {cell(e['NO'])} |")
     L += ["", "## Accuracy by drawing style", "", "| Model | " + " | ".join(STYLES) + " |", "|---|" + "---|" * len(STYLES)]
     for m in models:
         L.append(f"| {m} | " + " | ".join(f"{pct(S[m]['by_style'][s]['accuracy'])} (n={S[m]['by_style'][s]['n']})"
