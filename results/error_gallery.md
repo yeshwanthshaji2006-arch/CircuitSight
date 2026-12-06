@@ -51,23 +51,32 @@ Failure cases picked automatically (one per error type where possible, frontier 
 **Reference answer:** `-12` V  
 **Model answer:** `*   12V supply.     *   U1 (7805 regulator): Input = 12V, Output = 5V.     *   R1 (1000Ω) and R2 (2.7kΩ) form a voltage divider from +5V.     *   R3 (470Ω) and R4 (1200Ω) form a voltage divider from 12V.     *   S1 is open.     *   S2 is open.     *   D1, D2, D3 are LEDs.     *   U2 is an op-amp pow`
 
-### c0054-L0-D5 (D5 gpio_overvoltage, L5) - error: `missed_fault`
+### c0023-L0-R5 (R5 output_voltage, L2) - error: `format_failure`
 
-![c0054-L0-D5](figures/gallery/gemma-4-31b__c0054-L0-D5.png)
+![c0023-L0-R5](figures/gallery/gemma-4-31b__c0023-L0-R5.png)
 
-**Question:** Design review: the ESP32 GPIO pin tolerates at most 3.3 V. With the switches exactly as drawn, does the voltage at that pin exceed 3.3 V? Assume ideal parts: wires have zero resistance; a closed switch is a wire and an open switch is a break; a conducting LED drops exactly 2.0 V and is lit only above 1 mA; an NPN transistor either is off (no current) or conducts with V_BE = 0.7 V and, when saturated, V_CE = 0.2 V (current gain 100); the op-amp is ideal (no input current) and powered from +/-12 V, so its output cannot go beyond those rails; the 7805 regulator outputs 5 V when its input is at least 7 V, otherwise its input minus 2 V, and draws input current equal to its output current; the ESP32 GPIO pin draws no current. Answer with exactly one word: YES or NO.
+**Question:** With the switches exactly as drawn, what is the voltage at the ESP32 GPIO pin, measured from GND, in volts? It may be negative. Assume ideal parts: wires have zero resistance; a closed switch is a wire and an open switch is a break; a conducting LED drops exactly 2.0 V and is lit only above 1 mA; an NPN transistor either is off (no current) or conducts with V_BE = 0.7 V and, when saturated, V_CE = 0.2 V (current gain 100); the op-amp is ideal (no input current) and powered from +/-12 V, so its output cannot go beyond those rails; the 7805 regulator outputs 5 V when its input is at least 7 V, otherwise its input minus 2 V, and draws input current equal to its output current; the ESP32 GPIO pin draws no current. Answer with only a number in volts, no units.
 
-**Reference answer:** `YES`   
-**Model answer:** `*   ESP32 GPIO pin max voltage: 3.3 V.     *   Question: Does the voltage at the GPIO pin exceed 3.3 V with the switches as drawn?     *   Wait, there are no switches in the schematic. Let me re-examine the image.     *   Looking at the image, I see:         *   9V battery.         *   7805 regulato`
+**Reference answer:** `8.667` V  
+**Model answer:** `*   Battery: 9V     *   R1 = 1500 Ω     *   R2 = 39000 Ω     *   R3 = 470 Ω     *   R4 = 3300 Ω     *   The circuit has a voltage divider (R1 and R2) and another voltage divider (R3 and R4).     *   Wait, let's look closer at the connections.     *   The 9V battery is connected to the top rail.     `
 
-### c0080-L0-R2 (R2 current_voltage, L1) - error: `format_failure`
+### c0029-L0-D2 (D2 led_overcurrent, L4) - error: `ignored_switch`
 
-![c0080-L0-R2](figures/gallery/gemma-4-31b__c0080-L0-R2.png)
+![c0029-L0-D2](figures/gallery/gemma-4-31b__c0029-L0-D2.png)
 
-**Question:** With the switches exactly as drawn, what is the magnitude of the voltage across R2, in volts? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in volts, no units.
+**Question:** Design review: every LED is rated for a maximum forward current of 20 mA. With the switches exactly as drawn, which LEDs carry more than 20 mA? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.
 
-**Reference answer:** `3.44` V  
-**Model answer:** `*   Voltage source (V) = 5 V     *   Resistor R1 = 68 Ω (labeled 68R)     *   Resistor R2 = 150 Ω (labeled 150R)     *   The circuit is a simple series circuit.     *   The ground is at the bottom wire.     *   The voltage source is connected between ground and the series combination of R1 and R2.  `
+**Reference answer:** `D1, D2`   
+**Model answer:** `*   Battery BT1: 9V.     *   LEDs: D1, D2, D3.     *   LED forward voltage drop ($V_f$): 2.0V.     *   LED max current: 20mA.     *   LED lit if $I > 1\text{mA}$.     *   Plain diodes: $V_f = 0.7\text{V}$ (none present in this circuit).     *   Switches: SW1 (open), SW2 (open).     *   Resistors: R1`
+
+### c0029-L0-P4 (P4 connectivity, L4) - error: `crossing_read_as_junction`
+
+![c0029-L0-P4](figures/gallery/gemma-4-31b__c0029-L0-P4.png)
+
+**Question:** Look at test points TP1 and TP2. Are they electrically connected by wires alone, that is, on the same net? Wires that cross without a junction dot are NOT connected; a dot marks a connection. Answer with exactly one word: YES or NO.
+
+**Reference answer:** `NO`   
+**Model answer:** `The user wants to know if test points TP1 and TP2 are electrically connected by wires alone (on the same net).  1.  **Locate TP1**: TP1 is a small circle on a horizontal wire. 2.  **Locate TP2**: TP2 is a small circle on a vertical wire. 3.  **Trace the connection from TP1**:     *   TP1 is on a hor`
 
 ## groq-qwen3.8-27b
 

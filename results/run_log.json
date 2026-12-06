@@ -1,9 +1,9 @@
 {
- "time": "2026-12-06 18:58:02",
+ "time": "2026-12-06 19:55:27",
  "tasks": 636,
  "text_only": false,
  "mode": "image",
- "offline": false,
+ "offline": true,
  "selection": "full benchmark",
  "models": [
   {
@@ -37,7 +37,7 @@
    "stop_reason": null,
    "selection": "seeded stratified sample of 20 tasks",
    "planned": 20,
-   "time": "2026-12-06 18:57:44"
+   "time": "2026-12-06 19:55:27"
   },
   {
    "model": "gemini-flash-lite",
@@ -52,38 +52,37 @@
    "stop_reason": null,
    "selection": "full benchmark",
    "planned": 636,
-   "time": "2026-12-06 18:57:44"
+   "time": "2026-12-06 19:55:27"
   },
   {
    "model": "gemma-4-31b",
-   "rows": 27,
-   "accuracy": 0.8519,
+   "rows": 45,
+   "accuracy": 0.7333,
    "file": "results\\raw\\gemma-4-31b.jsonl",
    "stats": {
-    "cache_hit": 27,
-    "skipped_no_cache": 123
+    "cache_hit": 45,
+    "skipped_no_cache": 105
    },
    "status": "partial",
    "stop_reason": null,
    "selection": "seeded stratified sample of 150 tasks",
    "planned": 150,
-   "time": "2026-12-06 18:57:44"
+   "time": "2026-12-06 19:55:27"
   },
   {
    "model": "groq-qwen3.8-27b",
-   "rows": 8,
-   "accuracy": 0.625,
+   "rows": 10,
+   "accuracy": 0.7,
    "file": "results\\raw\\groq-qwen3.8-27b.jsonl",
    "stats": {
-    "cache_hit": 7,
-    "api_call": 1,
-    "not_run_quota": 142
+    "cache_hit": 10,
+    "skipped_no_cache": 140
    },
-   "status": "quota_exhausted",
-   "stop_reason": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8gt6kyveebrhpg5pc2k68b9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199997, Requested 2307. Please try again in 16m35.328s. Need more tokens? Upgrade to Dev Tier today at ",
+   "status": "partial",
+   "stop_reason": null,
    "selection": "seeded stratified sample of 150 tasks",
    "planned": 150,
-   "time": "2026-12-06 18:58:02"
+   "time": "2026-12-06 19:55:27"
   }
  ]
 }

@@ -54,6 +54,6 @@ The same 100 base questions sent **without the image** score **32.0% [23.0%, 41.
 
 ### Other models (small samples, read the CIs)
 - **Gemini 3.8 Flash**: **100.0% [100.0%, 100.0%] (n=5)** from the image. 20 requests/day; its daily quota was used up before the redrawn switch tasks could be re-asked.
-- **Gemma 4 31B**: **85.2% [70.4%, 96.3%] (n=27)** from the image, **92.2% [85.7%, 97.4%] (n=77)** from the netlist; on the tasks answered both ways the netlist adds **+12.5 pts [0.0%, 31.2%] (n=16)**. Its free endpoint was slow and often overloaded (HTTP 503), and failed calls are left out, not counted as wrong.
-- **Qwen 3.8 27B (Groq)**: **57.1% [14.3%, 85.7%] (n=7)** from the image, **95.2% [85.7%, 100.0%] (n=21)** from the netlist; on the tasks answered both ways the netlist adds **+25.0 pts [0.0%, 75.0%] (n=4)**. Its 200K tokens/day limit was used up mostly by hidden reasoning tokens.
+- **Gemma 4 31B**: **73.3% [60.0%, 86.7%] (n=45)** from the image, **92.2% [85.7%, 97.4%] (n=77)** from the netlist; on the tasks answered both ways the netlist adds **+24.1 pts [3.5%, 44.8%] (n=29)**. Its free endpoint was slow and often overloaded (HTTP 503), and failed calls are left out, not counted as wrong.
+- **Qwen 3.8 27B (Groq)**: **70.0% [40.0%, 100.0%] (n=10)** from the image, **95.2% [85.7%, 100.0%] (n=21)** from the netlist; on the tasks answered both ways the netlist adds **+14.3 pts [0.0%, 42.9%] (n=7)**. Its 200K tokens/day limit was used up mostly by hidden reasoning tokens.
 - **Human baseline**: pending. Anyone can take the seeded 40-task set in the web app's Human mode; `report` grades it with the same checker.

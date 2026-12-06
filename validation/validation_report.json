@@ -21,7 +21,11 @@
   "files": 1273,
   "differing_files": []
  },
- "ngspice": "ngspice not installed here (it is installed in the Docker image)",
+ "ngspice": {
+  "netlists": 227,
+  "agree": 227,
+  "examples": []
+ },
  "solver_study": {
   "n": 500,
   "seed": 42,
@@ -31,10 +35,13 @@
   "shorted": 37,
   "shorted_confirmed": 37,
   "agreement_rate": 1.0,
-  "seconds": 28.4,
+  "seconds": 31.3,
   "module_circuits": 135,
   "module_rejected_by_guard": 31,
-  "ngspice": "not installed",
+  "ngspice": {
+   "checked": 432,
+   "agree": 432
+  },
   "by_family": {
    "board": {
     "n": 25,
@@ -82,6 +89,6 @@
    }
   }
  },
- "seconds": 719.0,
+ "seconds": 753.2,
  "all_passed": true
 }
