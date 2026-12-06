@@ -1,0 +1,249 @@
+{
+ "answer": 0.2448979592,
+ "answer_display": "0.2449",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0116",
+ "counterfactuals": {
+  "ignored_switch": [
+   0.2448979592
+  ],
+  "misread_value": [
+   0.2448979592,
+   0.03,
+   0.8633093525,
+   0.08633093525,
+   0.3
+  ]
+ },
+ "evidence": {
+  "checked": 8,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "npn_led",
+ "image": "image.png",
+ "image_sha256": "ea8e4d1545dde05c1fbb6a7b73e48c8656696921325b7c127a774d88242d6c25",
+ "image_size": [
+  1024,
+  631
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0116-mp",
+ "minimal_pair_role": "variant",
+ "mutation": {
+  "from": 1800,
+  "target": "R3",
+  "to": 39000,
+  "type": "change_value"
+ },
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 2,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 12000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 470.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 5,
+   "n2": 0,
+   "n3": 3,
+   "name": "Q1",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 6,
+   "name": "R3",
+   "value": 39000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 0,
+   "name": "R4",
+   "value": 10000.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R4, in milliamperes? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only a number in milliamperes (mA), no units.",
+ "question_key": {
+  "quantity": "current",
+  "skill": "R2",
+  "target": "R4"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R2",
+ "skill_name": "current_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "Q1": "sat"
+  },
+  "active_part_states_B": {
+   "Q1": "sat"
+  },
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 20.85106383
+  },
+  "named_node_voltage_V": {},
+  "resistor_power_W": {
+   "R1": 0.01064083333,
+   "R2": 0.2043404255,
+   "R3": 0.002339025406,
+   "R4": 0.0005997501041
+  },
+  "supply_current_A": 0.02203762846,
+  "supply_current_B": 0.02203762846,
+  "supply_current_B_exact": "6090319/276360000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "led": "D1",
+    "q": "Q1",
+    "rail": "VIN",
+    "rb": "R1",
+    "rc": "R2",
+    "sw_name": "S1",
+    "type": "npn_sw"
+   },
+   {
+    "id": "b2",
+    "r1": "R3",
+    "r2": "R4",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0116",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "Q1": {
+    "kind": "NPN"
+   },
+   "R1": {
+    "kind": "R",
+    "label": "12000 Ω",
+    "label_style": "plain",
+    "value": 12000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "470 Ω",
+    "label_style": "plain",
+    "value": 470
+   },
+   "R3": {
+    "kind": "R",
+    "label": "39000 Ω",
+    "label_style": "plain",
+    "value": 39000
+   },
+   "R4": {
+    "kind": "R",
+    "label": "10000 Ω",
+    "label_style": "plain",
+    "value": 10000
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "dots": [],
+  "family": "npn_led",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 7,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [],
+  "tier": "L3",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 1.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": true,
+  "sketch": false
+ },
+ "task_id": "c0116-M1-R2",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": null,
+ "unit": "mA",
+ "valid_labels": null,
+ "variant": "M1"
+}

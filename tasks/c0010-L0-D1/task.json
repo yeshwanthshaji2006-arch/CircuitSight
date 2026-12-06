@@ -14,7 +14,7 @@
  },
  "family": "switch_led",
  "image": "image.png",
- "image_sha256": "34270b9ea4d4ca0512f3eae1d157cbe4f5a4e00c99e2761f428545ba00c19ccf",
+ "image_sha256": "9296e36498f9071e234ed73e454b1bd0779edbeb2dabb76a0d00b1001c3c6c0e",
  "image_size": [
   1068,
   366
@@ -102,12 +102,12 @@
    "value": 68.0
   }
  ],
- "perception_partner": "c0010-L0-P2",
+ "perception_partner": "c0010-L0-P3",
  "question": "Design review: every LED needs its own current-limiting resistor, that is, a resistor wired in series with that LED alone so that it always carries exactly the same current as the LED. Ignore the switch positions. Which LEDs have no such resistor? Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
  "question_key": {
   "skill": "D1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D1",
  "skill_name": "led_missing_resistor",
@@ -250,8 +250,8 @@
   "lw": 2.5,
   "net_split": false,
   "netlabels": false,
-  "scan": true,
-  "sketch": false
+  "scan": false,
+  "sketch": true
  },
  "task_id": "c0010-L0-D1",
  "tier": "L3",

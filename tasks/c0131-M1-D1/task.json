@@ -152,7 +152,7 @@
  "question_key": {
   "skill": "D1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D1",
  "skill_name": "led_missing_resistor",

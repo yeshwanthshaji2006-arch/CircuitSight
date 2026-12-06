@@ -26,6 +26,7 @@ from collections import Counter, defaultdict
 import jsonschema
 
 from . import design as D
+from . import layouts as LY
 from . import factory
 from . import questions as Q
 from . import solver_mna, solver_spice, solver_sympy
@@ -259,26 +260,38 @@ def samples_main(argv=None):
     a = ap.parse_args(argv)
     tasks = load_tasks(a.tasks)
     os.makedirs(a.out, exist_ok=True)
+    for fn in os.listdir(a.out):  # the set is rebuilt from scratch every time
+        if fn.endswith(".png"):
+            os.remove(os.path.join(a.out, fn))
     chosen, seen = [], set()
-    for want in ("sketch", "scan", "kicad", "netlabels", "twin", "mp", "D4"):
+    has = lambda t, kind: any(e["kind"] == kind for e in t["netlist"])  # noqa: E731
+    wants = [  # (label, predicate, how many)
+        ("L5 board, scanned", lambda t: t["tier"] == "L5" and LY.style_name(t["style"]) == "scan", 2),
+        ("L5 board, hand-drawn", lambda t: t["tier"] == "L5" and LY.style_name(t["style"]) == "sketch", 1),
+        ("L5 board, KiCad-like", lambda t: t["tier"] == "L5" and LY.style_name(t["style"]) == "kicad", 1),
+        ("crossing without dot (P4 = NO)", lambda t: t["skill"] == "P4" and t["answer"] == "NO", 2),
+        ("P4 minimal pair: junction dot added", lambda t: t["skill"] == "P4" and t["minimal_pair_group"]
+         and (t.get("mutation") or {}).get("type") == "add_dot", 1),
+        ("NPN transistor LED switch", lambda t: has(t, "NPN") and t["tier"] in ("L2", "L3"), 2),
+        ("op-amp", lambda t: has(t, "OPAMP"), 2),
+        ("7805 regulator", lambda t: has(t, "REG"), 1),
+        ("ESP32 GPIO overvoltage (D5)", lambda t: t["skill"] == "D5", 2),
+        ("hand-drawn passive", lambda t: LY.style_name(t["style"]) == "sketch" and t["family"] in
+         ("series", "parallel", "series_parallel", "bridge", "ladder", "switch_led"), 1),
+        ("scanned passive", lambda t: LY.style_name(t["style"]) == "scan" and t["tier"] in ("L1", "L2", "L3", "L4")
+         and not t["spec"].get("module"), 1),
+        ("layout twin", lambda t: t["twin_group"] and t["variant"] != "L0", 1),
+        ("design review fault (D2/D3)", lambda t: t["skill"] in ("D2", "D3") and t["answer"], 1),
+        ("bridge / ladder", lambda t: t["family"] in ("bridge", "ladder"), 1),
+        ("L1 simple", lambda t: t["tier"] == "L1", 1),
+    ]
+    for label, pred, k in wants:
+        got = 0
         for t in tasks:
-            hit = (want in ("sketch", "scan", "kicad", "netlabels") and t["style"].get(want)) \
-                or (want == "twin" and t["twin_group"]) or (want == "mp" and t["minimal_pair_group"]) \
-                or (want == "D4" and t["skill"] == "D4" and t["answer"] == "YES")
-            if hit and t["image_sha256"] not in seen and len([c for c in chosen if c[1] == want]) < 2:
-                chosen.append((t, want)); seen.add(t["image_sha256"])
-    by_tier = defaultdict(list)
-    for t in tasks:
-        by_tier[t["tier"]].append(t)
-    i = 0
-    while len(chosen) < a.k and any(by_tier.values()):
-        tier = sorted(by_tier)[i % 4]
-        i += 1
-        while by_tier[tier]:
-            t = by_tier[tier].pop(0)
-            if t["image_sha256"] not in seen:
-                chosen.append((t, tier)); seen.add(t["image_sha256"])
+            if got >= k or len(chosen) >= a.k:
                 break
+            if t["image_sha256"] not in seen and pred(t):
+                chosen.append((t, label)); seen.add(t["image_sha256"]); got += 1
     lines = ["# Sample images", "", "| File | Task | Tier | Family | Why chosen | Question (short) | Answer |",
              "|---|---|---|---|---|---|---|"]
     for t, why in chosen:

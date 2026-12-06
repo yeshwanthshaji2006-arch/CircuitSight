@@ -48,6 +48,29 @@ def to_deck(netlist, title="circuitsight") -> str:
             mid = f"x{n}"
             lines.append(f"D{n} {a} {mid} DIDEAL")
             lines.append(f"VD{n} {mid} {b} DC {e['value']}")
+        elif k == "NPN":
+            # base: sense source + near-ideal diode + V_BE; collector: (V_CE(sat) + diode) path that is
+            # switched on by the base current (current-controlled switch), plus beta * Ib limit is not
+            # needed because generated transistors are either cut off or saturated with margin
+            c_, e_, b_ = e["n1"], e["n2"], e["n3"]
+            lines.append(f"VQB{n} {b_} qb1{n} DC 0")
+            lines.append(f"DQB{n} qb1{n} qb2{n} DIDEAL")
+            lines.append(f"VQBE{n} qb2{n} {e_} DC {C.NPN_VBE}")
+            lines.append(f"WQ{n} {c_} qc1{n} VQB{n} WSAT")
+            lines.append(f"DQC{n} qc1{n} qc2{n} DIDEAL")
+            lines.append(f"VQCE{n} qc2{n} {e_} DC {C.NPN_VCE_SAT}")
+            lines.append(f"RQOFF{n} {c_} {e_} {C.R_LEAK}")
+        elif k == "OPAMP":
+            o, g, p_, m_ = e["n1"], e["n2"], e["n3"], e["n4"]
+            r = e["value"]
+            lines.append(f"BU{n} {o} {g} V = max(min(1e6*(V({p_})-V({m_})), {r}), -{r})")
+        elif k == "REG":
+            i_, o, g = e["n1"], e["n2"], e["n3"]
+            lines.append(f"BREG{n} rg1{n} {g} V = V({i_},{g}) >= {C.REG_MIN_IN} ? {C.REG_VOUT} : V({i_},{g})-{C.REG_DROPOUT}")
+            lines.append(f"VRS{n} rg1{n} {o} DC 0")
+            lines.append(f"FREG{n} {i_} {g} VRS{n} 1")
+    if any(e["kind"] == "NPN" for e in netlist):
+        lines.append(".model WSAT csw it=1e-7 ih=0 ron=1e-4 roff=1e12")
     lines.append(".model DIDEAL D(IS=1e-14 N=0.002)")
     lines.append(".options gmin=1e-15 reltol=1e-6 abstol=1e-15 vntol=1e-9 itl1=500")
     lines.append(".control")

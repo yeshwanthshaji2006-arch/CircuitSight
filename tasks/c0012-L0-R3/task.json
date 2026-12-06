@@ -9,17 +9,17 @@
  "circuit_id": "c0012",
  "counterfactuals": {},
  "evidence": {
-  "checked": 4,
-  "min_font_px": 13.333333333333334,
+  "checked": 7,
+  "min_font_px": 14.444444444444445,
   "problems": [],
   "visible": true
  },
- "family": "series",
+ "family": "npn_led",
  "image": "image.png",
- "image_sha256": "b3b703e3780ae31e6441c3f0baef5de2ef48eb314a6d3404c597adbd7e1e0d42",
+ "image_sha256": "a474e1c1661352281085e37184d0caf78a3ca90730363e4b73418195c66cd36d",
  "image_size": [
   1024,
-  308
+  728
  ],
  "layout": {
   "mirror": false,
@@ -27,8 +27,8 @@
   "spacing": 1.0,
   "variant": 0
  },
- "minimal_pair_group": "c0012-mp",
- "minimal_pair_role": "base",
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
  "mutation": null,
  "netlist": [
   {
@@ -37,31 +37,56 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 12.0
+   "value": 9.0
   },
   {
    "closed": null,
-   "kind": "LED",
+   "kind": "R",
    "n1": 1,
    "n2": 2,
-   "name": "D1",
-   "value": 2.0
+   "name": "R1",
+   "value": 2700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 22000.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 2,
    "n2": 3,
-   "name": "R1",
-   "value": 680.0
+   "name": "R3",
+   "value": 4700.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 3,
+   "n1": 1,
+   "n2": 4,
+   "name": "R4",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 5,
    "n2": 0,
-   "name": "R2",
-   "value": 220.0
+   "n3": 3,
+   "name": "Q1",
+   "value": 100.0
   }
  ],
  "perception_partner": "c0012-L0-P2",
@@ -69,32 +94,54 @@
  "question_key": {
   "skill": "R3"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R3",
  "skill_name": "led_logic_state",
  "solver_evidence": {
   "A_vs_B": "agree",
+  "active_part_states_A": {
+   "Q1": "sat"
+  },
+  "active_part_states_B": {
+   "Q1": "sat"
+  },
   "diode_on": {
    "D1": true
   },
   "diode_state_method_A": "iterative",
   "led_current_mA": {
-   "D1": 11.11111111
+   "D1": 25.18518519
   },
+  "named_node_voltage_V": {},
   "resistor_power_W": {
-   "R1": 0.08395061728,
-   "R2": 0.02716049383
+   "R1": 0.00443443126,
+   "R2": 0.001394973431,
+   "R3": 0.004983764151,
+   "R4": 0.1712592593
   },
-  "supply_current_A": 0.01111111111,
-  "supply_current_B": 0.01111111111,
-  "supply_current_B_exact": "1/90"
+  "supply_current_A": 0.02646673969,
+  "supply_current_B": 0.02646673969,
+  "supply_current_B_exact": "250811/9476460"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 12.0
+   "volts": 9.0
   },
+  "blocks": [
+   {
+    "id": "b1",
+    "led": "D1",
+    "q": "Q1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R3",
+    "rb2": "R2",
+    "rc": "R4",
+    "type": "npn_div"
+   }
+  ],
   "bypass": null,
   "circuit_id": "c0012",
   "components": {
@@ -103,56 +150,59 @@
     "rev": false,
     "vf": 2.0
    },
+   "Q1": {
+    "kind": "NPN"
+   },
    "R1": {
     "kind": "R",
-    "label": "680R",
+    "label": "2k7",
     "label_style": "rkm",
-    "value": 680
+    "value": 2700
    },
    "R2": {
     "kind": "R",
-    "label": "220R",
+    "label": "22k",
     "label_style": "rkm",
-    "value": 220
+    "value": 22000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "4k7",
+    "label_style": "rkm",
+    "value": 4700
+   },
+   "R4": {
+    "kind": "R",
+    "label": "270R",
+    "label_style": "rkm",
+    "value": 270
    }
   },
-  "family": "series",
+  "dots": [],
+  "family": "npn_led",
   "has_distractor": false,
   "low_ohm": false,
-  "n_components": 3,
-  "profile": "led",
-  "tier": "L1",
-  "tree": {
-   "c": [
-    {
-     "n": "D1",
-     "t": "L"
-    },
-    {
-     "n": "R1",
-     "t": "L"
-    },
-    {
-     "n": "R2",
-     "t": "L"
-    }
-   ],
-   "t": "S"
-  }
+  "module": true,
+  "n_components": 6,
+  "profile": "module",
+  "rails_as_labels": true,
+  "testpoints": [],
+  "tier": "L3",
+  "tree": null
  },
  "style": {
-  "elem_len": 3.5,
+  "elem_len": 3.0,
   "font": "DejaVu Serif",
-  "fontsize": 12,
+  "fontsize": 13,
   "kicad": false,
-  "lw": 2.0,
+  "lw": 1.5,
   "net_split": false,
-  "netlabels": false,
-  "scan": false,
+  "netlabels": true,
+  "scan": true,
   "sketch": false
  },
  "task_id": "c0012-L0-R3",
- "tier": "L1",
+ "tier": "L3",
  "tolerance": null,
  "twin_group": null,
  "unit": null,

@@ -10,6 +10,8 @@ import time
 from collections import Counter
 
 from . import design as D
+from . import factory
+from . import modules as M
 from . import netlist as NL
 from . import solver_spice
 from .solve import solve_checked
@@ -27,9 +29,28 @@ def run(n: int, seed: int, out_dir: str = "validation") -> dict:
     use_spice = solver_spice.available()
     for i in range(n):
         rng = random.Random(f"agree-{seed}-{i}")
-        tier = tiers[i % len(tiers)]
-        spec = NL.generate_spec(rng, tier, f"a{i:04d}")
-        net = NL.to_netlist(spec)
+        if i % 3 == 2:
+            # block-built circuit with active parts (NPN / op-amp / 7805 / ESP32 GPIO), tiers L2-L5
+            tier = ("L2", "L3", "L4", "L5")[(i // 3) % 4]
+            spec = None
+            for _ in range(40):
+                spec = M.generate_module_spec(rng, tier, f"a{i:04d}")
+                if spec:
+                    break
+            if spec is None:
+                continue
+            net = NL.to_netlist(spec)
+            ok_guard, why = factory.circuit_ok(spec, factory.analyse(spec, net))
+            if not ok_guard and why != "solver_disagree":
+                # ambiguous operating point (transistor near the active region, op-amp near a rail, ...):
+                # the generator never uses such a circuit, so it is not part of the agreement claim
+                stats["module_rejected_by_guard"] += 1
+                continue
+            stats["module_circuits"] += 1
+        else:
+            tier = tiers[i % len(tiers)]
+            spec = NL.generate_spec(rng, tier, f"a{i:04d}")
+            net = NL.to_netlist(spec)
         if D.source_shorted_graph(net):
             # closed switches short the battery: no finite DC solution exists, so A/B are not comparable.
             # The short itself is proven three ways instead (graph, tree, 1 mOhm solve).
@@ -61,6 +82,7 @@ def run(n: int, seed: int, out_dir: str = "validation") -> dict:
     summary = {"n": n, "seed": seed, "solvable": stats["total"], "agree": stats["agree"], "disagree": stats["disagree"],
                "shorted": stats["shorted"], "shorted_confirmed": stats["shorted_confirmed"],
                "agreement_rate": rate, "seconds": round(secs, 1),
+               "module_circuits": stats["module_circuits"], "module_rejected_by_guard": stats["module_rejected_by_guard"],
                "ngspice": dict(spice_stats) if use_spice else "not installed",
                "by_family": {f: {"n": by_family[f], "agree": agree_family[f]} for f in sorted(by_family)}}
     with open(os.path.join(out_dir, "solver_disagreements.json"), "w", encoding="utf-8", newline="\n") as f:
@@ -70,7 +92,10 @@ def run(n: int, seed: int, out_dir: str = "validation") -> dict:
     lines = [
         "# Solver agreement study",
         "",
-        f"Random circuits: **{n}** (seed {seed}, all tiers L1-L4, all families).",
+        f"Random circuits: **{n}** (seed {seed}): passive tree circuits L1-L4 (all families) and, every third "
+        f"circuit, block-built circuits L2-L5 with an NPN transistor, op-amp, 7805 regulator or ESP32 GPIO divider "
+        f"({stats['module_circuits']} used; {stats['module_rejected_by_guard']} skipped because the generator's "
+        f"ambiguity guard would reject them too).",
         "",
         "| Check | Result |",
         "|---|---|",
@@ -89,7 +114,8 @@ def run(n: int, seed: int, out_dir: str = "validation") -> dict:
     for f in sorted(by_family):
         lines.append(f"| {f} | {by_family[f]} | {agree_family[f]} |")
     lines += ["", "Agreement tolerance: relative 1e-6 / absolute 1e-9 A on every resistor and diode current, "
-              "the supply current, and identical diode ON/OFF states."]
+              "the supply current, every node voltage, identical diode ON/OFF states and identical transistor / "
+              "op-amp / regulator states."]
     with open(os.path.join(out_dir, "solver_agreement.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     return summary

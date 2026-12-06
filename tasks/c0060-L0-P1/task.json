@@ -1,23 +1,23 @@
 {
- "answer": 2,
- "answer_display": "2",
+ "answer": 6,
+ "answer_display": "6",
  "answer_type": "int",
  "category": "perception",
  "choices": null,
  "circuit_id": "c0060",
  "counterfactuals": {},
  "evidence": {
-  "checked": 2,
+  "checked": 6,
   "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
- "family": "series",
+ "family": "gpio",
  "image": "image.png",
- "image_sha256": "a32b61111b3b163b9a0ba1871ff5a64627c89f39745b62ada957c1906d9a66f4",
+ "image_sha256": "032897ab5774e8fd12f49b7d400bfcf4106b308732abe2ff8599af9e80f0221e",
  "image_size": [
-  1024,
-  306
+  1062,
+  631
  ],
  "layout": {
   "mirror": false,
@@ -35,7 +35,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 6.0
+   "value": 9.0
   },
   {
    "closed": null,
@@ -43,23 +43,47 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 1800.0
+   "value": 1500.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 2,
-   "n2": 3,
+   "n2": 0,
    "name": "R2",
-   "value": 33000.0
+   "value": 5600.0
   },
   {
-   "closed": true,
-   "kind": "SW",
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R3",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
    "n1": 3,
    "n2": 0,
-   "name": "S1",
-   "value": 0.0
+   "name": "R4",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R5",
+   "value": 220.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R6",
+   "value": 2200.0
   }
  ],
  "perception_partner": null,
@@ -68,84 +92,155 @@
   "kind": "R",
   "skill": "P1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P1",
  "skill_name": "component_count",
  "solver_evidence": {
   "A_vs_B": "agree",
+  "active_part_states_A": {},
+  "active_part_states_B": {},
   "diode_on": {},
   "diode_state_method_A": "iterative",
-  "resistor_power_W": {
-   "R1": 5.350772889e-05,
-   "R2": 0.0009809750297
+  "named_node_voltage_V": {
+   "GPIO": 7.098591549
   },
-  "supply_current_A": 0.0001724137931,
-  "supply_current_B": 0.0001724137931,
-  "supply_current_B_exact": "1/5800"
+  "resistor_power_W": {
+   "R1": 0.002410236064,
+   "R2": 0.00899821464,
+   "R3": 0.0200519261,
+   "R4": 0.02445356841,
+   "R5": 0.003042824944,
+   "R6": 0.03042824944
+  },
+  "supply_current_A": 0.009931668843,
+  "supply_current_B": 0.009931668843,
+  "supply_current_B_exact": "776439/78178100"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 6.0
+   "volts": 9.0
   },
+  "blocks": [
+   {
+    "id": "b1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b2",
+    "type": "div"
+   },
+   {
+    "id": "b2",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b3",
+    "r1": "R3",
+    "r2": "R4",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   },
+   {
+    "id": "b4",
+    "r1": "R5",
+    "r2": "R6",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   }
+  ],
   "bypass": null,
   "circuit_id": "c0060",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "1k8",
+    "label": "1k5",
     "label_style": "rkm",
-    "value": 1800
+    "value": 1500
    },
    "R2": {
     "kind": "R",
-    "label": "33k",
+    "label": "5k6",
     "label_style": "rkm",
-    "value": 33000
+    "value": 5600
    },
-   "S1": {
-    "closed": true,
-    "kind": "SW"
+   "R3": {
+    "kind": "R",
+    "label": "820R",
+    "label_style": "rkm",
+    "value": 820
+   },
+   "R4": {
+    "kind": "R",
+    "label": "1k",
+    "label_style": "rkm",
+    "value": 1000
+   },
+   "R5": {
+    "kind": "R",
+    "label": "220R",
+    "label_style": "rkm",
+    "value": 220
+   },
+   "R6": {
+    "kind": "R",
+    "label": "2k2",
+    "label_style": "rkm",
+    "value": 2200
    }
   },
-  "family": "series",
+  "dots": [],
+  "family": "gpio",
   "has_distractor": false,
   "low_ohm": false,
-  "n_components": 3,
-  "profile": "resistive",
-  "tier": "L1",
-  "tree": {
-   "c": [
-    {
-     "n": "R1",
-     "t": "L"
-    },
-    {
-     "n": "R2",
-     "t": "L"
-    },
-    {
-     "n": "S1",
-     "t": "L"
+  "module": true,
+  "n_components": 6,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b1:g",
+     "on": "signal"
     }
-   ],
-   "t": "S"
-  }
+   },
+   {
+    "name": "TP2",
+    "side": "right",
+    "where": {
+     "above": true,
+     "block": "b3",
+     "net": "VIN",
+     "on": "spine"
+    }
+   },
+   {
+    "crossing": "b1xb3@VIN"
+   }
+  ],
+  "tier": "L3",
+  "tree": null
  },
  "style": {
-  "elem_len": 3.5,
+  "elem_len": 3.0,
   "font": "DejaVu Sans",
-  "fontsize": 11,
-  "kicad": true,
-  "lw": 1.0,
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.5,
   "net_split": false,
   "netlabels": false,
   "scan": false,
   "sketch": false
  },
  "task_id": "c0060-L0-P1",
- "tier": "L1",
+ "tier": "L3",
  "tolerance": {
   "abs": 0.0,
   "rel": 0.0

@@ -1,0 +1,253 @@
+{
+ "answer": 4.347826087,
+ "answer_display": "4.348",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0068",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 7,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "gpio",
+ "image": "image.png",
+ "image_sha256": "a170bb21f0d616516bbfe9ae0c152f8dd5d2c25d01e607aecca1435f9fa0b3ce",
+ "image_size": [
+  1062,
+  631
+ ],
+ "layout": {
+  "mirror": true,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 1
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 1500.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 10000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R3",
+   "value": 330.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R4",
+   "value": 2700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R5",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
+  }
+ ],
+ "perception_partner": "c0068-L1-P4",
+ "question": "With the switches exactly as drawn, what is the voltage at the ESP32 GPIO pin, measured from GND, in volts? It may be negative. Assume ideal parts: wires have zero resistance; a closed switch is a wire and an open switch is a break; a conducting LED drops exactly 2.0 V and is lit only above 1 mA; an NPN transistor either is off (no current) or conducts with V_BE = 0.7 V and, when saturated, V_CE = 0.2 V (current gain 100); the op-amp is ideal (no input current) and powered from +/-12 V, so its output cannot go beyond those rails; the 7805 regulator outputs 5 V when its input is at least 7 V, otherwise its input minus 2 V, and draws input current equal to its output current; the ESP32 GPIO pin draws no current. Answer with only a number in volts, no units.",
+ "question_key": {
+  "node": "GPIO",
+  "skill": "R5"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R5",
+ "skill_name": "output_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {},
+  "active_part_states_B": {},
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 20.0
+  },
+  "named_node_voltage_V": {
+   "GPIO": 4.347826087
+  },
+  "resistor_power_W": {
+   "R1": 0.0002835538752,
+   "R2": 0.001890359168,
+   "R3": 0.000898604712,
+   "R4": 0.007352220371,
+   "R5": 0.06
+  },
+  "supply_current_A": 0.02208494763,
+  "supply_current_B": 0.02208494763,
+  "supply_current_B_exact": "15391/696900"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b2",
+    "type": "div"
+   },
+   {
+    "id": "b2",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b3",
+    "r1": "R3",
+    "r2": "R4",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   },
+   {
+    "id": "b4",
+    "led": "D1",
+    "r": "R5",
+    "rail": "VIN",
+    "sw": false,
+    "type": "ledcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0068",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "1k5",
+    "label_style": "rkm",
+    "value": 1500
+   },
+   "R2": {
+    "kind": "R",
+    "label": "10k",
+    "label_style": "rkm",
+    "value": 10000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "330R",
+    "label_style": "rkm",
+    "value": 330
+   },
+   "R4": {
+    "kind": "R",
+    "label": "2k7",
+    "label_style": "rkm",
+    "value": 2700
+   },
+   "R5": {
+    "kind": "R",
+    "label": "150R",
+    "label_style": "rkm",
+    "value": 150
+   }
+  },
+  "dots": [],
+  "family": "gpio",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 6,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b1:g",
+     "on": "signal"
+    }
+   },
+   {
+    "name": "TP2",
+    "side": "left",
+    "where": {
+     "anchor": "b1:g",
+     "on": "anchor"
+    }
+   },
+   {
+    "crossing": "b1xb4@VIN"
+   }
+  ],
+  "tier": "L3",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 1.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0068-L1-R5",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": "c0068-R5",
+ "unit": "V",
+ "valid_labels": null,
+ "variant": "L1"
+}

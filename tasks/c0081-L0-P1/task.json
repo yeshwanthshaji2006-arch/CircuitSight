@@ -1,0 +1,189 @@
+{
+ "answer": 1,
+ "answer_display": "1",
+ "answer_type": "int",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0081",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "c789075d7f536b5748fb5cdf577aaf575069ba17c8789409d36c43758fffb608",
+ "image_size": [
+  1024,
+  340
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 680.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 3,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 0,
+   "n2": 3,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 560.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "How many switches are in this schematic? Answer with only an integer.",
+ "question_key": {
+  "kind": "SW",
+  "skill": "P1"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "P1",
+ "skill_name": "component_count",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": false
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": -4.064514881e-06
+  },
+  "resistor_power_W": {
+   "R1": 0.03582207847,
+   "R2": 0.02950050217
+  },
+  "supply_current_A": 0.007258066352,
+  "supply_current_B": 0.007258066352,
+  "supply_current_B_exact": "112500063/15500004760"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": null,
+  "circuit_id": "c0081",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "680R",
+    "label_style": "rkm",
+    "value": 680
+   },
+   "R2": {
+    "kind": "R",
+    "label": "560R",
+    "label_style": "rkm",
+    "value": 560
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 4,
+  "profile": "led",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "S1",
+         "t": "L"
+        },
+        {
+         "n": "D1",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      }
+     ],
+     "t": "P"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0081-L0-P1",
+ "tier": "L2",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

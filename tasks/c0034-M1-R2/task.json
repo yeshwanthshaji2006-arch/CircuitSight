@@ -1,28 +1,28 @@
 {
- "answer": 3.404057187,
- "answer_display": "3.404",
+ "answer": 1.663747301,
+ "answer_display": "1.664",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0034",
  "counterfactuals": {
   "misread_value": [
-   1.150920294,
-   4.232682091,
-   1.311700109,
-   4.050110079,
-   3.31839678,
-   3.455464806,
-   3.172649605,
-   3.588809947,
-   3.623337018,
-   2.173463813,
-   8.278435892,
-   0.4941980116,
-   3.301742098,
-   3.453773704,
-   1.0033406,
-   4.47473832
+   0.3807996526,
+   2.509077744,
+   1.447067398,
+   1.6890385,
+   1.575406652,
+   1.718720085,
+   1.501265486,
+   1.803773278,
+   1.583549656,
+   2.183167401,
+   0.520682386,
+   2.926569075,
+   1.613906997,
+   1.688425688,
+   1.358598158,
+   1.701974653
   ]
  },
  "evidence": {
@@ -33,7 +33,7 @@
  },
  "family": "bridge",
  "image": "image.png",
- "image_sha256": "1c34d4f4ae2d1c42728769ca605460c5d5434b9736b4cf1cb6b07c830cbf6daf",
+ "image_sha256": "5977e62de7b774197895fa2870ca86043b22a395fb736e4b06dfd53f8dd857ae",
  "image_size": [
   1024,
   431
@@ -47,9 +47,9 @@
  "minimal_pair_group": "c0034-mp",
  "minimal_pair_role": "variant",
  "mutation": {
-  "from": 180,
-  "target": "R8",
-  "to": 3300,
+  "from": 2200,
+  "target": "R2",
+  "to": 120,
   "type": "change_value"
  },
  "netlist": [
@@ -75,7 +75,7 @@
    "n1": 2,
    "n2": 3,
    "name": "R2",
-   "value": 2200.0
+   "value": 120.0
   },
   {
    "closed": null,
@@ -123,17 +123,17 @@
    "n1": 4,
    "n2": 0,
    "name": "R8",
-   "value": 3300.0
+   "value": 180.0
   }
  ],
  "perception_partner": null,
- "question": "With the switches exactly as drawn, what is the magnitude of the voltage across R6, in volts? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in volts, no units.",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R8, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
  "question_key": {
-  "quantity": "voltage",
+  "quantity": "current",
   "skill": "R2",
-  "target": "R6"
+  "target": "R8"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R2",
  "skill_name": "current_voltage",
@@ -142,18 +142,18 @@
   "diode_on": {},
   "diode_state_method_A": "iterative",
   "resistor_power_W": {
-   "R1": 0.002523471307,
-   "R2": 0.002056161806,
-   "R3": 0.0001678080214,
-   "R4": 0.0003724501109,
-   "R5": 0.0003440306932,
-   "R6": 0.002971180855,
-   "R7": 8.173791204e-05,
-   "R8": 0.003084242709
+   "R1": 0.007473748718,
+   "R2": 0.0003321666097,
+   "R3": 0.0004969959363,
+   "R4": 0.001103083095,
+   "R5": 0.001018913488,
+   "R6": 0.0087997272,
+   "R7": 0.0002420826476,
+   "R8": 0.0004982499145
   },
-  "supply_current_A": 0.0009667569512,
-  "supply_current_B": 0.0009667569512,
-  "supply_current_B_exact": "197043/203818550"
+  "supply_current_A": 0.001663747301,
+  "supply_current_B": 0.001663747301,
+  "supply_current_B_exact": "65681/39477750"
  },
  "spec": {
   "battery": {
@@ -171,9 +171,9 @@
    },
    "R2": {
     "kind": "R",
-    "label": "2k2",
+    "label": "120R",
     "label_style": "rkm",
-    "value": 2200
+    "value": 120
    },
    "R3": {
     "kind": "R",
@@ -207,9 +207,9 @@
    },
    "R8": {
     "kind": "R",
-    "label": "3k3",
+    "label": "180R",
     "label_style": "rkm",
-    "value": 3300
+    "value": 180
    }
   },
   "family": "bridge",
@@ -279,7 +279,7 @@
   "rel": 0.02
  },
  "twin_group": null,
- "unit": "V",
+ "unit": "mA",
  "valid_labels": null,
  "variant": "M1"
 }

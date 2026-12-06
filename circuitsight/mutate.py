@@ -140,14 +140,18 @@ def image_mutations(task, png):
             a["label"], b["label"] = b["label"], a["label"]
             out.append(("swap_two_value_labels", render(s2, layout, style)[0], rs[0]))
     leds = [n for n, c in spec["components"].items() if c["kind"] == "LED"]
-    if leds:
+    if leds and not spec.get("module"):  # block-built circuits never draw a reversed LED (no R4 there)
         s2 = copy.deepcopy(spec)
         s2["components"][leds[0]]["rev"] = not s2["components"][leds[0]]["rev"]
         out.append(("reverse_led_in_image_only", render(s2, layout, style)[0], leds[0]))
     nets = sorted({lab["owner"] for lab in meta["labels"] if lab["owner"].startswith("net:N")})
     if nets:
         out.append(("erase_net_label", erase_label(png, meta, nets[0]), nets[0]))
-    if style.get("netlabels"):
+    if spec.get("module") and spec.get("rails_as_labels"):
+        # block-built: rails drawn as continuous wires instead of 3V3 / 5V / 12V / GND labels
+        s2 = {**copy.deepcopy(spec), "rails_as_labels": False}
+        out.append(("net_labels_replaced_by_wires", render(s2, layout, {**style, "netlabels": False})[0], None))
+    elif style.get("netlabels") and not spec.get("module"):
         # same circuit drawn with plain wires instead of net labels: must not pass as the stored image
         out.append(("net_labels_replaced_by_wires", render(spec, layout, {**style, "netlabels": False})[0], None))
     return out, meta
@@ -165,6 +169,8 @@ def run_image_mutations(tasks, tasks_dir, max_images):
         fresh = render(t["spec"], t["layout"], t["style"])[0]  # what the netlist says the image must be
         muts, meta = image_mutations(t, png)
         for name, bad_png, target in muts:
+            if bad_png == png:  # the corruption produced the identical image: not a mutation at all
+                continue
             total[name] += 1
             d = image_diff(fresh, bad_png, meta["labels"])
             if not d["consistent"]:
@@ -263,6 +269,8 @@ def run_solver_bugs(tasks):
 
 # ------------------------------------------------------------------ D. task-file tampering
 def spec_netlist_consistent(task):
+    if task["spec"].get("module"):
+        return NL.to_netlist(task["spec"]) == task["netlist"]
     tree = LY.apply_layout(task["spec"]["tree"], task["layout"])
     return NL.to_netlist({**task["spec"], "tree": tree}) == task["netlist"]
 
@@ -341,7 +349,28 @@ def _bug_d4_direct_only(task, sol):
     return "YES" if direct else "NO"  # only looks for a switch straight across the battery
 
 
+def _bug_d5_swapped_divider(task, sol):
+    """Divider ratio upside down: V = V_rail * R_top / (R_top + R_bottom)."""
+    spec = task["spec"]
+    div = next(b for b in spec["blocks"] if b["type"] == "div" and any(
+        x["type"] == "mcu" and x["id"] == b["target"] for x in spec["blocks"]))
+    ra, rb = spec["components"][div["ra"]]["value"], spec["components"][div["rb"]]["value"]
+    vb = spec["battery"]["volts"]
+    rail = vb if div.get("rail") != "5V" else (5.0 if vb >= 7 else vb - 2)
+    return "YES" if rail * ra / (ra + rb) > 3.3 else "NO"
+
+
+def _bug_d5_battery_rail(task, sol):
+    """Ignores the regulator: assumes every divider hangs off the battery voltage."""
+    spec = task["spec"]
+    div = next(b for b in spec["blocks"] if b["type"] == "div" and any(
+        x["type"] == "mcu" and x["id"] == b["target"] for x in spec["blocks"]))
+    ra, rb = spec["components"][div["ra"]]["value"], spec["components"][div["rb"]]["value"]
+    return "YES" if spec["battery"]["volts"] * rb / (ra + rb) > 3.3 else "NO"
+
+
 DESIGN_BUGS = {
+    "D5": {"divider_ratio_upside_down": _bug_d5_swapped_divider, "ignores_regulator_rail": _bug_d5_battery_rail},
     "D1": {"series_test_merges_3way_nodes": _bug_d1_merge_3way, "any_resistor_counts_as_limiting": _bug_d1_any_resistor},
     "D2": {"threshold_compared_in_amps": _bug_d2_amps_vs_ma, "reverse_current_counted": _bug_d2_counts_reverse},
     "D3": {"power_as_I_times_R": _bug_d3_forgot_square, "unit_slip_mA_and_10x_rating": _bug_d3_milliamps},

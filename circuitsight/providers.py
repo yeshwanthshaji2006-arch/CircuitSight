@@ -20,12 +20,20 @@ import time
 
 import requests
 
-SYSTEM = ("You are an expert electronics engineer. You will be shown a circuit schematic image and asked "
-          "one question about it. Follow the answer-format instruction exactly.")
+# prompt v3 (models.json "prompt_version"): one system line for every provider and mode. Brief working is
+# requested so that verbose models fit free-tier token quotas; the final answer goes alone on the last line.
+SYSTEM = ("You are an expert electronics engineer. You will be shown a circuit - as a schematic image, or in a "
+          "control condition as a text netlist - and asked one question about it. Keep your working brief "
+          "(at most about 150 words), then follow the answer-format instruction exactly: put the final answer "
+          "alone on the last line.")
 TEXT_ONLY_NOTE = ("(No image is available for this question. Give your single best guess in the required "
                   "format anyway.)")
-TIMEOUT = 180
+TIMEOUT = 300
 GROQ_BASE = "https://api.groq.com/openai/v1"
+MISTRAL_BASE = "https://api.mistral.ai/v1"
+GITHUB_BASE = "https://models.github.ai/inference"
+GITHUB_CATALOG = "https://models.github.ai/catalog/models"
+NVIDIA_BASE = "https://integrate.api.nvidia.com/v1"
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 _last = threading.local()  # headers of the most recent response on this thread
@@ -72,7 +80,9 @@ def _with_temperature_fallback(fn, body, temp_path):
 
 
 def _user_text(question, png):
-    return question if png else f"{question}\n{TEXT_ONLY_NOTE}"
+    if png or question.startswith("NETLIST ("):  # image, or the netlist-as-text control
+        return question
+    return f"{question}\n{TEXT_ONLY_NOTE}"
 
 
 # ------------------------------------------------------------------ OpenAI (Responses API)
@@ -118,7 +128,7 @@ def call_gemini(model_id, key, question, png):
         parts.append({"inline_data": {"mime_type": "image/png", "data": _b64(png)}})
     body = {"system_instruction": {"parts": [{"text": SYSTEM}]},
             "contents": [{"role": "user", "parts": parts}],
-            "generationConfig": {"temperature": 0, "maxOutputTokens": 4096}}
+            "generationConfig": {"temperature": 0, "maxOutputTokens": 8192}}
     url = f"{GEMINI_BASE}/models/{model_id}:generateContent"
     data = _with_temperature_fallback(
         lambda b: _post(url, {"x-goog-api-key": key, "Content-Type": "application/json"}, b),
@@ -130,10 +140,11 @@ def call_gemini(model_id, key, question, png):
 
 
 # ------------------------------------------------------------------ OpenAI-compatible chat (OpenRouter, Groq)
-def _chat_compatible(url, extra_headers, model_id, key, question, png):
+def _chat_compatible(url, extra_headers, model_id, key, question, png, image_as_string=False):
     content = [{"type": "text", "text": _user_text(question, png)}]
     if png:
-        content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{_b64(png)}"}})
+        data_url = f"data:image/png;base64,{_b64(png)}"
+        content.append({"type": "image_url", "image_url": data_url if image_as_string else {"url": data_url}})
     body = {"model": model_id, "temperature": 0, "max_tokens": 4096,
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]}
     data = _with_temperature_fallback(
@@ -152,8 +163,24 @@ def call_groq(model_id, key, question, png):
     return _chat_compatible(f"{GROQ_BASE}/chat/completions", {}, model_id, key, question, png)
 
 
+def call_mistral(model_id, key, question, png):
+    # Mistral's chat API takes image_url as a plain data-URL string
+    return _chat_compatible(f"{MISTRAL_BASE}/chat/completions", {}, model_id, key, question, png,
+                            image_as_string=True)
+
+
+def call_github(model_id, key, question, png):
+    """GitHub Models (free with a GitHub account; token needs the 'Models: read' permission)."""
+    return _chat_compatible(f"{GITHUB_BASE}/chat/completions", {}, model_id, key, question, png)
+
+
+def call_nvidia(model_id, key, question, png):
+    return _chat_compatible(f"{NVIDIA_BASE}/chat/completions", {}, model_id, key, question, png)
+
+
 CALLERS = {"openai": call_openai, "anthropic": call_anthropic, "gemini": call_gemini,
-           "openrouter": call_openrouter, "groq": call_groq}
+           "openrouter": call_openrouter, "groq": call_groq, "mistral": call_mistral, "github": call_github,
+           "nvidia": call_nvidia}
 
 
 # ------------------------------------------------------------------ model listing (for `circuitsight models`)
@@ -167,6 +194,17 @@ def list_models(provider, key):
                          timeout=60)
         r.raise_for_status()
         return r.json().get("models", [])
+    if provider in ("mistral", "nvidia"):
+        base = MISTRAL_BASE if provider == "mistral" else NVIDIA_BASE
+        r = requests.get(f"{base}/models", headers={"Authorization": f"Bearer {key}"}, timeout=60)
+        r.raise_for_status()
+        return r.json().get("data", [])
+    if provider == "github":
+        r = requests.get(GITHUB_CATALOG, headers={"Authorization": f"Bearer {key}",
+                                                  "Accept": "application/vnd.github+json"}, timeout=60)
+        r.raise_for_status()
+        data = r.json()
+        return data if isinstance(data, list) else data.get("data", [])
     raise ValueError(provider)
 
 

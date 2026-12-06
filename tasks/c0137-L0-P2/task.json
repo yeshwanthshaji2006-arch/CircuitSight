@@ -1,0 +1,176 @@
+{
+ "answer": 5600,
+ "answer_display": "5600",
+ "answer_type": "float",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0137",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series",
+ "image": "image.png",
+ "image_sha256": "ab4981b313bcc62a32504413b6efdc1f6b25bc3904621118a5ca9ecba88cee0e",
+ "image_size": [
+  1024,
+  310
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 6.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 4700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 390.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 3,
+   "n2": 4,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R3",
+   "value": 5600.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the resistance of R3, in ohms? Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "P2",
+  "target": "R3"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "P2",
+ "skill_name": "value_reading",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.001480624558,
+   "R2": 0.0001228603356,
+   "R3": 0.001764148409
+  },
+  "supply_current_A": 0.000561272217,
+  "supply_current_B": 0.000561272217,
+  "supply_current_B_exact": "3/5345"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 6.0
+  },
+  "bypass": null,
+  "circuit_id": "c0137",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "4700 Ω",
+    "label_style": "plain",
+    "value": 4700
+   },
+   "R2": {
+    "kind": "R",
+    "label": "390 Ω",
+    "label_style": "plain",
+    "value": 390
+   },
+   "R3": {
+    "kind": "R",
+    "label": "5600 Ω",
+    "label_style": "plain",
+    "value": 5600
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "series",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 4,
+  "profile": "resistive",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "n": "S1",
+     "t": "L"
+    },
+    {
+     "n": "R3",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Serif",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0137-L0-P2",
+ "tier": "L2",
+ "tolerance": {
+  "abs": 1e-06,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

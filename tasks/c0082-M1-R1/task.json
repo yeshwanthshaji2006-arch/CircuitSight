@@ -1,0 +1,239 @@
+{
+ "answer": 3563.884749,
+ "answer_display": "3564",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0082",
+ "counterfactuals": {
+  "ignored_switch": [
+   3563.884749
+  ],
+  "misread_value": [
+   12377.56317,
+   2125.611326,
+   3749.998642,
+   2644.399732,
+   4686.336193,
+   2085.138671,
+   5574.393221,
+   2641.673254,
+   4641.427478,
+   3231.010226
+  ]
+ },
+ "evidence": {
+  "checked": 7,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "c3b752d0486678a1b9a02604f671cd67ed0846dd6bc1af9535bd35bf71db9110",
+ "image_size": [
+  1024,
+  431
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0082-mp",
+ "minimal_pair_role": "variant",
+ "mutation": {
+  "from": 2700,
+  "target": "R2",
+  "to": 27000,
+  "type": "change_value"
+ },
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R1",
+   "value": 1800.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 27000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 2,
+   "name": "R3",
+   "value": 4700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 2,
+   "name": "R4",
+   "value": 2200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 1200.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "R1"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R1",
+ "skill_name": "equivalent_resistance",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.009637846188,
+   "R2": 0.001206462261,
+   "R3": 0.004973655831,
+   "R4": 0.004927807509,
+   "R5": 0.001982235905
+  },
+  "supply_current_A": 0.002525334188,
+  "supply_current_B": 0.002525334188,
+  "supply_current_B_exact": "18117/7174100"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": null,
+  "circuit_id": "c0082",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "1.8kΩ",
+    "label_style": "kohm",
+    "value": 1800
+   },
+   "R2": {
+    "kind": "R",
+    "label": "27k",
+    "label_style": "rkm",
+    "value": 27000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "4k7",
+    "label_style": "rkm",
+    "value": 4700
+   },
+   "R4": {
+    "kind": "R",
+    "label": "2.2kΩ",
+    "label_style": "kohm",
+    "value": 2200
+   },
+   "R5": {
+    "kind": "R",
+    "label": "1.2kΩ",
+    "label_style": "kohm",
+    "value": 1200
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "bridge",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 6,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "S1",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0082-M1-R1",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.01
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "M1"
+}

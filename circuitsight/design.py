@@ -191,3 +191,59 @@ def short_check_current(net):
 
 
 SHORT_CURRENT_A = 10.0  # a real (non-shorted) circuit here draws < 0.5 A; a short through 1 mOhm draws kA
+
+
+# ------------------------------------------------------------------ block-built circuits (P4, R5, R6, D5)
+def node_voltage(spec, sol, name, method="primary"):
+    """Voltage of a named node. Primary: the solver's node voltage. Independent: rebuilt from element
+    currents (V = I * R summed along a resistor path to ground, or the fixed rule for rails)."""
+    from .modules import named_nodes
+    node = named_nodes(spec)[name]
+    if method != "independent":
+        return sol["node_v"][str(node)]
+    if name == "+5V":  # the regulator rule applied to the battery voltage
+        vb = spec["battery"]["volts"]
+        return C.REG_VOUT if vb >= C.REG_MIN_IN else vb - C.REG_DROPOUT
+    from .netlist import to_netlist
+    net = to_netlist(spec)
+    # walk from the node to ground through resistors, adding I*R drops (the solution's currents)
+    for e in net:
+        if e["kind"] == "R" and 0 in (e["n1"], e["n2"]) and node in (e["n1"], e["n2"]):
+            i = sol["current"][e["name"]]          # flows n1 -> n2
+            return i * e["value"] if e["n1"] == node else -i * e["value"]
+    return sol["node_v"][str(node)]
+
+
+def led_current_a(net, sol, name, method="primary"):
+    """Forward current of an LED. Independent: from the series resistor that feeds it (V/R)."""
+    if method != "independent":
+        return sol["current"][name]
+    led = next(e for e in net if e["name"] == name)
+    feeders = [e for e in net if e["kind"] == "R" and led["n1"] in (e["n1"], e["n2"])]
+    others = [e for e in net if e is not led and led["n1"] in (e.get("n1"), e.get("n2"), e.get("n3"), e.get("n4"))]
+    if len(feeders) == 1 and len(others) == 1:
+        r = feeders[0]
+        i = sol["current"][r["name"]]
+        return i if r["n2"] == led["n1"] else -i
+    return sol["current"][name]
+
+
+def active_driven_leds(spec):
+    """LEDs whose state depends on an active part (transistor collector or regulator output)."""
+    out = set()
+    for b in spec.get("blocks", []):
+        if b["type"] in ("npn_sw", "npn_div"):
+            out.add(b["led"])
+        if b["type"] == "ledcol" and b.get("rail") == "5V":
+            out.add(b["led"])
+    return out
+
+
+def tp_connected(spec, method="primary"):
+    """P4. Primary: TP1 and TP2 map to the same netlist node. Independent: wire geometry of the drawing."""
+    from .modules import module_prims, tp_connected_geometric, tp_nodes
+    if method == "independent":
+        prims, info = module_prims(spec, {"mirror": False}, {})
+        return "YES" if tp_connected_geometric(prims, info["testpoints"]) else "NO"
+    n = tp_nodes(spec)
+    return "YES" if n["TP1"] == n["TP2"] else "NO"

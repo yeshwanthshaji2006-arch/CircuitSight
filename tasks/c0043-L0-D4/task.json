@@ -125,12 +125,12 @@
    "value": 0.0
   }
  ],
- "perception_partner": "c0043-L0-P3",
+ "perception_partner": "c0043-L0-P1",
  "question": "Design review: with the switches exactly as drawn, is there a short circuit across the battery, that is, a path from one battery terminal to the other made only of wires and closed switches, with no resistor, LED or diode in it? Answer with exactly one word: YES or NO.",
  "question_key": {
   "skill": "D4"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D4",
  "skill_name": "source_short",
@@ -293,7 +293,7 @@
  "task_id": "c0043-L0-D4",
  "tier": "L4",
  "tolerance": null,
- "twin_group": null,
+ "twin_group": "c0043-D4",
  "unit": null,
  "valid_labels": null,
  "variant": "L0"

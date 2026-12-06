@@ -1,0 +1,299 @@
+{
+ "answer": "NO",
+ "answer_display": "NO",
+ "answer_type": "enum",
+ "category": "design",
+ "choices": [
+  "YES",
+  "NO"
+ ],
+ "circuit_id": "c0123",
+ "counterfactuals": {
+  "ignored_switch": [
+   "NO"
+  ]
+ },
+ "evidence": {
+  "checked": 11,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "c35a62c8afa6f7c756ddc98eb1758179dacfac4b0518f7c0a64a8659e7d568de",
+ "image_size": [
+  1302,
+  447
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R2",
+   "value": 6800.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 5,
+   "name": "R3",
+   "value": 220.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 6,
+   "name": "R4",
+   "value": 10000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 4,
+   "name": "R5",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 4,
+   "name": "R6",
+   "value": 18000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R7",
+   "value": 3300.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 7,
+   "name": "R8",
+   "value": 5600.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 4,
+   "n2": 8,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 8,
+   "n2": 0,
+   "name": "R9",
+   "value": 100.0
+  }
+ ],
+ "perception_partner": "c0123-L0-P2",
+ "question": "Design review: with the switches exactly as drawn, is there a short circuit across the battery, that is, a path from one battery terminal to the other made only of wires and closed switches, with no resistor, LED or diode in it? Answer with exactly one word: YES or NO.",
+ "question_key": {
+  "skill": "D4"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "D4",
+ "skill_name": "source_short",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.0002550093394,
+   "R2": 0.009633686157,
+   "R3": 0.0002992884726,
+   "R4": 5.71070519e-06,
+   "R5": 0.0003706809441,
+   "R6": 6.197159187e-06,
+   "R7": 9.417619905e-08,
+   "R8": 0.0,
+   "R9": 0.0001416718552
+  },
+  "supply_current_A": 0.001190259868,
+  "supply_current_B": 0.001190259868,
+  "supply_current_B_exact": "300789/252708680"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": null,
+  "circuit_id": "c0123",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "180Ω",
+    "label_style": "kohm",
+    "value": 180
+   },
+   "R2": {
+    "kind": "R",
+    "label": "6800 Ω",
+    "label_style": "plain",
+    "value": 6800
+   },
+   "R3": {
+    "kind": "R",
+    "label": "220 Ω",
+    "label_style": "plain",
+    "value": 220
+   },
+   "R4": {
+    "kind": "R",
+    "label": "10kΩ",
+    "label_style": "kohm",
+    "value": 10000
+   },
+   "R5": {
+    "kind": "R",
+    "label": "270 Ω",
+    "label_style": "plain",
+    "value": 270
+   },
+   "R6": {
+    "kind": "R",
+    "label": "18k",
+    "label_style": "rkm",
+    "value": 18000
+   },
+   "R7": {
+    "kind": "R",
+    "label": "3.3kΩ",
+    "label_style": "kohm",
+    "value": 3300
+   },
+   "R8": {
+    "kind": "R",
+    "label": "5.6kΩ",
+    "label_style": "kohm",
+    "stub": true,
+    "value": 5600
+   },
+   "R9": {
+    "kind": "R",
+    "label": "100Ω",
+    "label_style": "kohm",
+    "value": 100
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "bridge",
+  "has_distractor": true,
+  "low_ohm": false,
+  "n_components": 10,
+  "profile": "resistive",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      },
+      {
+       "n": "R6",
+       "t": "L"
+      },
+      {
+       "n": "R7",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "R8",
+     "t": "X"
+    },
+    {
+     "n": "S1",
+     "t": "L"
+    },
+    {
+     "n": "R9",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Serif",
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0123-L0-D4",
+ "tier": "L4",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

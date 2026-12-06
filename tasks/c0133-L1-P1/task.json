@@ -1,29 +1,27 @@
 {
- "answer": 4,
- "answer_display": "4",
+ "answer": 1,
+ "answer_display": "1",
  "answer_type": "int",
  "category": "perception",
  "choices": null,
  "circuit_id": "c0133",
  "counterfactuals": {},
  "evidence": {
-  "checked": 4,
-  "min_font_px": 14.444444444444445,
+  "checked": 1,
+  "min_font_px": 13.333333333333334,
   "problems": [],
   "visible": true
  },
- "family": "series_parallel",
+ "family": "opamp",
  "image": "image.png",
- "image_sha256": "927e03a1116dcc205b5512e40cb9a5c185bcb63a5d860e24b8af3c3c04879d99",
+ "image_sha256": "9c0abfd8ddbbc605ec6a2c11857f9b049cd364a4c8def9401db4796af2f081ec",
  "image_size": [
   1024,
-  497
+  631
  ],
  "layout": {
   "mirror": true,
-  "parallel": true,
-  "perm_seed": "c0133-v1-0",
-  "series": false,
+  "perm_seed": null,
   "spacing": 1.0,
   "variant": 1
  },
@@ -37,156 +35,234 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 5.0
-  },
-  {
-   "closed": true,
-   "kind": "SW",
-   "n1": 1,
-   "n2": 0,
-   "name": "S1",
-   "value": 0.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
-   "n2": 0,
-   "name": "R2",
-   "value": 82.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 1,
-   "n2": 0,
-   "name": "R1",
-   "value": 820.0
+   "value": 9.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 1,
    "n2": 2,
-   "name": "R3",
-   "value": 820.0
+   "name": "R1",
+   "value": 4700.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 2,
    "n2": 0,
+   "name": "R2",
+   "value": 33000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R3",
+   "value": 27000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
    "name": "R4",
-   "value": 180.0
+   "value": 68000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R5",
+   "value": 4700.0
+  },
+  {
+   "closed": null,
+   "kind": "OPAMP",
+   "n1": 4,
+   "n2": 0,
+   "n3": 0,
+   "n4": 3,
+   "name": "U1",
+   "value": 12.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 5,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R6",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 6,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
   }
  ],
  "perception_partner": null,
- "question": "How many resistors are drawn in this schematic? Count every resistor symbol, including any that is not connected at both ends. Answer with only an integer.",
+ "question": "How many LEDs (light-emitting diodes) are in this schematic? Answer with only an integer.",
  "question_key": {
-  "kind": "R",
+  "kind": "LED",
   "skill": "P1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P1",
  "skill_name": "component_count",
  "solver_evidence": {
-  "A_vs_B": "not_applicable_source_shorted",
-  "source_shorted": {
-   "graph": true,
-   "supply_current_A_closed_switches_1mohm": 5000.072073,
-   "tree": true
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "U1": "lo"
   },
-  "supply_current_A": null,
-  "supply_current_B": null
+  "active_part_states_B": {
+   "U1": "lo"
+  },
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 25.92592593
+  },
+  "named_node_voltage_V": {
+   "OUT": -12.0
+  },
+  "resistor_power_W": {
+   "R1": 0.0008066526255,
+   "R2": 0.001507368143,
+   "R3": 0.001086020249,
+   "R4": 0.002735162108,
+   "R5": 0.03063829787,
+   "R6": 0.1814814815
+  },
+  "supply_current_A": 0.02634020629,
+  "supply_current_B": 0.02634020629,
+  "supply_current_B_exact": "332177/12611025"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 5.0
+   "volts": 9.0
   },
-  "bypass": "whole",
+  "blocks": [
+   {
+    "id": "b1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b2",
+    "type": "div"
+   },
+   {
+    "id": "b2",
+    "r_f": "R4",
+    "r_in": "R3",
+    "rail": "VIN",
+    "rl": "R5",
+    "type": "opamp_inv",
+    "u": "U1"
+   },
+   {
+    "id": "b3",
+    "led": "D1",
+    "r": "R6",
+    "rail": "VIN",
+    "sw": true,
+    "sw_name": "S1",
+    "type": "ledcol"
+   }
+  ],
+  "bypass": null,
   "circuit_id": "c0133",
   "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
    "R1": {
     "kind": "R",
-    "label": "820R",
+    "label": "4k7",
     "label_style": "rkm",
-    "value": 820
+    "value": 4700
    },
    "R2": {
     "kind": "R",
-    "label": "82R",
-    "label_style": "rkm",
-    "value": 82
+    "label": "33kΩ",
+    "label_style": "kohm",
+    "value": 33000
    },
    "R3": {
     "kind": "R",
-    "label": "820R",
-    "label_style": "rkm",
-    "value": 820
+    "label": "27kΩ",
+    "label_style": "kohm",
+    "value": 27000
    },
    "R4": {
     "kind": "R",
-    "label": "180R",
+    "label": "68000 Ω",
+    "label_style": "plain",
+    "value": 68000
+   },
+   "R5": {
+    "kind": "R",
+    "label": "4k7",
     "label_style": "rkm",
-    "value": 180
+    "value": 4700
+   },
+   "R6": {
+    "kind": "R",
+    "label": "270Ω",
+    "label_style": "kohm",
+    "value": 270
    },
    "S1": {
     "closed": true,
     "kind": "SW"
+   },
+   "U1": {
+    "kind": "OPAMP",
+    "rail": 12.0
    }
   },
-  "family": "series_parallel",
+  "dots": [],
+  "family": "opamp",
   "has_distractor": false,
   "low_ohm": false,
-  "n_components": 5,
-  "profile": "led",
-  "tier": "L2",
-  "tree": {
-   "c": [
-    {
-     "n": "R1",
-     "t": "L"
-    },
-    {
-     "n": "R2",
-     "t": "L"
-    },
-    {
-     "c": [
-      {
-       "n": "R3",
-       "t": "L"
-      },
-      {
-       "n": "R4",
-       "t": "L"
-      }
-     ],
-     "t": "S"
-    },
-    {
-     "n": "S1",
-     "t": "L"
-    }
-   ],
-   "t": "P"
-  }
+  "module": true,
+  "n_components": 9,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [],
+  "tier": "L4",
+  "tree": null
  },
  "style": {
-  "elem_len": 3.0,
-  "font": "DejaVu Serif",
-  "fontsize": 13,
+  "elem_len": 3.5,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 14,
   "kicad": false,
-  "lw": 2.5,
+  "lw": 1.5,
   "net_split": false,
   "netlabels": false,
   "scan": false,
   "sketch": false
  },
  "task_id": "c0133-L1-P1",
- "tier": "L2",
+ "tier": "L4",
  "tolerance": {
   "abs": 0.0,
   "rel": 0.0

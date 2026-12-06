@@ -1,0 +1,319 @@
+{
+ "answer": 1.391752577,
+ "answer_display": "1.392",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0029",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 11,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "gpio",
+ "image": "image.png",
+ "image_sha256": "5a24929cf2b1066f58e070213d67436337a161c807efeb0b081dc8f778386dd1",
+ "image_size": [
+  1271,
+  631
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 8200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 1500.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 3,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R3",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 5,
+   "name": "R4",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 5,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 6,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R5",
+   "value": 680.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 0,
+   "name": "D3",
+   "value": 2.0
+  }
+ ],
+ "perception_partner": "c0029-L0-P4",
+ "question": "With the switches exactly as drawn, what is the voltage at the ESP32 GPIO pin, measured from GND, in volts? It may be negative. Assume ideal parts: wires have zero resistance; a closed switch is a wire and an open switch is a break; a conducting LED drops exactly 2.0 V and is lit only above 1 mA; an NPN transistor either is off (no current) or conducts with V_BE = 0.7 V and, when saturated, V_CE = 0.2 V (current gain 100); the op-amp is ideal (no input current) and powered from +/-12 V, so its output cannot go beyond those rails; the 7805 regulator outputs 5 V when its input is at least 7 V, otherwise its input minus 2 V, and draws input current equal to its output current; the ESP32 GPIO pin draws no current. Answer with only a number in volts, no units.",
+ "question_key": {
+  "node": "GPIO",
+  "skill": "R5"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R5",
+ "skill_name": "output_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {},
+  "active_part_states_B": {},
+  "diode_on": {
+   "D1": true,
+   "D2": true,
+   "D3": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 25.92592593,
+   "D2": 38.88888889,
+   "D3": 6.99999524e-06
+  },
+  "named_node_voltage_V": {
+   "GPIO": 1.391752577
+  },
+  "resistor_power_W": {
+   "R1": 0.00705919864,
+   "R2": 0.001291316824,
+   "R3": 0.1814814815,
+   "R4": 0.2722222222,
+   "R5": 3.331995468e-14
+  },
+  "supply_current_A": 0.06574265687,
+  "supply_current_B": 0.06574265687,
+  "supply_current_B_exact": "40995270337/623571852600"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b2",
+    "type": "div"
+   },
+   {
+    "id": "b2",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b3",
+    "led": "D1",
+    "r": "R3",
+    "rail": "VIN",
+    "sw": true,
+    "sw_name": "S1",
+    "type": "ledcol"
+   },
+   {
+    "id": "b4",
+    "led": "D2",
+    "r": "R4",
+    "rail": "VIN",
+    "sw": false,
+    "type": "ledcol"
+   },
+   {
+    "id": "b5",
+    "led": "D3",
+    "r": "R5",
+    "rail": "VIN",
+    "sw": true,
+    "sw_name": "S2",
+    "type": "ledcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0029",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D3": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "8.2kΩ",
+    "label_style": "kohm",
+    "value": 8200
+   },
+   "R2": {
+    "kind": "R",
+    "label": "1.5kΩ",
+    "label_style": "kohm",
+    "value": 1500
+   },
+   "R3": {
+    "kind": "R",
+    "label": "270 Ω",
+    "label_style": "plain",
+    "value": 270
+   },
+   "R4": {
+    "kind": "R",
+    "label": "180Ω",
+    "label_style": "kohm",
+    "value": 180
+   },
+   "R5": {
+    "kind": "R",
+    "label": "680 Ω",
+    "label_style": "plain",
+    "value": 680
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "dots": [],
+  "family": "gpio",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 10,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b1:g",
+     "on": "signal"
+    }
+   },
+   {
+    "name": "TP2",
+    "side": "right",
+    "where": {
+     "above": true,
+     "block": "b4",
+     "net": "VIN",
+     "on": "spine"
+    }
+   },
+   {
+    "crossing": "b1xb4@VIN"
+   }
+  ],
+  "tier": "L4",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0029-L0-R5",
+ "tier": "L4",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": null,
+ "unit": "V",
+ "valid_labels": null,
+ "variant": "L0"
+}

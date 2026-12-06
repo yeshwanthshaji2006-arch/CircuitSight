@@ -84,3 +84,47 @@ What we did, what broke, and every manual fix, in order. Dates are IST.
 - OCR (tesseract) evidence check: runs in Docker only, non-gating.
 - D4 shorts in the official set are all a switch straight across the load (the "direct switch only" design bug had no effect), so they are visually the simplest kind of short.
 - Model IDs in `models.json` can be overridden by env var if a provider renames them.
+
+## 2026-12-06 - final upgrade (branch `final-upgrade`)
+
+Plan agreed with the final upgrade prompt: 8 phases, each closed by its acceptance check, `main` kept submittable.
+
+### Decisions (taken without asking, per the prompt's "pick the simplest option and log it")
+- Work on branch `final-upgrade`; merge to `main` only after the checks pass.
+- **Web app = static multi-page site** (`python -m circuitsight site` -> `site/index.html`, plain HTML/JS, works from `file://`), not React + FastAPI. Reason: zero runtime dependencies, works offline in Docker and on any static host, no server to break during judging. "Generate (live)" = the CLI command plus pre-generated examples of every tier x style.
+- Phase 1 order: D5 GPIO overvoltage, P4 connectivity, L5 boards + every style, then active parts. Nothing was dropped.
+- Free tiers only. Models whose key is missing are skipped and logged, never faked.
+
+### Phase 1 - harder benchmark
+- **Active parts** with piecewise-linear models stated verbatim in every question: NPN (off / active / saturated, V_BE 0.7 V, V_CE(sat) 0.2 V, beta 100), ideal op-amp on +/-12 V (linear / clipped high / clipped low), 7805 (5.0 V out when input >= 7 V, else input - 2 V). Both solvers enumerate device states; exactly one consistent state is required. Solver B splits the circuit at the regulator output (a fixed node) and solves each part exactly. ngspice gets equivalent models (current-controlled switch for saturation, B-sources for the op-amp clip and the regulator rule).
+- **Ambiguity guards** (circuit rejected otherwise): saturated only if beta*Ib >= 2*Ic; active only with leakage-only base current (open switch); off only if the base Thevenin voltage < 0.5 V; linear op-amp output within 90 % of the rail; regulator input >= 0.4 V away from 7 V; no D5 question when the pin voltage is within 3.0-3.6 V.
+- **Block-built circuits** (`modules.py`): LED columns, dividers, NPN LED switch, NPN with divider bias, 7805, inverting / non-inverting op-amp, ESP32 GPIO block. Rails as net labels (3V3 / 5V / 12V / GND) or continuous wires. Signals that must reach a block further right are routed through a band above the columns and **cross column wires without a dot**; the crossings are recorded.
+- **New skills:** P4 connectivity (are TP1 and TP2 on the same net? answer from the netlist, re-derived independently from the drawing geometry, where crossing wires only join at a dot), R5 output voltage (+/-2 %), R6 active LED state, D5 GPIO overvoltage. P4 / R6 / D5 balanced YES/NO like the other design questions.
+- **L5 tier**: 20-30 parts, mixed boards (GPIO divider + transistor switch + op-amp/regulator + LED columns).
+- **Every tier in every style**: the first four circuits of each tier are forced through clean / KiCad / hand-drawn / scanned.
+- **Bugs found and fixed while building:**
+  - Symbols drawn rotated: schemdraw keeps the previous wire's direction, so every active symbol now sets `.right()` (mirrored twins: `.left().flip()`).
+  - Op-amp: the -12 V rail symbol collided with the feedback wire; feedback raised and the non-inverting input rerouted; the NPN base wire moved right.
+  - Floating base gave "0 consistent states" in both solvers: added the NPN active state (with leakage-only base current it is the physically right state).
+  - Sympy multiplied a Rational by a Python bool in the NPN KCL term: rewritten as explicit branches.
+  - ngspice disagreed on 8/60 *unfiltered* random active circuits; all 8 were transistors genuinely in the active region (where the piecewise model and ngspice's switch model legitimately differ). On guard-accepted circuits ngspice agrees; the guard is why such circuits are never generated.
+  - **All-switches-open circuits** were 28 % of the first 627-task set (an open base switch is the natural "LED off" case). Added a cap: at most 7 % of circuits may have every switch open -> 8.7 % of tasks.
+  - **Twin drawings could lose TP1**: in a permuted column order the routed signal can become a direct wire, so the TP1 marker had nowhere to sit. Schema validation caught it (3 tasks with `evidence.visible = false`). Twins now pass the same per-question label check as base drawings.
+  - **No P4 minimal pairs were made**: pairs were only built for reasoning / design questions, and P4 is perception. Added a dedicated pair step: for a "not connected" P4 question, add ONE junction dot at the crossing -> "connected" (80 % of NO questions). This exposed an image-cache key collision when a circuit has two one-change variants (fixed: key includes the pair group).
+  - Two image mutations (`reverse_led_in_image_only`, `net_labels_replaced_by_wires`) silently did nothing on block-built circuits (LEDs there are always forward; rails follow a spec flag, not the style), so they "missed" 50 times. Fixed: module circuits get a real rails-as-wires corruption; an unchanged image is no longer counted as a mutation. Now 100 % caught.
+- Solver agreement study now includes block-built active circuits every third circuit (L2-L5); circuits the generator's guard would reject are skipped and counted.
+- Schema version 1.1 (new skills P4 / R5 / R6 / D5, tier L5, kinds NPN / OPAMP / REG, `tree` may be null).
+
+### Phase 2 - evaluation design
+- `evaluate --netlist`: **text-vs-image control**. The same 150-task seeded stratified sample, with the circuit given as a plain-text netlist (every part, value, switch state, node; test points and named nodes) instead of the image. `report` pairs it per task with the same model's image answers: accuracy, gap and paired-bootstrap CI per skill and category.
+- **Pair accuracy** (both members of a minimal pair correct) and twin consistency, now with bootstrap CIs.
+- Missed-fault / false-alarm rates extended to D5.
+- **Human baseline**: `human.py` picks a seeded 40-task set (base drawings, spread over skills and tiers); Human mode in the site collects answers and downloads `human_<name>_<date>.json` for `results/human/`; `report` grades them with the same checker. Empty folder -> "pending", nothing invented.
+- Parse failures (answered, wrong format) are now reported separately from API errors (no answer). The earlier "Gemini format failures" were in fact read timeouts (no text at all): timeout raised to 300 s and Gemini's output budget to 8192 tokens.
+- 8 unit tests on fake model outputs (`tests/test_eval_design.py`), including "report runs on the baselines alone and shows the human baseline as pending".
+
+### Phase 3 - free models (code)
+- New providers: **Mistral** (`MISTRAL_API_KEY`, image as a data-URL string), **GitHub Models** (`GITHUB_TOKEN`, GPT-4.1 / GPT-4o / GPT-4.1-mini), **NVIDIA** (fallback only). `models check` probes every model with a key with one tiny image request and writes `results/models_check.json`, recording why each skipped model was skipped.
+- Per-model plan in `models.json`: Mistral on the full benchmark + text control; Groq Qwen on the 150-task sample (its 200K tokens/day cannot cover the full set in a day) + text control; GPT-4.1 / GPT-4o on 50; GPT-4.1-mini on the same 150 as the text control; Gemini on 20 (20 requests/day).
+- **Prompt v3**: one system line for every provider and mode: brief working (at most about 150 words), then the final answer alone on the last line (the checker already reads the last line). Why brief: Qwen 3.8 on Groq wrote up to 15 KB of visible working per answer (about 4,000 tokens), so its 200K tokens/day would cover only about 50 tasks. Turning Groq's `reasoning_effort` off did not shorten the visible working, so the fix is in the prompt and applies equally to every model. (v2 differed only in that sentence; its 9 test answers are orphaned by the version bump.) The cache key includes the prompt version, so answers from different prompts can never be mixed.
+- The previous benchmark's results (79 cached answers on the 524-task set, prompt v1) do not apply to the new tasks and were moved out of the repo to `../circuitsight_previous_results_v1/`; they remain in `main`'s history (commit a085d82).

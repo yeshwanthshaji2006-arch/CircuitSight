@@ -7,27 +7,27 @@
  "circuit_id": "c0116",
  "counterfactuals": {
   "ignored_switch": [
-   [
-    "R1"
-   ],
    []
   ],
   "misread_value": [
-   []
+   [],
+   [
+    "R2"
+   ]
   ]
  },
  "evidence": {
-  "checked": 3,
-  "min_font_px": 12.222222222222221,
+  "checked": 8,
+  "min_font_px": 14.444444444444445,
   "problems": [],
   "visible": true
  },
- "family": "series",
+ "family": "npn_led",
  "image": "image.png",
- "image_sha256": "021b897605c308edf49f527f9559d4aaa50184e6ed2b9b7f09c464d114fbadda",
+ "image_sha256": "813b926c4051aa32d16cd28ea3567b52f38015a394e6d4da28f210826bb6a158",
  "image_size": [
   1024,
-  306
+  631
  ],
  "layout": {
   "mirror": false,
@@ -35,8 +35,8 @@
   "spacing": 1.0,
   "variant": 0
  },
- "minimal_pair_group": "c0116-mp",
- "minimal_pair_role": "base",
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
  "mutation": null,
  "netlist": [
   {
@@ -48,7 +48,7 @@
    "value": 12.0
   },
   {
-   "closed": false,
+   "closed": true,
    "kind": "SW",
    "n1": 1,
    "n2": 2,
@@ -59,88 +59,185 @@
    "closed": null,
    "kind": "R",
    "n1": 2,
-   "n2": 0,
+   "n2": 3,
    "name": "R1",
-   "value": 220.0
+   "value": 12000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 470.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 5,
+   "n2": 0,
+   "n3": 3,
+   "name": "Q1",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 6,
+   "name": "R3",
+   "value": 1800.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 0,
+   "name": "R4",
+   "value": 10000.0
   }
  ],
- "perception_partner": "c0116-L0-P2",
- "question": "Design review: every resistor is rated 0.25 W. With the switches exactly as drawn, which resistors dissipate more than 0.25 W? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only the resistor labels separated by commas (for example: R1, R4), or NONE if there are none.",
+ "perception_partner": "c0116-L0-P1",
+ "question": "Design review: every resistor is rated 0.25 W. With the switches exactly as drawn, which resistors dissipate more than 0.25 W? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only the resistor labels separated by commas (for example: R1, R4), or NONE if there are none.",
  "question_key": {
   "skill": "D3"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D3",
  "skill_name": "resistor_overpower",
  "solver_evidence": {
   "A_vs_B": "agree",
-  "diode_on": {},
-  "diode_state_method_A": "iterative",
-  "resistor_power_W": {
-   "R1": 3.167998606e-14
+  "active_part_states_A": {
+   "Q1": "sat"
   },
-  "supply_current_A": 1.199999736e-08,
-  "supply_current_B": 1.199999736e-08,
-  "supply_current_B_exact": "3/250000055"
+  "active_part_states_B": {
+   "Q1": "sat"
+  },
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 20.85106383
+  },
+  "named_node_voltage_V": {},
+  "resistor_power_W": {
+   "R1": 0.01064083333,
+   "R2": 0.2043404255,
+   "R3": 0.001861534042,
+   "R4": 0.01034185579
+  },
+  "supply_current_A": 0.02280967965,
+  "supply_current_B": 0.02280967965,
+  "supply_current_B_exact": "7590149/332760000"
  },
  "spec": {
   "battery": {
    "name": "V1",
    "volts": 12.0
   },
+  "blocks": [
+   {
+    "id": "b1",
+    "led": "D1",
+    "q": "Q1",
+    "rail": "VIN",
+    "rb": "R1",
+    "rc": "R2",
+    "sw_name": "S1",
+    "type": "npn_sw"
+   },
+   {
+    "id": "b2",
+    "r1": "R3",
+    "r2": "R4",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   }
+  ],
   "bypass": null,
   "circuit_id": "c0116",
   "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "Q1": {
+    "kind": "NPN"
+   },
    "R1": {
     "kind": "R",
-    "label": "220 Ω",
+    "label": "12000 Ω",
     "label_style": "plain",
-    "value": 220
+    "value": 12000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "470 Ω",
+    "label_style": "plain",
+    "value": 470
+   },
+   "R3": {
+    "kind": "R",
+    "label": "1800 Ω",
+    "label_style": "plain",
+    "value": 1800
+   },
+   "R4": {
+    "kind": "R",
+    "label": "10000 Ω",
+    "label_style": "plain",
+    "value": 10000
    },
    "S1": {
-    "closed": false,
+    "closed": true,
     "kind": "SW"
    }
   },
-  "family": "series",
+  "dots": [],
+  "family": "npn_led",
   "has_distractor": false,
   "low_ohm": false,
-  "n_components": 2,
-  "profile": "led",
-  "tier": "L1",
-  "tree": {
-   "c": [
-    {
-     "n": "S1",
-     "t": "L"
-    },
-    {
-     "n": "R1",
-     "t": "L"
-    }
-   ],
-   "t": "S"
-  }
+  "module": true,
+  "n_components": 7,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [],
+  "tier": "L3",
+  "tree": null
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Sans",
-  "fontsize": 11,
-  "kicad": true,
-  "lw": 1.0,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 1.5,
   "net_split": false,
   "netlabels": false,
-  "scan": false,
+  "scan": true,
   "sketch": false
  },
  "task_id": "c0116-L0-D3",
- "tier": "L1",
+ "tier": "L3",
  "tolerance": null,
  "twin_group": null,
  "unit": null,
  "valid_labels": [
-  "R1"
+  "R1",
+  "R2",
+  "R3",
+  "R4"
  ],
  "variant": "L0"
 }

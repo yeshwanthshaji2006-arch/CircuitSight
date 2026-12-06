@@ -14,7 +14,7 @@
  },
  "family": "bridge",
  "image": "image.png",
- "image_sha256": "c032f514dc5e18623b8651a2197f77d64ed07a313dfb3bd3d69175c0b23d2f49",
+ "image_sha256": "6f2c31690446841a6ef3e1e94bf3bc568072ebb1c29fc95712f396c83af132b8",
  "image_size": [
   1446,
   509
@@ -140,7 +140,7 @@
   "skill": "P2",
   "target": "R7"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P2",
  "skill_name": "value_reading",
@@ -320,7 +320,7 @@
   "net_split": false,
   "netlabels": false,
   "scan": false,
-  "sketch": true
+  "sketch": false
  },
  "task_id": "c0003-L0-P2",
  "tier": "L4",

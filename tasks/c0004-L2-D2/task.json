@@ -1,0 +1,261 @@
+{
+ "answer": [],
+ "answer_display": "NONE",
+ "answer_type": "labelset",
+ "category": "design",
+ "choices": null,
+ "circuit_id": "c0004",
+ "counterfactuals": {
+  "ignored_switch": [
+   [
+    "D1",
+    "D2"
+   ],
+   [],
+   [
+    "D1"
+   ],
+   [
+    "D2"
+   ]
+  ],
+  "misread_value": [
+   []
+  ]
+ },
+ "evidence": {
+  "checked": 9,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "npn_led",
+ "image": "image.png",
+ "image_sha256": "9d6164b13d8adfbee96f9e1fef28754d3d89bd837ea0029b42a65a2b19d307b2",
+ "image_size": [
+  1024,
+  724
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": "c0004-m2-5",
+  "spacing": 1.0,
+  "variant": 2
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 2,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 2700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 5,
+   "n2": 0,
+   "n3": 3,
+   "name": "Q1",
+   "value": 100.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 6,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R3",
+   "value": 330.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  }
+ ],
+ "perception_partner": "c0004-L2-P1",
+ "question": "Design review: every LED is rated for a maximum forward current of 20 mA. With the switches exactly as drawn, which LEDs carry more than 20 mA? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
+ "question_key": {
+  "skill": "D2"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "D2",
+ "skill_name": "led_overcurrent",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "Q1": "act"
+  },
+  "active_part_states_B": {
+   "Q1": "act"
+  },
+  "diode_on": {
+   "D1": true,
+   "D2": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 0.001139996778,
+   "D2": 9.9999967e-06
+  },
+  "named_node_voltage_V": {},
+  "resistor_power_W": {
+   "R1": 3.447611383e-13,
+   "R2": 1.949388981e-10,
+   "R3": 3.299997822e-14
+  },
+  "supply_current_A": 1.161296744e-06,
+  "supply_current_B": 1.161296744e-06,
+  "supply_current_B_exact": "23226008742480270387/20000063600026910002673000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "led": "D1",
+    "q": "Q1",
+    "rail": "VIN",
+    "rb": "R1",
+    "rc": "R2",
+    "sw_name": "S1",
+    "type": "npn_sw"
+   },
+   {
+    "id": "b2",
+    "led": "D2",
+    "r": "R3",
+    "rail": "VIN",
+    "sw": true,
+    "sw_name": "S2",
+    "type": "ledcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0004",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "Q1": {
+    "kind": "NPN"
+   },
+   "R1": {
+    "kind": "R",
+    "label": "2.7kΩ",
+    "label_style": "kohm",
+    "value": 2700
+   },
+   "R2": {
+    "kind": "R",
+    "label": "150Ω",
+    "label_style": "kohm",
+    "value": 150
+   },
+   "R3": {
+    "kind": "R",
+    "label": "330Ω",
+    "label_style": "kohm",
+    "value": 330
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": false,
+    "kind": "SW"
+   }
+  },
+  "dots": [],
+  "family": "npn_led",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 8,
+  "profile": "module",
+  "rails_as_labels": true,
+  "testpoints": [],
+  "tier": "L3",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": true,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0004-L2-D2",
+ "tier": "L3",
+ "tolerance": null,
+ "twin_group": "c0004-D2",
+ "unit": null,
+ "valid_labels": [
+  "D1",
+  "D2"
+ ],
+ "variant": "L2"
+}

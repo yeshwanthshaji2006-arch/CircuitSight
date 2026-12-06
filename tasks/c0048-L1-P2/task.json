@@ -70,7 +70,7 @@
   "skill": "P2",
   "target": "R3"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P2",
  "skill_name": "value_reading",

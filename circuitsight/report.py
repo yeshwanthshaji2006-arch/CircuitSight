@@ -28,15 +28,25 @@ import matplotlib.pyplot as plt  # noqa: E402
 from . import layouts as LY  # noqa: E402
 from . import questions as Q  # noqa: E402
 from .evaluate import load_models, template_id  # noqa: E402
+from .human import human_rows  # noqa: E402
 from .validate import load_tasks  # noqa: E402
 
 # validated categorical palette (dataviz reference instance), assigned by models.json order
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
-SKILL_ORDER = ["P1", "P2", "P3", "R1", "R2", "R3", "R4", "D1", "D2", "D3", "D4"]
+SKILL_ORDER = ["P1", "P2", "P3", "P4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5"]
 CATEGORIES = ("perception", "reasoning", "design")
 STYLES = ("clean", "kicad", "sketch", "scan")
-TIER_ORDER = ["L1", "L2", "L3", "L4"]
+TIER_ORDER = ["L1", "L2", "L3", "L4", "L5"]
+TIER_PARTS = {"L1": "2-3 parts", "L2": "4-5 parts", "L3": "6-8 parts", "L4": "9-12 parts", "L5": "20-30 parts"}
+
+
+CONTROL_SUFFIXES = ("__textonly", "__netlist")
+
+
+def is_image_model(k):
+    """An image run (not the no-image leak check, not the netlist-as-text control)."""
+    return not k.endswith(CONTROL_SUFFIXES)
 
 
 # ------------------------------------------------------------------ stats helpers
@@ -57,6 +67,16 @@ def bootstrap_diff_ci(a, b, iters=2000, seed=0):
     na, nb = len(a), len(b)
     d = sorted(sum(a[rng.randrange(na)] for _ in range(na)) / na - sum(b[rng.randrange(nb)] for _ in range(nb)) / nb
                for _ in range(iters))
+    return [round(d[int(0.025 * iters)], 4), round(d[int(0.975 * iters) - 1], 4)]
+
+
+def bootstrap_paired_diff_ci(pairs, iters=2000, seed=0):
+    """95% CI of mean(x - y) over paired observations [(x, y), ...] (same tasks, two conditions)."""
+    if not pairs:
+        return [None, None]
+    rng = random.Random(seed)
+    n = len(pairs)
+    d = sorted(sum((lambda p: p[0] - p[1])(pairs[rng.randrange(n)]) for _ in range(n)) / n for _ in range(iters))
     return [round(d[int(0.025 * iters)], 4), round(d[int(0.975 * iters) - 1], 4)]
 
 
@@ -105,13 +125,17 @@ def error_tag(task, row):
     for tag in ("ignored_switch", "missed_orientation", "used_distractor", "misread_value"):
         if any(near(p, alt) for alt in cf.get(tag, [])):
             return tag
-    if s in ("R1", "R2"):
+    if s in ("R1", "R2", "R5"):
         a = task["answer"]
         if a and abs(p - a) <= 0.15 * abs(a):
             return "arithmetic_slip"
         return "wrong_reasoning"
     if s == "R3":
         return "wrong_led_set"
+    if s == "R6":
+        return "wrong_led_state"
+    if s == "P4":
+        return "crossing_read_as_junction" if p == "YES" else "missed_connection"
     if s == "R4":
         return "missed_orientation" if (task["answer"] and not p) else "false_reversed_alarm"
     if s in Q.D_SKILLS:
@@ -125,8 +149,8 @@ def error_tag(task, row):
 def _fault_set(task, ans):
     if ans is None:
         return set()
-    if task["skill"] == "D4":
-        return {"short"} if ans == "YES" else set()
+    if task["skill"] in ("D4", "D5"):
+        return {"fault"} if ans == "YES" else set()
     return set(ans)
 
 
@@ -195,8 +219,12 @@ def model_metrics(rows, tmap):
     hi = [r for r in rows if tmap[r["task_id"]]["tier"] in ("L3", "L4")]
     m["by_netlabels_L3L4"] = {k: acc_block([r for r in hi if _netl(tmap[r["task_id"]]) == k], ci=True)
                               for k in ("net_labels", "wires_only")}
-    m["format_failure_rate"] = round(sum(not r["parse_ok"] for r in rows) / max(1, len(rows)), 4)
-    m["api_errors"] = sum(1 for r in rows if r.get("error") and r.get("raw") is None)
+    # parse failures (the model answered, but not in the required format) are their own category,
+    # separate from API errors (timeouts, 5xx: no answer at all). Both count as wrong in accuracy.
+    answered = [r for r in rows if r.get("raw") is not None]
+    m["parse_failures"] = sum(1 for r in answered if not r["parse_ok"])
+    m["format_failure_rate"] = round(m["parse_failures"] / max(1, len(answered)), 4)
+    m["api_errors"] = sum(1 for r in rows if r.get("raw") is None)
 
     by_id = {r["task_id"]: r for r in rows}
     # perception -> reasoning gap (same image)
@@ -216,32 +244,41 @@ def model_metrics(rows, tmap):
         g = tmap[r["task_id"]]["twin_group"]
         if g:
             groups[g].append(r)
-    cons = allc = n = 0
+    cons_v, allc_v, single_v = [], [], []
     for g, rs in groups.items():
         if len(rs) < 2:
             continue
-        n += 1
         t0 = tmap[rs[0]["task_id"]]
-        cons += all(same_answer(t0, rs[0]["parsed"], x["parsed"]) for x in rs[1:])
-        allc += all(x["correct"] for x in rs)
-    m["layout_consistency"] = {"groups": n, "consistent": round(cons / n, 4) if n else None,
-                               "all_correct": round(allc / n, 4) if n else None}
+        cons_v.append(1 if all(same_answer(t0, rs[0]["parsed"], x["parsed"]) for x in rs[1:]) else 0)
+        allc_v.append(1 if all(x["correct"] for x in rs) else 0)
+        single_v.extend(1 if x["correct"] else 0 for x in rs)
+    n = len(cons_v)
+    m["layout_consistency"] = {"groups": n, "consistent": _mean(cons_v), "consistent_ci95": bootstrap_ci(cons_v),
+                               "all_correct": _mean(allc_v), "all_correct_ci95": bootstrap_ci(allc_v),
+                               "per_drawing_accuracy": _mean(single_v)}
     # minimal-pair sensitivity
     pairs = defaultdict(list)
     for r in rows:
         g = tmap[r["task_id"]]["minimal_pair_group"]
         if g:
             pairs[g].append(r)
-    changed = both = n = 0
+    changed_v, both_v, single_v = [], [], []
+    by_skill = defaultdict(list)
     for g, rs in pairs.items():
         if len(rs) != 2:
             continue
-        n += 1
         t0 = tmap[rs[0]["task_id"]]
-        changed += not same_answer(t0, rs[0]["parsed"], rs[1]["parsed"])
-        both += rs[0]["correct"] and rs[1]["correct"]
-    m["minimal_pair"] = {"pairs": n, "answer_changed": round(changed / n, 4) if n else None,
-                         "both_correct": round(both / n, 4) if n else None}
+        changed_v.append(0 if same_answer(t0, rs[0]["parsed"], rs[1]["parsed"]) else 1)
+        ok = 1 if (rs[0]["correct"] and rs[1]["correct"]) else 0
+        both_v.append(ok)
+        by_skill[t0["skill"]].append(ok)
+        single_v.extend(1 if x["correct"] else 0 for x in rs)
+    n = len(both_v)
+    # pair accuracy = both members right; chance-level guessing on a YES/NO pair gives 25 %
+    m["minimal_pair"] = {"pairs": n, "answer_changed": _mean(changed_v), "answer_changed_ci95": bootstrap_ci(changed_v),
+                         "both_correct": _mean(both_v), "both_correct_ci95": bootstrap_ci(both_v),
+                         "per_item_accuracy": _mean(single_v),
+                         "by_skill": {k: {"pairs": len(v), "both_correct": _mean(v)} for k, v in sorted(by_skill.items())}}
     tags = Counter(error_tag(tmap[r["task_id"]], r) for r in rows if not r["correct"])
     m["error_taxonomy"] = dict(tags.most_common())
     return m
@@ -307,78 +344,141 @@ def _ax_style(ax, title, ylabel="Accuracy"):
     ax.tick_params(colors=TEXT2, length=0)
 
 
-def grouped_bars(path, title, cats, labels, series, colors, err=None, ylabel="Accuracy"):
-    fig, ax = plt.subplots(figsize=(10.5, 4.6), dpi=120)
+def grouped_bars(path, title, cats, labels, series, colors, err=None, ylabel="Accuracy", ns=None, hlines=None,
+                 note=None):
+    """Grouped bars with 95% CI whiskers; `ns` = {series: [n per bar]} printed above each bar;
+    `hlines` = [(y, label, color)] reference lines (human baseline, chance)."""
+    fig, ax = plt.subplots(figsize=(11, 4.9), dpi=120)
     k = len(series)
     w = 0.8 / max(1, k)
     for i, (name, vals) in enumerate(series.items()):
         xs = [j + (i - (k - 1) / 2) * w for j in range(len(cats))]
         ys = [v if v is not None else 0 for v in vals]
-        ax.bar(xs, ys, width=w * 0.92, color=colors[name], label=name, edgecolor="white", linewidth=1)
+        ax.bar(xs, ys, width=w * 0.92, color=colors.get(name, "#999999"), label=name, edgecolor="white", linewidth=1)
+        tops = list(ys)
         if err and err.get(name):
-            lo = [max(0, y - e[0]) if e[0] is not None else 0 for y, e in zip(ys, err[name])]
-            hi = [max(0, e[1] - y) if e[1] is not None else 0 for y, e in zip(ys, err[name])]
+            lo = [max(0, y - e[0]) if e and e[0] is not None else 0 for y, e in zip(ys, err[name])]
+            hi = [max(0, e[1] - y) if e and e[1] is not None else 0 for y, e in zip(ys, err[name])]
             ax.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor="#555555", elinewidth=0.8, capsize=2)
+            tops = [y + h for y, h in zip(ys, hi)]
+        if ns and ns.get(name):
+            for x, top, n, v in zip(xs, tops, ns[name], vals):
+                if n and v is not None:
+                    ax.text(x, min(top, 1.0) + 0.012, f"n={n}", ha="center", va="bottom", fontsize=6, color=TEXT2,
+                            rotation=90 if k > 3 else 0)
+    for y, lab, col in hlines or []:
+        if y is not None:
+            ax.axhline(y, color=col, linestyle="--", linewidth=1)
+            ax.text(len(cats) - 0.5, y + 0.01, lab, ha="right", va="bottom", fontsize=8, color=col)
     ax.set_xticks(range(len(cats)))
     ax.set_xticklabels(labels, color=TEXT)
     _ax_style(ax, title, ylabel)
-    ax.legend(frameon=False, fontsize=9, ncol=min(4, k), loc="upper right", bbox_to_anchor=(1, 1.16))
-    fig.tight_layout()
+    ax.set_ylim(0, 1.12)
+    ax.legend(frameon=False, fontsize=9, ncol=min(4, k), loc="upper right", bbox_to_anchor=(1, 1.18))
+    if note:
+        fig.text(0.01, 0.01, note, fontsize=7.5, color=TEXT2)
+    fig.tight_layout(rect=(0, 0.03 if note else 0, 1, 1))
     fig.savefig(path, metadata={"Software": None})
     plt.close(fig)
 
 
+CI_NOTE = "Whiskers: 95% bootstrap CI. n = tasks behind each bar (quota-limited models answered a seeded stratified sample)."
+
+
 def figures(summary, colors, fig_dir):
     os.makedirs(fig_dir, exist_ok=True)
-    models = [m for m in summary["models"] if not m.endswith("__textonly")]
+    for fn in os.listdir(fig_dir):
+        if fn.endswith(".png"):
+            os.remove(os.path.join(fig_dir, fn))
     S = summary["models"]
+    models = [m for m in S if is_image_model(m) and m != "human"]
+    if not models:
+        return
+    h = summary.get("human") or {}
+    human_line = [(h.get("accuracy"), f"human baseline {pct(h.get('accuracy'))} (n={h.get('answers')})", "#6a4ce2")] \
+        if h.get("status") == "done" else []
+    hnote = "" if human_line else "  Human baseline: pending."
+
+    def blk(m, key, k):
+        return S[m][key].get(k, {})
+
     skills = [s for s in SKILL_ORDER if any(s in S[m]["by_skill"] for m in models)]
-    grouped_bars(os.path.join(fig_dir, "accuracy_by_skill.png"), "Accuracy by skill (95% bootstrap CI)",
-                 skills, [f"{s}\n" + textwrap.fill(Q.SKILLS[s][0].replace('_', ' '), 11) for s in skills],
-                 {m: [S[m]["by_skill"].get(s, {}).get("accuracy") for s in skills] for m in models}, colors,
-                 {m: [S[m]["by_skill"].get(s, {}).get("ci95", [None, None]) for s in skills] for m in models})
+    grouped_bars(os.path.join(fig_dir, "accuracy_by_skill.png"), "Accuracy by skill",
+                 skills, [f"{s}\n" + textwrap.fill(Q.SKILLS[s][0].replace('_', ' '), 10) for s in skills],
+                 {m: [blk(m, "by_skill", s).get("accuracy") for s in skills] for m in models}, colors,
+                 {m: [blk(m, "by_skill", s).get("ci95", [None, None]) for s in skills] for m in models},
+                 ns={m: [blk(m, "by_skill", s).get("n") for s in skills] for m in models}, note=CI_NOTE)
     tiers = [t for t in TIER_ORDER if any(t in S[m]["by_tier"] for m in models)]
-    grouped_bars(os.path.join(fig_dir, "accuracy_by_tier.png"), "Accuracy by difficulty tier (95% bootstrap CI)",
-                 tiers, [f"{t}\n{lab}" for t, lab in zip(tiers, ["2-3 parts", "4-5 parts", "6-8 parts", "9-12 parts"])],
-                 {m: [S[m]["by_tier"].get(t, {}).get("accuracy") for t in tiers] for m in models}, colors,
-                 {m: [S[m]["by_tier"].get(t, {}).get("ci95", [None, None]) for t in tiers] for m in models})
+    grouped_bars(os.path.join(fig_dir, "accuracy_by_tier.png"), "Accuracy by difficulty tier",
+                 tiers, [f"{t}\n{TIER_PARTS[t]}" for t in tiers],
+                 {m: [blk(m, "by_tier", t).get("accuracy") for t in tiers] for m in models}, colors,
+                 {m: [blk(m, "by_tier", t).get("ci95", [None, None]) for t in tiers] for m in models},
+                 ns={m: [blk(m, "by_tier", t).get("n") for t in tiers] for m in models}, note=CI_NOTE)
     grouped_bars(os.path.join(fig_dir, "headline_gap.png"),
-                 "Headline: accuracy drops from reading the schematic to reasoning about it (95% CI)",
+                 "Reading the schematic vs reasoning about it vs reviewing the design",
                  list(range(len(CATEGORIES))), ["perception\n(read it)", "reasoning\n(compute)",
                                                 "design review\n(find the fault)"],
                  {m: [S[m]["by_category"][c]["accuracy"] for c in CATEGORIES] for m in models}, colors,
-                 {m: [S[m]["by_category"][c].get("ci95", [None, None]) for c in CATEGORIES] for m in models})
+                 {m: [S[m]["by_category"][c].get("ci95", [None, None]) for c in CATEGORIES] for m in models},
+                 ns={m: [S[m]["by_category"][c]["n"] for c in CATEGORIES] for m in models}, hlines=human_line,
+                 note=CI_NOTE + hnote)
     dmodels = [m for m in models if S[m]["design_review"].get("all")]
     if dmodels:
         grouped_bars(os.path.join(fig_dir, "design_review_errors.png"),
-                     "Design review: missed faults vs false alarms (lower is better, 95% CI)",
+                     "Design review: missed faults vs false alarms (lower is better)",
                      [0, 1], ["missed-fault rate\n(real fault not reported)", "false-alarm rate\n(fault invented)"],
                      {m: [S[m]["design_review"]["all"]["missed_fault_rate"],
                           S[m]["design_review"]["all"]["false_alarm_rate"]] for m in dmodels}, colors,
                      {m: [S[m]["design_review"]["all"]["missed_ci95"], S[m]["design_review"]["all"]["false_alarm_ci95"]]
-                      for m in dmodels}, ylabel="Rate")
-    grouped_bars(os.path.join(fig_dir, "accuracy_by_style.png"),
-                 "Accuracy by drawing style, and with vs without net labels (L3-L4 only), 95% CI",
-                 list(range(6)), ["clean", "KiCad-like", "hand-drawn", "scanned", "net labels\n(L3-L4)",
-                                  "wires only\n(L3-L4)"],
-                 {m: [S[m]["by_style"][st]["accuracy"] for st in STYLES]
-                  + [S[m]["by_netlabels_L3L4"][k]["accuracy"] for k in ("net_labels", "wires_only")] for m in models},
-                 colors,
-                 {m: [S[m]["by_style"][st].get("ci95", [None, None]) for st in STYLES]
-                  + [S[m]["by_netlabels_L3L4"][k].get("ci95", [None, None]) for k in ("net_labels", "wires_only")]
-                  for m in models})
+                      for m in dmodels}, ylabel="Rate",
+                     ns={m: [S[m]["design_review"]["all"]["fault_tasks"], S[m]["design_review"]["all"]["clean_tasks"]]
+                         for m in dmodels}, note=CI_NOTE)
+    grouped_bars(os.path.join(fig_dir, "accuracy_by_style.png"), "Accuracy by drawing style",
+                 list(range(4)), ["clean", "KiCad-like", "hand-drawn", "scanned"],
+                 {m: [S[m]["by_style"][st]["accuracy"] for st in STYLES] for m in models}, colors,
+                 {m: [S[m]["by_style"][st].get("ci95", [None, None]) for st in STYLES] for m in models},
+                 ns={m: [S[m]["by_style"][st]["n"] for st in STYLES] for m in models}, note=CI_NOTE)
+    pr = {m: S[m]["perception_reasoning"] for m in models}
     grouped_bars(os.path.join(fig_dir, "perception_reasoning_gap.png"),
                  "Reasoning / design accuracy, split by whether the same-image perception question was right",
                  [0, 1], ["perception correct", "perception wrong"],
-                 {m: [S[m]["perception_reasoning"]["reasoning_acc_when_perception_correct"],
-                      S[m]["perception_reasoning"]["reasoning_acc_when_perception_wrong"]] for m in models}, colors)
-    grouped_bars(os.path.join(fig_dir, "consistency_sensitivity.png"),
-                 "Layout twins (same circuit, new drawing) and minimal pairs (one tiny change)",
-                 [0, 1, 2, 3], ["twins: same answer", "twins: all correct", "pairs: answer changed",
-                                "pairs: both correct"],
-                 {m: [S[m]["layout_consistency"]["consistent"], S[m]["layout_consistency"]["all_correct"],
-                      S[m]["minimal_pair"]["answer_changed"], S[m]["minimal_pair"]["both_correct"]] for m in models},
-                 colors)
+                 {m: [pr[m]["reasoning_acc_when_perception_correct"], pr[m]["reasoning_acc_when_perception_wrong"]]
+                  for m in models}, colors,
+                 {m: [pr[m]["ci95_when_correct"], pr[m]["ci95_when_wrong"]] for m in models},
+                 ns={m: [pr[m]["n_perception_correct"], pr[m]["n_perception_wrong"]] for m in models}, note=CI_NOTE)
+    lc = {m: S[m]["layout_consistency"] for m in models}
+    mp = {m: S[m]["minimal_pair"] for m in models}
+    grouped_bars(os.path.join(fig_dir, "pair_accuracy.png"),
+                 "Pair accuracy: the same circuit redrawn, and one-change minimal pairs",
+                 [0, 1, 2], ["twins: same answer\non every drawing", "twins: every\ndrawing correct",
+                             "minimal pairs: both\nmembers correct"],
+                 {m: [lc[m]["consistent"], lc[m]["all_correct"], mp[m]["both_correct"]] for m in models}, colors,
+                 {m: [lc[m].get("consistent_ci95"), lc[m].get("all_correct_ci95"), mp[m].get("both_correct_ci95")]
+                  for m in models},
+                 ns={m: [lc[m]["groups"], lc[m]["groups"], mp[m]["pairs"]] for m in models},
+                 hlines=[(0.25, "chance on a YES/NO pair: 25%", "#999999")],
+                 note=CI_NOTE + " n = groups / pairs.")
+    nc = {m: e for m, e in (summary.get("netlist_control") or {}).items() if e.get("paired_tasks") and m in colors}
+    if nc:
+        cats = ["overall"] + list(CATEGORIES)
+        series, err, ns, cols = {}, {}, {}, {}
+        for m, e in nc.items():
+            for mode, key in (("image", "image"), ("netlist as text", "netlist")):
+                nm = f"{m}: {mode}"
+                bl = [e["overall"] if c == "overall" else e["by_category"].get(c) for c in cats]
+                series[nm] = [b[key] if b else None for b in bl]
+                err[nm] = [b[key + "_ci95"] if b else None for b in bl]
+                ns[nm] = [b["n"] if b else None for b in bl]
+                cols[nm] = colors[m] if mode == "image" else _lighten(colors[m])
+        grouped_bars(os.path.join(fig_dir, "text_vs_image.png"),
+                     "Same tasks, same model: from the image vs from a text netlist of the same circuit",
+                     list(range(len(cats))), ["all", "perception", "reasoning", "design review"], series, cols, err,
+                     ns=ns, note=CI_NOTE + " Gap = text minus image (paired per task) in FINDINGS_NUMBERS.md.")
+
+
+def _lighten(hex_color, f=0.55):
+    r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02x%02x%02x" % tuple(int(c + (255 - c) * f) for c in (r, g, b))
 
 
 # ------------------------------------------------------------------ gallery / csv / md
@@ -390,7 +490,7 @@ def write_gallery(all_rows, tmap, tasks_dir, results_dir, per_model=4):
     L = ["# Error gallery", "", "Failure cases picked automatically (one per error type where possible, "
          "frontier models first). The image is exactly what the model saw.", ""]
     for model, rows in all_rows.items():
-        if model.startswith("baseline") or model.endswith("__textonly"):
+        if model.startswith("baseline") or not is_image_model(model) or model == "human":
             continue
         wrong = [r for r in rows if not r["correct"] and r.get("raw") is not None and r["task_id"] in tmap]
         seen_tags, picked = set(), []
@@ -442,8 +542,8 @@ def pct(x):
 def coverage_and_common(all_rows, tmap):
     """Free-tier quotas can leave models on different task subsets: report coverage and the accuracy
     of every image model on the tasks ALL of them answered (the fair head-to-head)."""
-    image_models = [k for k in all_rows if not k.endswith("__textonly")]
-    api_models = [k for k in image_models if not k.startswith("baseline")]
+    image_models = [k for k in all_rows if is_image_model(k)]
+    api_models = [k for k in image_models if not k.startswith("baseline") and k != "human"]
     answered = {k: {r["task_id"] for r in all_rows[k] if r.get("raw") is not None and r["task_id"] in tmap}
                 for k in image_models}
     common = set.intersection(*(answered[k] for k in api_models)) if api_models else set()
@@ -475,9 +575,40 @@ def leak_pooled(all_rows, tmap):
     return out
 
 
+def netlist_control(all_rows, tmap):
+    """Text-vs-image control: the same model on the same tasks, given the circuit as a text netlist
+    instead of the image. Paired per task, so the gap (netlist minus image) isolates perception."""
+    out = {}
+    for k in all_rows:
+        if not k.endswith("__netlist"):
+            continue
+        base = k[: -len("__netlist")]
+        txt = {r["task_id"]: r for r in all_rows[k] if r.get("raw") is not None and r["task_id"] in tmap}
+        img = {r["task_id"]: r for r in all_rows.get(base, []) if r.get("raw") is not None and r["task_id"] in txt}
+        ids = sorted(img)
+        if not ids:
+            out[base] = {"paired_tasks": 0, "netlist_only_tasks": len(txt),
+                         "netlist_accuracy": acc_block(list(txt.values()), ci=True) if txt else None}
+            continue
+
+        def block(sel):
+            pr = [(1 if txt[i]["correct"] else 0, 1 if img[i]["correct"] else 0) for i in sel]
+            if not pr:
+                return None
+            return {"n": len(pr), "netlist": _mean([a for a, _ in pr]), "image": _mean([b for _, b in pr]),
+                    "netlist_ci95": bootstrap_ci([a for a, _ in pr]), "image_ci95": bootstrap_ci([b for _, b in pr]),
+                    "gap_netlist_minus_image": round(_mean([a for a, _ in pr]) - _mean([b for _, b in pr]), 4),
+                    "gap_ci95": bootstrap_paired_diff_ci(pr)}
+        out[base] = {"paired_tasks": len(ids), "overall": block(ids),
+                     "by_category": {c: block([i for i in ids if tmap[i]["category"] == c]) for c in CATEGORIES},
+                     "by_skill": {s: block([i for i in ids if tmap[i]["skill"] == s]) for s in SKILL_ORDER
+                                  if any(tmap[i]["skill"] == s for i in ids)}}
+    return out
+
+
 def write_numbers_md(summary, path):
     S = summary["models"]
-    models = [m for m in S if not m.endswith("__textonly")]
+    models = [m for m in S if is_image_model(m)]
     L = ["# Findings - numbers (auto-generated)", "",
          "Generated by `python -m circuitsight report` from `results/summary.json`. Do not edit by hand.", "",
          f"Tasks evaluated: **{summary['tasks']}**. Models: {', '.join(models)}.", "",
@@ -510,21 +641,22 @@ def write_numbers_md(summary, path):
           "|---|---|---|---|---|---|---|"]
     for m in models:
         for sk, d in S[m]["design_review"].items():
-            name = "all D1-D4" if sk == "all" else f"{sk} {Q.SKILLS[sk][0]}"
+            name = "all D1-D5" if sk == "all" else f"{sk} {Q.SKILLS[sk][0]}"
             L.append(f"| {m} | {name} | {d['fault_tasks']} | {pct(d['missed_fault_rate'])} {ci(d['missed_ci95'])} | "
                      f"{d['clean_tasks']} | {pct(d['false_alarm_rate'])} {ci(d['false_alarm_ci95'])} | {pct(d['accuracy'])} |")
     L += ["",
          "## Overall accuracy (95% bootstrap CI)", "",
-         "| Model | Overall | Format failures | Tasks |", "|---|---|---|---|"]
+         "| Model | Overall | Parse failures (answered, wrong format) | API errors (no answer) | Tasks |",
+         "|---|---|---|---|---|"]
     for m in models:
         o = S[m]["overall"]
         L.append(f"| {m} | {pct(o['accuracy'])} [{pct(o['ci95'][0])}, {pct(o['ci95'][1])}] | "
-                 f"{pct(S[m]['format_failure_rate'])} | {o['n']} |")
+                 f"{S[m]['parse_failures']} ({pct(S[m]['format_failure_rate'])}) | {S[m]['api_errors']} | {o['n']} |")
     L += ["", "## Accuracy by skill", "", "| Model | " + " | ".join(SKILL_ORDER) + " |",
           "|---|" + "---|" * len(SKILL_ORDER)]
     for m in models:
         L.append(f"| {m} | " + " | ".join(pct(S[m]["by_skill"].get(s, {}).get("accuracy")) for s in SKILL_ORDER) + " |")
-    L += ["", "## Accuracy by tier", "", "| Model | " + " | ".join(TIER_ORDER) + " |", "|---|" + "---|" * 4]
+    L += ["", "## Accuracy by tier", "", "| Model | " + " | ".join(TIER_ORDER) + " |", "|---|" + "---|" * len(TIER_ORDER)]
     for m in models:
         L.append(f"| {m} | " + " | ".join(pct(S[m]["by_tier"].get(t, {}).get("accuracy")) for t in TIER_ORDER) + " |")
     L += ["", "## Accuracy by drawing style", "", "| Model | " + " | ".join(STYLES) + " |", "|---|" + "---|" * len(STYLES)]
@@ -544,13 +676,44 @@ def write_numbers_md(summary, path):
         p = S[m]["perception_reasoning"]
         L.append(f"| {m} | {pct(p['reasoning_acc_when_perception_correct'])} (n={p['n_perception_correct']}) | "
                  f"{pct(p['reasoning_acc_when_perception_wrong'])} (n={p['n_perception_wrong']}) |")
-    L += ["", "## Layout consistency and minimal-pair sensitivity", "",
-          "| Model | Twin groups | Same answer across layouts | All layouts correct | Pairs | Answer changed | Both correct |",
-          "|---|---|---|---|---|---|---|"]
+    L += ["", "## Pair accuracy: layout twins and minimal pairs (95% bootstrap CI)", "",
+          "Twin group = the same circuit drawn 2-3 ways: consistent if every drawing gets the same answer. "
+          "Minimal pair = two drawings that differ by one change (a switch, a value, one junction dot) and "
+          "have different answers: pair accuracy = both answered correctly (blind guessing on a YES/NO pair "
+          "scores 25 %).", "",
+          "| Model | Twin groups | Same answer across layouts | All layouts correct | Pairs | Answer changed | "
+          "Pair accuracy (both correct) | Per-item accuracy |", "|---|---|---|---|---|---|---|---|"]
     for m in models:
         lc, mp = S[m]["layout_consistency"], S[m]["minimal_pair"]
-        L.append(f"| {m} | {lc['groups']} | {pct(lc['consistent'])} | {pct(lc['all_correct'])} | {mp['pairs']} | "
-                 f"{pct(mp['answer_changed'])} | {pct(mp['both_correct'])} |")
+        L.append(f"| {m} | {lc['groups']} | {pct(lc['consistent'])} {ci(lc.get('consistent_ci95'))} | "
+                 f"{pct(lc['all_correct'])} {ci(lc.get('all_correct_ci95'))} | {mp['pairs']} | "
+                 f"{pct(mp['answer_changed'])} | {pct(mp['both_correct'])} {ci(mp.get('both_correct_ci95'))} | "
+                 f"{pct(mp.get('per_item_accuracy'))} |")
+    nc = summary.get("netlist_control") or {}
+    L += ["", "## Text-vs-image control: the same tasks given as a text netlist (95% CI)", ""]
+    if not nc:
+        L.append("Not run yet (`python -m circuitsight evaluate --netlist`).")
+    else:
+        L += ["Same model, same tasks, paired per task. Gap = netlist accuracy minus image accuracy: what the "
+              "model loses by having to READ the drawing.", "",
+              "| Model | Slice | n | Image | Netlist as text | Gap (text - image) |", "|---|---|---|---|---|---|"]
+        for m, e in nc.items():
+            if not e.get("paired_tasks"):
+                L.append(f"| {m} | (no paired image answers yet) | {e.get('netlist_only_tasks', 0)} | - | - | - |")
+                continue
+            sl = [("overall", e["overall"])] + [(c, e["by_category"][c]) for c in CATEGORIES] +                  [(k, v) for k, v in e["by_skill"].items()]
+            for name, b in sl:
+                if b:
+                    L.append(f"| {m} | {name} | {b['n']} | {pct(b['image'])} {ci(b['image_ci95'])} | "
+                             f"{pct(b['netlist'])} {ci(b['netlist_ci95'])} | {pp(b['gap_netlist_minus_image'])} "
+                             f"{ci(b['gap_ci95'])} |")
+    h = summary.get("human") or {"status": "pending"}
+    L += ["", "## Human baseline (40-task seeded set, graded by the same checker)", ""]
+    if h["status"] != "done":
+        L.append("**Pending** - no answer files in `results/human/` yet (Human mode in the web app).")
+    else:
+        L.append(f"{h['annotators']} annotator(s), {h['answers']} answers on {h['tasks']} tasks: accuracy "
+                 f"{pct(h['accuracy'])} {ci(h['ci95'])}.")
     L += ["", "## Error taxonomy (wrong answers, auto-tagged)", ""]
     for m in models:
         L.append(f"- **{m}**: " + ", ".join(f"{k} {v}" for k, v in S[m]["error_taxonomy"].items()))
@@ -584,11 +747,14 @@ def run(tasks_dir="tasks", results_dir="results", docs_dir="docs", log=print):
     tasks = load_tasks(tasks_dir)
     tmap = {t["task_id"]: t for t in tasks}
     all_rows = load_rows(results_dir)
+    hrows = human_rows(tmap, results_dir)
+    if hrows:
+        all_rows["human"] = hrows
     if not all_rows:
         log("no results/raw/*.jsonl found - run `python -m circuitsight evaluate` first")
         return None
     cfg = load_models()
-    order = [m["name"] for m in cfg["models"]]
+    order = [m["name"] for m in cfg["models"]] + ["human"]
     colors = {}
     for i, name in enumerate(order):
         colors[name] = SERIES[i % len(SERIES)]
@@ -602,6 +768,10 @@ def run(tasks_dir="tasks", results_dir="results", docs_dir="docs", log=print):
     summary["leak_check"] = leak_check(all_rows, tmap)
     summary["leak_pooled"] = leak_pooled(all_rows, tmap)
     summary["coverage"] = coverage_and_common(all_rows, tmap)
+    summary["netlist_control"] = netlist_control(all_rows, tmap)
+    summary["human"] = ({"status": "pending", "note": "no answer files in results/human/ yet"} if not hrows else
+                        {"status": "done", "annotators": len({r["model_id"] for r in hrows}), "answers": len(hrows),
+                         "tasks": len({r["task_id"] for r in hrows}), **acc_block(hrows, ci=True)})
     os.makedirs(results_dir, exist_ok=True)
     with open(os.path.join(results_dir, "summary.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(summary, f, indent=1)

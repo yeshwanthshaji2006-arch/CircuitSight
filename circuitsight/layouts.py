@@ -77,9 +77,16 @@ FONTS = ["DejaVu Sans", "DejaVu Serif", "DejaVu Sans Mono"]
 NETLABEL_P = 0.45  # share of L3/L4 circuits drawn with net labels instead of some wires
 
 
-def pick_style(rng: random.Random, tier: str) -> dict:
-    """Visual style for a circuit (kept constant across its layout twins)."""
+STYLE_KINDS = ("clean", "kicad", "sketch", "scan")
+_FORCE_R = {"sketch": 0.05, "scan": 0.2, "kicad": 0.3, "clean": 0.6}
+
+
+def pick_style(rng: random.Random, tier: str, force: str | None = None) -> dict:
+    """Visual style for a circuit (kept constant across its layout twins). `force` pins the style kind
+    (used to guarantee that every tier appears in every style)."""
     r = rng.random()
+    if force is not None:
+        r = _FORCE_R[force]
     kicad = 0.27 <= r < 0.47
     style = {
         "lw": 1.0 if kicad else rng.choice([1.5, 2.0, 2.5]),
@@ -94,6 +101,19 @@ def pick_style(rng: random.Random, tier: str) -> dict:
     style["netlabels"] = nl
     style["net_split"] = nl and rng.random() < 0.6  # also break the drawing into two rows joined by N1
     return style
+
+
+def module_twin_layouts(spec, seed_str: str, count: int = 2) -> list[dict]:
+    """Twins of block-built circuits: mirrored drawing, and a different column order."""
+    from .modules import column_order
+    out = [{"variant": 1, "mirror": True, "perm_seed": None, "spacing": 1.0}]
+    base = column_order(spec, {"perm_seed": None})
+    for k in range(12):
+        ps = f"{seed_str}-m2-{k}"
+        if column_order(spec, {"perm_seed": ps}) != base:
+            out.append({"variant": 2, "mirror": False, "perm_seed": ps, "spacing": 1.0})
+            break
+    return out[:count]
 
 
 def style_name(style: dict) -> str:

@@ -1,0 +1,223 @@
+{
+ "answer": 67.88321168,
+ "answer_display": "67.88",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0049",
+ "counterfactuals": {
+  "ignored_switch": [
+   67.88321168,
+   84.21052543
+  ],
+  "misread_value": [
+   114.5320197,
+   13.38129496,
+   67.88321168,
+   121.0796915,
+   49.37388193,
+   124.6049661,
+   44.26691729
+  ]
+ },
+ "evidence": {
+  "checked": 6,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series_parallel",
+ "image": "image.png",
+ "image_sha256": "b67afaf5e576c779f9a0c7378f95ed1d13d50e5a50de5c5762a0d2f1857b204b",
+ "image_size": [
+  1024,
+  396
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0049-mp",
+ "minimal_pair_role": "variant",
+ "mutation": {
+  "from": 220,
+  "target": "R4",
+  "to": 68,
+  "type": "change_value"
+ },
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R1",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R2",
+   "value": 68.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 2,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R3",
+   "value": 56.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R4",
+   "value": 68.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the total equivalent resistance seen by the battery, in ohms, with the switches exactly as drawn? Treat a closed switch as a wire and an open switch as a break. Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "R1"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R1",
+ "skill_name": "equivalent_resistance",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.54,
+   "R2": 0.0,
+   "R3": 0.2950052029,
+   "R4": 0.3582206035
+  },
+  "supply_current_A": 0.1325806452,
+  "supply_current_B": 0.1325806452,
+  "supply_current_B_exact": "411/3100"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": "local",
+  "circuit_id": "c0049",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "150R",
+    "label_style": "rkm",
+    "value": 150
+   },
+   "R2": {
+    "kind": "R",
+    "label": "68R",
+    "label_style": "rkm",
+    "value": 68
+   },
+   "R3": {
+    "kind": "R",
+    "label": "56R",
+    "label_style": "rkm",
+    "value": 56
+   },
+   "R4": {
+    "kind": "R",
+    "label": "68R",
+    "label_style": "rkm",
+    "value": 68
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "series_parallel",
+  "has_distractor": false,
+  "low_ohm": true,
+  "n_components": 5,
+  "profile": "resistive",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "R2",
+         "t": "L"
+        },
+        {
+         "n": "S1",
+         "t": "L"
+        }
+       ],
+       "t": "P"
+      },
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0049-M1-R1",
+ "tier": "L2",
+ "tolerance": {
+  "abs": 0.0,
+  "rel": 0.01
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "M1"
+}

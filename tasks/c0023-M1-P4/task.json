@@ -1,0 +1,222 @@
+{
+ "answer": "YES",
+ "answer_display": "YES",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "YES",
+  "NO"
+ ],
+ "circuit_id": "c0023",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "gpio",
+ "image": "image.png",
+ "image_sha256": "e5306ad2c26fbcfeec4bf2cbd77fd1858bb9123129208e212726d221278df25e",
+ "image_size": [
+  1024,
+  631
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0023-dot",
+ "minimal_pair_role": "variant",
+ "mutation": {
+  "target": "b1xb3@VIN",
+  "type": "add_dot"
+ },
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 1,
+   "name": "R1",
+   "value": 1500.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R2",
+   "value": 39000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R3",
+   "value": 470.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R4",
+   "value": 3300.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at test points TP1 and TP2. Are they electrically connected by wires alone, that is, on the same net? Wires that cross without a junction dot are NOT connected; a dot marks a connection. Answer with exactly one word: YES or NO.",
+ "question_key": {
+  "skill": "P4"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "P4",
+ "skill_name": "connectivity",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {},
+  "active_part_states_B": {},
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "named_node_voltage_V": {
+   "GPIO": 9.0
+  },
+  "resistor_power_W": {
+   "R1": 0.0,
+   "R2": 0.002076923077,
+   "R3": 0.002678552583,
+   "R4": 0.01880685856
+  },
+  "supply_current_A": 0.002618037135,
+  "supply_current_B": 0.002618037135,
+  "supply_current_B_exact": "987/377000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b2",
+    "type": "div"
+   },
+   {
+    "id": "b2",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b3",
+    "r1": "R3",
+    "r2": "R4",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0023",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "1500 Ω",
+    "label_style": "plain",
+    "value": 1500
+   },
+   "R2": {
+    "kind": "R",
+    "label": "39000 Ω",
+    "label_style": "plain",
+    "value": 39000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "470 Ω",
+    "label_style": "plain",
+    "value": 470
+   },
+   "R4": {
+    "kind": "R",
+    "label": "3300 Ω",
+    "label_style": "plain",
+    "value": 3300
+   }
+  },
+  "dots": [
+   {
+    "id": "b1xb3@VIN",
+    "other_net": "VIN",
+    "signal_net": "b1:g"
+   }
+  ],
+  "family": "gpio",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 4,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b1:g",
+     "on": "signal"
+    }
+   },
+   {
+    "name": "TP2",
+    "side": "right",
+    "where": {
+     "above": true,
+     "block": "b3",
+     "net": "VIN",
+     "on": "spine"
+    }
+   },
+   {
+    "crossing": "b1xb3@VIN"
+   }
+  ],
+  "tier": "L2",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 12,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": true,
+  "sketch": false
+ },
+ "task_id": "c0023-M1-P4",
+ "tier": "L2",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "M1"
+}

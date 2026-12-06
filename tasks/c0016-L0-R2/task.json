@@ -1,14 +1,16 @@
 {
- "answer": 3.288235294,
- "answer_display": "3.288",
+ "answer": 8.431372549,
+ "answer_display": "8.431",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0016",
  "counterfactuals": {
   "misread_value": [
-   4.171641791,
-   1.054716981
+   1.069651741,
+   27.04402516,
+   2.704402516,
+   10.69651741
   ]
  },
  "evidence": {
@@ -19,7 +21,7 @@
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "23c1626dbea4bbc717d2b4a5aae58c8d9c334a1eb19e02436869d1f608d9b490",
+ "image_sha256": "d935892493614bed4347bd4222c067721f4faf8a3139fe59a1f1b8d82e2ac48f",
  "image_size": [
   1024,
   313
@@ -67,14 +69,14 @@
    "value": 120.0
   }
  ],
- "perception_partner": "c0016-L0-P1",
- "question": "With the switches exactly as drawn, what is the magnitude of the voltage across R1, in volts? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only a number in volts, no units.",
+ "perception_partner": "c0016-L0-P3",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R2, in milliamperes? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only a number in milliamperes (mA), no units.",
  "question_key": {
-  "quantity": "voltage",
+  "quantity": "current",
   "skill": "R2",
-  "target": "R1"
+  "target": "R2"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R2",
  "skill_name": "current_voltage",
@@ -151,7 +153,7 @@
   "net_split": false,
   "netlabels": false,
   "scan": false,
-  "sketch": false
+  "sketch": true
  },
  "task_id": "c0016-L0-R2",
  "tier": "L1",
@@ -160,7 +162,7 @@
   "rel": 0.02
  },
  "twin_group": null,
- "unit": "V",
+ "unit": "mA",
  "valid_labels": null,
  "variant": "L0"
 }

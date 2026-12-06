@@ -101,14 +101,14 @@
    "value": 6800.0
   }
  ],
- "perception_partner": "c0018-L0-P2",
+ "perception_partner": "c0018-L0-P3",
  "question": "With the switches exactly as drawn, what is the magnitude of the current through R2, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
  "question_key": {
   "quantity": "current",
   "skill": "R2",
   "target": "R2"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R2",
  "skill_name": "current_voltage",

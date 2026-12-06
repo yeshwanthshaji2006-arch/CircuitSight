@@ -16,5 +16,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
-# Default: offline demo (no API keys needed): regenerate tasks, validate, rebuild report from cache
+# The web app is a static site (plain HTML/JS, no Node build step): `make app` builds and serves it.
+#   docker run --rm -p 8000:8000 circuitsight make app      -> http://localhost:8000
+EXPOSE 8000
+
+# Default: offline demo (no API keys needed): regenerate tasks, validate, mutate, rebuild report + site from cache
 CMD ["make", "demo"]

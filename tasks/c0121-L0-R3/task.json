@@ -34,8 +34,8 @@
   "spacing": 1.0,
   "variant": 0
  },
- "minimal_pair_group": null,
- "minimal_pair_role": null,
+ "minimal_pair_group": "c0121-mp",
+ "minimal_pair_role": "base",
  "mutation": null,
  "netlist": [
   {
@@ -87,12 +87,12 @@
    "value": 56.0
   }
  ],
- "perception_partner": "c0121-L0-P1",
+ "perception_partner": "c0121-L0-P3",
  "question": "With the switches exactly as drawn, which LEDs are lit? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
  "question_key": {
   "skill": "R3"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R3",
  "skill_name": "led_logic_state",

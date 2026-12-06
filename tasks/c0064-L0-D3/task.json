@@ -70,12 +70,12 @@
    "value": 100.0
   }
  ],
- "perception_partner": "c0064-L0-P2",
+ "perception_partner": "c0064-L0-P3",
  "question": "Design review: every resistor is rated 0.25 W. With the switches exactly as drawn, which resistors dissipate more than 0.25 W? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only the resistor labels separated by commas (for example: R1, R4), or NONE if there are none.",
  "question_key": {
   "skill": "D3"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D3",
  "skill_name": "resistor_overpower",

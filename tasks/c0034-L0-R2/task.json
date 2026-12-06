@@ -1,28 +1,28 @@
 {
- "answer": 4.54696873,
- "answer_display": "4.547",
+ "answer": 1.291345411,
+ "answer_display": "1.291",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0034",
  "counterfactuals": {
   "misread_value": [
-   1.257814899,
-   6.157011514,
-   1.452371606,
-   5.77812543,
-   4.386078695,
-   4.645171485,
-   4.155317607,
-   4.87100908,
-   4.793860362,
-   3.068483512,
-   9.30637594,
-   0.7436813215,
-   4.384351859,
-   4.626683775,
-   3.871963091,
-   4.627643188
+   0.3572211716,
+   1.748599789,
+   0.4124755457,
+   1.640995617,
+   1.237485802,
+   1.324219802,
+   1.191273158,
+   1.37414218,
+   1.242504586,
+   1.583823681,
+   0.4775800187,
+   1.941633048,
+   1.261117184,
+   1.306163335,
+   1.099642875,
+   1.314257069
   ]
  },
  "evidence": {
@@ -121,14 +121,14 @@
    "value": 180.0
   }
  ],
- "perception_partner": "c0034-L0-P1",
- "question": "With the switches exactly as drawn, what is the magnitude of the voltage across R6, in volts? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in volts, no units.",
+ "perception_partner": "c0034-L0-P3",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R8, in milliamperes? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in milliamperes (mA), no units.",
  "question_key": {
-  "quantity": "voltage",
+  "quantity": "current",
   "skill": "R2",
-  "target": "R6"
+  "target": "R8"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R2",
  "skill_name": "current_voltage",
@@ -273,8 +273,8 @@
   "abs": 0.01,
   "rel": 0.02
  },
- "twin_group": "c0034-R2",
- "unit": "V",
+ "twin_group": null,
+ "unit": "mA",
  "valid_labels": null,
  "variant": "L0"
 }

@@ -395,6 +395,9 @@ def to_netlist(spec: dict) -> list[dict]:
     Element fields: name, kind (V/R/LED/DIODE/SW), n1, n2, value, closed.
     For diodes n1 = anode, n2 = cathode. For V, n1 = + terminal.
     """
+    if spec.get("module"):
+        from .modules import module_netlist
+        return module_netlist(spec)
     comps = spec["components"]
     elements = [{"name": spec["battery"]["name"], "kind": "V", "n1": 1, "n2": 0,
                  "value": spec["battery"]["volts"], "closed": None}]

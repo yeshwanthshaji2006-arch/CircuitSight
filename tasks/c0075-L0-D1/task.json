@@ -120,12 +120,12 @@
    "value": 4700.0
   }
  ],
- "perception_partner": "c0075-L0-P2",
+ "perception_partner": "c0075-L0-P1",
  "question": "Design review: every LED needs its own current-limiting resistor, that is, a resistor wired in series with that LED alone so that it always carries exactly the same current as the LED. Ignore the switch positions. Which LEDs have no such resistor? Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
  "question_key": {
   "skill": "D1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D1",
  "skill_name": "led_missing_resistor",

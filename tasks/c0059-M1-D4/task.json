@@ -144,7 +144,7 @@
  "question_key": {
   "skill": "D4"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D4",
  "skill_name": "source_short",

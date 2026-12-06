@@ -1,0 +1,584 @@
+{
+ "answer": 0.2157951289,
+ "answer_display": "0.2158",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0014",
+ "counterfactuals": {
+  "ignored_switch": [
+   0.2157951289
+  ],
+  "misread_value": [
+   0.2157951289,
+   0.02260703163,
+   0.9772999867,
+   0.2155456342,
+   0.2178086237,
+   0.1584317938,
+   0.2260429059,
+   0.1356088883
+  ]
+ },
+ "evidence": {
+  "checked": 25,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "board",
+ "image": "image.png",
+ "image_sha256": "ba212ab1bcf2327d5a48c0120a237d2f48fc8b9f8a9dc53eb170253fb16064d1",
+ "image_size": [
+  2895,
+  724
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0014-mp",
+ "minimal_pair_role": "base",
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "REG",
+   "n1": 1,
+   "n2": 2,
+   "n3": 0,
+   "name": "U1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 47000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R2",
+   "value": 3300.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 4,
+   "name": "R3",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 5,
+   "name": "R4",
+   "value": 15000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 0,
+   "name": "R5",
+   "value": 4700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 6,
+   "name": "R6",
+   "value": 2700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 0,
+   "name": "R7",
+   "value": 47000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R8",
+   "value": 10000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 8,
+   "name": "R9",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 8,
+   "n2": 9,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 9,
+   "n2": 0,
+   "n3": 7,
+   "name": "Q1",
+   "value": 100.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 10,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 10,
+   "n2": 11,
+   "name": "R10",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 12,
+   "name": "R11",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 12,
+   "n2": 13,
+   "name": "D3",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 13,
+   "n2": 0,
+   "n3": 11,
+   "name": "Q2",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 14,
+   "name": "R12",
+   "value": 22000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 14,
+   "n2": 0,
+   "name": "R13",
+   "value": 47000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 14,
+   "n2": 15,
+   "name": "R14",
+   "value": 1200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 15,
+   "n2": 16,
+   "name": "R15",
+   "value": 15000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 16,
+   "n2": 0,
+   "name": "R16",
+   "value": 1800.0
+  },
+  {
+   "closed": null,
+   "kind": "OPAMP",
+   "n1": 16,
+   "n2": 0,
+   "n3": 0,
+   "n4": 15,
+   "name": "U2",
+   "value": 12.0
+  }
+ ],
+ "perception_partner": "c0014-L0-P4",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R12, in milliamperes? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only a number in milliamperes (mA), no units.",
+ "question_key": {
+  "quantity": "current",
+  "skill": "R2",
+  "target": "R12"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R2",
+ "skill_name": "current_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "Q1": "sat",
+   "Q2": "sat",
+   "U1": "reg",
+   "U2": "lin"
+  },
+  "active_part_states_B": {
+   "Q1": "sat",
+   "Q2": "sat",
+   "U1": "reg",
+   "U2": "lin"
+  },
+  "diode_on": {
+   "D1": true,
+   "D2": true,
+   "D3": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 11.11111111,
+   "D2": 10.37037037,
+   "D3": 18.66666667
+  },
+  "named_node_voltage_V": {
+   "+5V": 5.0,
+   "GPIO": 0.3280318091,
+   "OUT": -3.156339542
+  },
+  "resistor_power_W": {
+   "R1": 0.0004644103569,
+   "R10": 0.01849,
+   "R11": 0.05226666667,
+   "R12": 0.001024485829,
+   "R13": 1.356592926e-06,
+   "R14": 5.313322294e-05,
+   "R15": 0.0006641652868,
+   "R16": 0.005534710723,
+   "R2": 3.26075357e-05,
+   "R3": 0.03333333333,
+   "R4": 0.003130717102,
+   "R5": 0.0009809580252,
+   "R6": 0.0004408384678,
+   "R7": 0.0003251136681,
+   "R8": 0.001029773141,
+   "R9": 0.02903703704
+  },
+  "supply_current_A": 0.04562427081,
+  "supply_current_B": 0.04562427081,
+  "supply_current_B_exact": "21262988847186223/466045560146160000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "rail": "VIN",
+    "type": "reg",
+    "u": "U1"
+   },
+   {
+    "id": "b2",
+    "ra": "R1",
+    "rail": "5V",
+    "rb": "R2",
+    "target": "b3",
+    "type": "div"
+   },
+   {
+    "id": "b3",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b4",
+    "led": "D1",
+    "r": "R3",
+    "rail": "5V",
+    "sw": false,
+    "type": "ledcol"
+   },
+   {
+    "id": "b5",
+    "r1": "R4",
+    "r2": "R5",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   },
+   {
+    "id": "b6",
+    "led": "D2",
+    "q": "Q1",
+    "ra": "R6",
+    "rail": "5V",
+    "rb": "R8",
+    "rb2": "R7",
+    "rc": "R9",
+    "sw": false,
+    "type": "npn_div"
+   },
+   {
+    "id": "b7",
+    "led": "D3",
+    "q": "Q2",
+    "rail": "5V",
+    "rb": "R10",
+    "rc": "R11",
+    "sw": false,
+    "sw_name": "S1",
+    "type": "npn_sw"
+   },
+   {
+    "id": "b8",
+    "ra": "R12",
+    "rail": "5V",
+    "rb": "R13",
+    "target": "b9",
+    "type": "div"
+   },
+   {
+    "id": "b9",
+    "r_f": "R15",
+    "r_in": "R14",
+    "rail": "VIN",
+    "rl": "R16",
+    "type": "opamp_inv",
+    "u": "U2"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0014",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D3": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "Q1": {
+    "kind": "NPN"
+   },
+   "Q2": {
+    "kind": "NPN"
+   },
+   "R1": {
+    "kind": "R",
+    "label": "47000 Ω",
+    "label_style": "plain",
+    "value": 47000
+   },
+   "R10": {
+    "kind": "R",
+    "label": "1000 Ω",
+    "label_style": "plain",
+    "value": 1000
+   },
+   "R11": {
+    "kind": "R",
+    "label": "150Ω",
+    "label_style": "kohm",
+    "value": 150
+   },
+   "R12": {
+    "kind": "R",
+    "label": "22kΩ",
+    "label_style": "kohm",
+    "value": 22000
+   },
+   "R13": {
+    "kind": "R",
+    "label": "47k",
+    "label_style": "rkm",
+    "value": 47000
+   },
+   "R14": {
+    "kind": "R",
+    "label": "1200 Ω",
+    "label_style": "plain",
+    "value": 1200
+   },
+   "R15": {
+    "kind": "R",
+    "label": "15000 Ω",
+    "label_style": "plain",
+    "value": 15000
+   },
+   "R16": {
+    "kind": "R",
+    "label": "1k8",
+    "label_style": "rkm",
+    "value": 1800
+   },
+   "R2": {
+    "kind": "R",
+    "label": "3.3kΩ",
+    "label_style": "kohm",
+    "value": 3300
+   },
+   "R3": {
+    "kind": "R",
+    "label": "270Ω",
+    "label_style": "kohm",
+    "value": 270
+   },
+   "R4": {
+    "kind": "R",
+    "label": "15k",
+    "label_style": "rkm",
+    "value": 15000
+   },
+   "R5": {
+    "kind": "R",
+    "label": "4700 Ω",
+    "label_style": "plain",
+    "value": 4700
+   },
+   "R6": {
+    "kind": "R",
+    "label": "2.7kΩ",
+    "label_style": "kohm",
+    "value": 2700
+   },
+   "R7": {
+    "kind": "R",
+    "label": "47kΩ",
+    "label_style": "kohm",
+    "value": 47000
+   },
+   "R8": {
+    "kind": "R",
+    "label": "10000 Ω",
+    "label_style": "plain",
+    "value": 10000
+   },
+   "R9": {
+    "kind": "R",
+    "label": "270 Ω",
+    "label_style": "plain",
+    "value": 270
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "U1": {
+    "kind": "REG",
+    "part": "7805"
+   },
+   "U2": {
+    "kind": "OPAMP",
+    "rail": 12.0
+   }
+  },
+  "dots": [],
+  "family": "board",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 24,
+  "profile": "module",
+  "rails_as_labels": true,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b2:g",
+     "on": "signal"
+    }
+   },
+   {
+    "name": "TP2",
+    "side": "left",
+    "where": {
+     "anchor": "b2:g",
+     "on": "anchor"
+    }
+   },
+   {
+    "crossing": "b2xb4@5V"
+   }
+  ],
+  "tier": "L5",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": true,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0014-L0-R2",
+ "tier": "L5",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": "c0014-R2",
+ "unit": "mA",
+ "valid_labels": null,
+ "variant": "L0"
+}

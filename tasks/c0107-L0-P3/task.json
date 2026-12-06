@@ -1,0 +1,344 @@
+{
+ "answer": "neither",
+ "answer_display": "neither",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "series",
+  "parallel",
+  "neither"
+ ],
+ "circuit_id": "c0107",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "7dd687a2812895f59045116b7384d6b0910f94f7185d09a870f00008c7eb0c07",
+ "image_size": [
+  1024,
+  545
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 1,
+   "n2": 2,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 68.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 3,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 4,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 0,
+   "name": "R2",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 6,
+   "name": "R3",
+   "value": 47.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 6,
+   "n2": 7,
+   "name": "S3",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 0,
+   "name": "D3",
+   "value": 2.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 8,
+   "name": "S4",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 8,
+   "n2": 9,
+   "name": "R4",
+   "value": 68.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 9,
+   "n2": 0,
+   "name": "D4",
+   "value": 2.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at how R1 and R4 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question_key": {
+  "a": "R1",
+  "b": "R4",
+  "skill": "P3"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "P3",
+ "skill_name": "topology",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "D4": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 2.999999796e-06,
+   "D2": 2.99999754e-06,
+   "D3": 2.999999859e-06,
+   "D4": 44.11764706
+  },
+  "resistor_power_W": {
+   "R1": 6.119999168e-16,
+   "R2": 7.379987897e-15,
+   "R3": 4.229999602e-16,
+   "R4": 0.1323529412
+  },
+  "supply_current_A": 0.04411765606,
+  "supply_current_B": 0.04411765606,
+  "supply_current_B_exact": "20833357062504680333526051/472222663750046039779015340"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "bypass": null,
+  "circuit_id": "c0107",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D3": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D4": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "68R",
+    "label_style": "rkm",
+    "value": 68
+   },
+   "R2": {
+    "kind": "R",
+    "label": "820Ω",
+    "label_style": "kohm",
+    "value": 820
+   },
+   "R3": {
+    "kind": "R",
+    "label": "47Ω",
+    "label_style": "kohm",
+    "value": 47
+   },
+   "R4": {
+    "kind": "R",
+    "label": "68 Ω",
+    "label_style": "plain",
+    "value": 68
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S3": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S4": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 12,
+  "profile": "led",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "D1",
+       "t": "L"
+      },
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "S1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "c": [
+      {
+       "n": "S2",
+       "t": "L"
+      },
+      {
+       "n": "D2",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "c": [
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "S3",
+       "t": "L"
+      },
+      {
+       "n": "D3",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "c": [
+      {
+       "n": "S4",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "D4",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 1.5,
+  "net_split": true,
+  "netlabels": true,
+  "scan": false,
+  "sketch": true
+ },
+ "task_id": "c0107-L0-P3",
+ "tier": "L4",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

@@ -172,6 +172,10 @@ def _netlabel_layout(g, spec, tree, style):
 
 
 def build_primitives(spec, layout, style):
+    if spec.get("module"):
+        from .modules import module_prims
+        prims, _info = module_prims(spec, layout, style)
+        return None, prims
     tree = apply_layout(spec["tree"], layout)
     g = Geo(spec["components"], layout.get("spacing", 1.0), style.get("elem_len", 3.0))
     if style.get("netlabels"):
@@ -214,6 +218,12 @@ def _label_text(spec, p, style=None):
     if p["kind"] == "battery":
         return f"BT1\n{spec['battery']['volts']:g}V" if kicad else p["text"]
     c = spec["components"][p["name"]]
+    if c["kind"] == "NPN":
+        return f"{p['name']}\nNPN" if kicad else p["name"]
+    if c["kind"] == "OPAMP":
+        return p["name"]
+    if c["kind"] == "REG":
+        return f"{p['name']}\n7805"
     if c["kind"] == "R":
         return f"{p['name']}\n{c['label']}"
     if kicad:
@@ -254,6 +264,8 @@ def _draw_element(d, spec, p, style=None):
     wire = KICAD["wire"] if kicad else "black"
     if k in ("netflag", "gnd"):
         return _draw_net(d, p, kicad)
+    if k in ("npn", "opamp", "ic", "tp", "tag", "rail"):
+        return _draw_active(d, spec, p, style, kicad)
     if k == "wire":
         d.add(elm.Line().at(p["p1"]).to(p["p2"]).color(wire))
         return None
@@ -306,6 +318,79 @@ def _draw_element(d, spec, p, style=None):
     return text
 
 
+def _owner(p):
+    """Who a drawn text belongs to (used by the label-visibility gate)."""
+    k = p["kind"]
+    if k in ("netflag", "gnd"):
+        return "net:" + p["text"]
+    if k == "tag":
+        return "node:" + p["text"]
+    if k == "tp":
+        return "tp:" + p["text"]
+    if k == "rail":
+        return "rail:" + p["text"]
+    if k == "ic" and p.get("ic") == "mcu":
+        return "block:ESP32"
+    return p.get("name") or "V1"
+
+
+def _draw_active(d, spec, p, style, kicad):
+    """Three-terminal parts and annotation symbols of block-built circuits."""
+    k = p["kind"]
+    body = KICAD["body"] if kicad else "black"
+    wire = KICAD["wire"] if kicad else "black"
+    txt = KICAD["text"] if kicad else "black"
+    mir = bool(p.get("mirrored"))
+    x, y = p["p1"]
+    sgn = -1 if mir else 1
+    if k == "npn":
+        e = (elm.BjtNpn().left().flip() if mir else elm.BjtNpn().right()).anchor("base").at(p["p1"]).color(body)
+        d.add(e)
+        text = _label_text(spec, p, style)
+        d.add(elm.Label().at((x + sgn * 1.75, y)).label(text, color=txt, halign="center"))
+        return text
+    if k == "opamp":
+        e = (elm.Opamp().left().flip() if mir else elm.Opamp().right()).anchor("out").at(p["p1"]).color(body)
+        d.add(e)
+        text = _label_text(spec, p, style)
+        d.add(elm.Label().at((x - sgn * 0.75, y)).label(text, color=txt, halign="center"))
+        return text
+    if k == "ic":
+        side_in, side_out = ("R", "L") if mir else ("L", "R")
+        if p["ic"] == "reg":
+            pins = [elm.IcPin(name="IN", side=side_in, lblsize=11), elm.IcPin(name="OUT", side=side_out, lblsize=11),
+                    elm.IcPin(name="GND", side="B", lblsize=11)]
+            text = _label_text(spec, p, style)
+            e = elm.Ic(pins=pins, size=(2.5, 2.2)).right().anchor("IN").at(p["p1"]).color(body)
+            d.add(e)
+            d.add(elm.Label().at((x + sgn * 1.75, y + 1.75)).label(text, color=txt, halign="center"))
+            return text
+        pins = [elm.IcPin(name="GPIO", side=side_in, lblsize=11)]
+        e = elm.Ic(pins=pins, size=(3.6, 2.4)).right().anchor("GPIO").at(p["p1"]).color(body)
+        d.add(e)
+        text = "ESP32\n3.3 V max"
+        d.add(elm.Label().at((x + sgn * 2.55, y - 0.35)).label(text, color=txt, halign="center"))
+        return text
+    if k == "tp":
+        d.add(elm.Dot(open=True, radius=0.16).at(p["p1"]).color(wire))
+        dx, dy = {"up": (0, 0.55), "down": (0, -0.55), "left": (-0.85, 0), "right": (0.85, 0)}[p.get("dir", "right")]
+        d.add(elm.Label().at((x + dx, y + dy)).label(p["text"], color=txt, halign="center"))
+        return p["text"]
+    if k == "tag":
+        q = (x + 0.0, y)
+        tag = elm.Tag(width=1.6, height=0.62).at(q).color(wire)
+        tag = getattr(tag, p["dir"])()
+        d.add(tag.label(p["text"], loc="center", color=txt))
+        return p["text"]
+    if k == "rail":
+        dy = 0.5 if p["dir"] == "up" else -0.5
+        d.add(elm.Line().at(p["p1"]).to((x, y + dy)).color(wire))
+        sym = elm.Vdd() if p["dir"] == "up" else elm.Vss()
+        d.add(sym.at((x, y + dy)).color(wire).label(p["text"], color=txt))
+        return p["text"]
+    raise ValueError(k)
+
+
 def render(spec: dict, layout: dict, style: dict) -> tuple[bytes, dict]:
     """Return (png_bytes, meta). meta['labels'] = [{owner, text, bbox[x0,y0,x1,y1], font_px}]."""
     tree, prims = build_primitives(spec, layout, style)
@@ -318,7 +403,7 @@ def render(spec: dict, layout: dict, style: dict) -> tuple[bytes, dict]:
         for p in prims:
             text = _draw_element(d, spec, p, style)
             if text is not None:
-                owners[text] = ("net:" + text) if p["kind"] in ("netflag", "gnd") else (p.get("name") or "V1")
+                owners[text] = _owner(p)
         sfig = d.draw(show=False)
         fig = sfig.getfig()
         fig.set_dpi(DPI)

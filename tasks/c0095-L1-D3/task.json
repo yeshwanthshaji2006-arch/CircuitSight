@@ -1,0 +1,219 @@
+{
+ "answer": [],
+ "answer_display": "NONE",
+ "answer_type": "labelset",
+ "category": "design",
+ "choices": null,
+ "circuit_id": "c0095",
+ "counterfactuals": {
+  "misread_value": [
+   []
+  ]
+ },
+ "evidence": {
+  "checked": 5,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "gpio",
+ "image": "image.png",
+ "image_sha256": "15bf17c57359fffc61a59907035a34f00710bd6d60625f071757cf494997f759",
+ "image_size": [
+  1024,
+  631
+ ],
+ "layout": {
+  "mirror": true,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 1
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 1500.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 1200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R3",
+   "value": 18000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R4",
+   "value": 6800.0
+  }
+ ],
+ "perception_partner": "c0095-L1-P4",
+ "question": "Design review: every resistor is rated 0.25 W. With the switches exactly as drawn, which resistors dissipate more than 0.25 W? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only the resistor labels separated by commas (for example: R1, R4), or NONE if there are none.",
+ "question_key": {
+  "skill": "D3"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "D3",
+ "skill_name": "resistor_overpower",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {},
+  "active_part_states_B": {},
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "named_node_voltage_V": {
+   "GPIO": 4.0
+  },
+  "resistor_power_W": {
+   "R1": 0.01666666667,
+   "R2": 0.01333333333,
+   "R3": 0.002370577523,
+   "R4": 0.0008955515088
+  },
+  "supply_current_A": 0.003696236559,
+  "supply_current_B": 0.003696236559,
+  "supply_current_B_exact": "11/2976"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b2",
+    "type": "div"
+   },
+   {
+    "id": "b2",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b3",
+    "r1": "R3",
+    "r2": "R4",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0095",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "1500 Ω",
+    "label_style": "plain",
+    "value": 1500
+   },
+   "R2": {
+    "kind": "R",
+    "label": "1200 Ω",
+    "label_style": "plain",
+    "value": 1200
+   },
+   "R3": {
+    "kind": "R",
+    "label": "18000 Ω",
+    "label_style": "plain",
+    "value": 18000
+   },
+   "R4": {
+    "kind": "R",
+    "label": "6800 Ω",
+    "label_style": "plain",
+    "value": 6800
+   }
+  },
+  "dots": [],
+  "family": "gpio",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 4,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b1:g",
+     "on": "signal"
+    }
+   },
+   {
+    "name": "TP2",
+    "side": "right",
+    "where": {
+     "above": true,
+     "block": "b3",
+     "net": "VIN",
+     "on": "spine"
+    }
+   },
+   {
+    "crossing": "b1xb3@VIN"
+   }
+  ],
+  "tier": "L2",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Serif",
+  "fontsize": 12,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0095-L1-D3",
+ "tier": "L2",
+ "tolerance": null,
+ "twin_group": "c0095-D3",
+ "unit": null,
+ "valid_labels": [
+  "R1",
+  "R2",
+  "R3",
+  "R4"
+ ],
+ "variant": "L1"
+}

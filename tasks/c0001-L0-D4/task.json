@@ -22,7 +22,7 @@
  },
  "family": "series_parallel",
  "image": "image.png",
- "image_sha256": "3bf311b494ec993b9ec1abdcb5e39e0a3add911e73211e32e5be85025ec28b1e",
+ "image_sha256": "f3089ffdd338e1e053482c58c0b22a45e12f4bac1ab91d122f11e13781f8a7fc",
  "image_size": [
   1024,
   398
@@ -83,7 +83,7 @@
  "question_key": {
   "skill": "D4"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D4",
  "skill_name": "source_short",
@@ -167,7 +167,7 @@
   "lw": 1.5,
   "net_split": false,
   "netlabels": false,
-  "scan": true,
+  "scan": false,
   "sketch": false
  },
  "task_id": "c0001-L0-D4",

@@ -131,13 +131,13 @@
   }
  ],
  "perception_partner": null,
- "question": "Look at how R1 and R2 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question": "Look at how R3 and R4 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
  "question_key": {
-  "a": "R1",
-  "b": "R2",
+  "a": "R3",
+  "b": "R4",
   "skill": "P3"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P3",
  "skill_name": "topology",

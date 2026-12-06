@@ -1,0 +1,568 @@
+{
+ "answer": "NO",
+ "answer_display": "NO",
+ "answer_type": "enum",
+ "category": "design",
+ "choices": [
+  "YES",
+  "NO"
+ ],
+ "circuit_id": "c0110",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 25,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "board",
+ "image": "image.png",
+ "image_sha256": "b05396354776145d5938f9884234ecb1911e10c84f97b86f8e375e1b767e49e7",
+ "image_size": [
+  2905,
+  731
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "REG",
+   "n1": 1,
+   "n2": 2,
+   "n3": 0,
+   "name": "U1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 5600.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R2",
+   "value": 2700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R3",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R4",
+   "value": 330.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 5,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R5",
+   "value": 27000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 7,
+   "name": "R6",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 8,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 8,
+   "n2": 0,
+   "n3": 6,
+   "name": "Q1",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 9,
+   "name": "R7",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 9,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 10,
+   "name": "R8",
+   "value": 27000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 10,
+   "n2": 0,
+   "name": "R9",
+   "value": 10000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 11,
+   "n2": 0,
+   "name": "R10",
+   "value": 22000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 11,
+   "n2": 12,
+   "name": "R11",
+   "value": 68000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 12,
+   "n2": 0,
+   "name": "R12",
+   "value": 2200.0
+  },
+  {
+   "closed": null,
+   "kind": "OPAMP",
+   "n1": 12,
+   "n2": 0,
+   "n3": 10,
+   "n4": 11,
+   "name": "U2",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 13,
+   "name": "R13",
+   "value": 5600.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 13,
+   "n2": 0,
+   "name": "R14",
+   "value": 3900.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 13,
+   "n2": 14,
+   "name": "R15",
+   "value": 8200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 15,
+   "name": "R16",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 15,
+   "n2": 16,
+   "name": "D3",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 16,
+   "n2": 0,
+   "n3": 14,
+   "name": "Q2",
+   "value": 100.0
+  }
+ ],
+ "perception_partner": "c0110-L0-P4",
+ "question": "Design review: the ESP32 GPIO pin tolerates at most 3.3 V. With the switches exactly as drawn, does the voltage at that pin exceed 3.3 V? Assume ideal parts: wires have zero resistance; a closed switch is a wire and an open switch is a break; a conducting LED drops exactly 2.0 V and is lit only above 1 mA; an NPN transistor either is off (no current) or conducts with V_BE = 0.7 V and, when saturated, V_CE = 0.2 V (current gain 100); the op-amp is ideal (no input current) and powered from +/-12 V, so its output cannot go beyond those rails; the 7805 regulator outputs 5 V when its input is at least 7 V, otherwise its input minus 2 V, and draws input current equal to its output current; the ESP32 GPIO pin draws no current. Answer with exactly one word: YES or NO.",
+ "question_key": {
+  "skill": "D5"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "D5",
+ "skill_name": "gpio_overvoltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "Q1": "sat",
+   "Q2": "sat",
+   "U1": "reg",
+   "U2": "lin"
+  },
+  "active_part_states_B": {
+   "Q1": "sat",
+   "Q2": "sat",
+   "U1": "reg",
+   "U2": "lin"
+  },
+  "diode_on": {
+   "D1": true,
+   "D2": true,
+   "D3": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 2.8,
+   "D2": 55.55555556,
+   "D3": 9.8
+  },
+  "named_node_voltage_V": {
+   "+5V": 5.0,
+   "GPIO": 1.626506024,
+   "OUT": 5.528255528
+  },
+  "resistor_power_W": {
+   "R1": 0.002032225287,
+   "R10": 8.300683976e-05,
+   "R11": 0.0002565665956,
+   "R12": 0.01389164054,
+   "R13": 0.01142605073,
+   "R14": 0.004104374136,
+   "R15": 0.001328759014,
+   "R16": 0.09604,
+   "R2": 0.0009798229061,
+   "R3": 0.08140652383,
+   "R4": 0.02686415286,
+   "R5": 0.0006848148148,
+   "R6": 0.00784,
+   "R7": 0.5555555556,
+   "R8": 0.0004930606282,
+   "R9": 0.0001826150475
+  },
+  "supply_current_A": 0.07950332986,
+  "supply_current_B": 0.07950332986,
+  "supply_current_B_exact": "4372400230013/54996441507000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "rail": "VIN",
+    "type": "reg",
+    "u": "U1"
+   },
+   {
+    "id": "b2",
+    "ra": "R1",
+    "rail": "5V",
+    "rb": "R2",
+    "target": "b3",
+    "type": "div"
+   },
+   {
+    "id": "b3",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b4",
+    "r1": "R3",
+    "r2": "R4",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   },
+   {
+    "id": "b5",
+    "led": "D1",
+    "q": "Q1",
+    "rail": "5V",
+    "rb": "R5",
+    "rc": "R6",
+    "sw": false,
+    "sw_name": "S1",
+    "type": "npn_sw"
+   },
+   {
+    "id": "b6",
+    "led": "D2",
+    "r": "R7",
+    "rail": "VIN",
+    "sw": false,
+    "type": "ledcol"
+   },
+   {
+    "id": "b7",
+    "ra": "R8",
+    "rail": "5V",
+    "rb": "R9",
+    "target": "b8",
+    "type": "div"
+   },
+   {
+    "id": "b8",
+    "r_f": "R11",
+    "r_in": "R10",
+    "rail": "VIN",
+    "rl": "R12",
+    "type": "opamp_non",
+    "u": "U2"
+   },
+   {
+    "id": "b9",
+    "led": "D3",
+    "q": "Q2",
+    "ra": "R13",
+    "rail": "VIN",
+    "rb": "R15",
+    "rb2": "R14",
+    "rc": "R16",
+    "sw": false,
+    "type": "npn_div"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0110",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D3": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "Q1": {
+    "kind": "NPN"
+   },
+   "Q2": {
+    "kind": "NPN"
+   },
+   "R1": {
+    "kind": "R",
+    "label": "5.6kΩ",
+    "label_style": "kohm",
+    "value": 5600
+   },
+   "R10": {
+    "kind": "R",
+    "label": "22k",
+    "label_style": "rkm",
+    "value": 22000
+   },
+   "R11": {
+    "kind": "R",
+    "label": "68kΩ",
+    "label_style": "kohm",
+    "value": 68000
+   },
+   "R12": {
+    "kind": "R",
+    "label": "2k2",
+    "label_style": "rkm",
+    "value": 2200
+   },
+   "R13": {
+    "kind": "R",
+    "label": "5600 Ω",
+    "label_style": "plain",
+    "value": 5600
+   },
+   "R14": {
+    "kind": "R",
+    "label": "3.9kΩ",
+    "label_style": "kohm",
+    "value": 3900
+   },
+   "R15": {
+    "kind": "R",
+    "label": "8.2kΩ",
+    "label_style": "kohm",
+    "value": 8200
+   },
+   "R16": {
+    "kind": "R",
+    "label": "1k",
+    "label_style": "rkm",
+    "value": 1000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "2k7",
+    "label_style": "rkm",
+    "value": 2700
+   },
+   "R3": {
+    "kind": "R",
+    "label": "1kΩ",
+    "label_style": "kohm",
+    "value": 1000
+   },
+   "R4": {
+    "kind": "R",
+    "label": "330Ω",
+    "label_style": "kohm",
+    "value": 330
+   },
+   "R5": {
+    "kind": "R",
+    "label": "27000 Ω",
+    "label_style": "plain",
+    "value": 27000
+   },
+   "R6": {
+    "kind": "R",
+    "label": "1000 Ω",
+    "label_style": "plain",
+    "value": 1000
+   },
+   "R7": {
+    "kind": "R",
+    "label": "180 Ω",
+    "label_style": "plain",
+    "value": 180
+   },
+   "R8": {
+    "kind": "R",
+    "label": "27000 Ω",
+    "label_style": "plain",
+    "value": 27000
+   },
+   "R9": {
+    "kind": "R",
+    "label": "10000 Ω",
+    "label_style": "plain",
+    "value": 10000
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "U1": {
+    "kind": "REG",
+    "part": "7805"
+   },
+   "U2": {
+    "kind": "OPAMP",
+    "rail": 12.0
+   }
+  },
+  "dots": [],
+  "family": "board",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 24,
+  "profile": "module",
+  "rails_as_labels": true,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b2:g",
+     "on": "signal"
+    }
+   },
+   {
+    "name": "TP2",
+    "side": "left",
+    "where": {
+     "anchor": "b2:g",
+     "on": "anchor"
+    }
+   },
+   {
+    "crossing": "b2xb9@VIN"
+   }
+  ],
+  "tier": "L5",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": true,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0110-L0-D5",
+ "tier": "L5",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

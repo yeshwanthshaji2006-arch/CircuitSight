@@ -1,0 +1,220 @@
+{
+ "answer": 47000,
+ "answer_display": "47000",
+ "answer_type": "float",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0044",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "opamp",
+ "image": "image.png",
+ "image_sha256": "45f7082d3807463093269b2e35cfe305aa9a28eefb4d9a446468bb6802452903",
+ "image_size": [
+  1024,
+  628
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 47000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 2700.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R3",
+   "value": 2200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R4",
+   "value": 5600.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R5",
+   "value": 6800.0
+  },
+  {
+   "closed": null,
+   "kind": "OPAMP",
+   "n1": 4,
+   "n2": 0,
+   "n3": 2,
+   "n4": 3,
+   "name": "U1",
+   "value": 12.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the resistance of R1, in ohms? Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "P2",
+  "target": "R1"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "P2",
+ "skill_name": "value_reading",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "U1": "lin"
+  },
+  "active_part_states_B": {
+   "U1": "lin"
+  },
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "named_node_voltage_V": {
+   "OUT": 2.31132248
+  },
+  "resistor_power_W": {
+   "R1": 0.002739981134,
+   "R2": 0.0001574031715,
+   "R3": 0.0001931766196,
+   "R4": 0.0004917223045,
+   "R5": 0.0007856193541
+  },
+  "supply_current_A": 0.0002414486922,
+  "supply_current_B": 0.0002414486922,
+  "supply_current_B_exact": "3/12425"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b2",
+    "type": "div"
+   },
+   {
+    "id": "b2",
+    "r_f": "R4",
+    "r_in": "R3",
+    "rail": "VIN",
+    "rl": "R5",
+    "type": "opamp_non",
+    "u": "U1"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0044",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "47kΩ",
+    "label_style": "kohm",
+    "value": 47000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "2.7kΩ",
+    "label_style": "kohm",
+    "value": 2700
+   },
+   "R3": {
+    "kind": "R",
+    "label": "2.2kΩ",
+    "label_style": "kohm",
+    "value": 2200
+   },
+   "R4": {
+    "kind": "R",
+    "label": "5.6kΩ",
+    "label_style": "kohm",
+    "value": 5600
+   },
+   "R5": {
+    "kind": "R",
+    "label": "6.8kΩ",
+    "label_style": "kohm",
+    "value": 6800
+   },
+   "U1": {
+    "kind": "OPAMP",
+    "rail": 12.0
+   }
+  },
+  "dots": [],
+  "family": "opamp",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 6,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [],
+  "tier": "L3",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0044-L0-P2",
+ "tier": "L3",
+ "tolerance": {
+  "abs": 1e-06,
+  "rel": 0.0
+ },
+ "twin_group": null,
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

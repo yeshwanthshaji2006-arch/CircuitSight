@@ -1,8 +1,386 @@
 [
  {
+  "circuit_id": "c0006",
+  "attempt": 0,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0006",
+  "attempt": 1,
+  "reason": "npn_near_threshold",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0020",
+  "attempt": 0,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0022",
+  "attempt": 0,
+  "reason": "npn_near_threshold",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0029",
+  "attempt": 0,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0030",
+  "attempt": 0,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0030",
+  "attempt": 1,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0035",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0036",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0038",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0038",
+  "attempt": 1,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0038",
+  "attempt": 2,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0046",
+  "attempt": 0,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0052",
+  "attempt": 0,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0052",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 0,
+  "reason": "npn_near_threshold",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 1,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 2,
+  "reason": "npn_near_threshold",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 3,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 4,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 5,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 6,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 7,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 8,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0054",
+  "attempt": 9,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0057",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0057",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0058",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0062",
+  "attempt": 0,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0062",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
   "circuit_id": "c0064",
   "attempt": 0,
   "reason": "unrealistic_current",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0070",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0070",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0073",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0078",
+  "attempt": 0,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0078",
+  "attempt": 1,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0078",
+  "attempt": 2,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0078",
+  "attempt": 3,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0078",
+  "attempt": 4,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0078",
+  "attempt": 5,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0078",
+  "attempt": 6,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0086",
+  "attempt": 0,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0086",
+  "attempt": 1,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0086",
+  "attempt": 2,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0086",
+  "attempt": 3,
+  "reason": "led_near_threshold",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0086",
+  "attempt": 4,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0086",
+  "attempt": 5,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0087",
+  "attempt": 4,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0090",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0090",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0100",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0100",
+  "attempt": 1,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0101",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0105",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0108",
+  "attempt": 0,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0110",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0110",
+  "attempt": 1,
+  "reason": "npn_near_threshold",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0110",
+  "attempt": 2,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0110",
+  "attempt": 3,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0110",
+  "attempt": 4,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0115",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0116",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0117",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0118",
+  "attempt": 0,
+  "reason": "npn_near_active",
   "diffs": []
  },
  {
@@ -12,9 +390,165 @@
   "diffs": []
  },
  {
+  "circuit_id": "c0122",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0122",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0123",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0123",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0126",
+  "attempt": 0,
+  "reason": "led_near_threshold",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0132",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0132",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
   "circuit_id": "c0136",
   "attempt": 0,
   "reason": "unrealistic_current",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0137",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0140",
+  "attempt": 0,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0142",
+  "attempt": 0,
+  "reason": "npn_near_active",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0142",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0142",
+  "attempt": 2,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0145",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0147",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0148",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0149",
+  "attempt": 0,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0149",
+  "attempt": 1,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0150",
+  "attempt": 0,
+  "reason": "npn_active_region",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0150",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0154",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0154",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0156",
+  "attempt": 0,
+  "reason": "led_near_threshold",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0157",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0157",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0158",
+  "attempt": 0,
+  "reason": "all_switches_open_cap",
+  "diffs": []
+ },
+ {
+  "circuit_id": "c0159",
+  "attempt": 1,
+  "reason": "all_switches_open_cap",
   "diffs": []
  }
 ]
