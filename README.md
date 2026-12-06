@@ -2,98 +2,101 @@
 
 **Before you build a circuit an AI reviewed, CircuitSight tells you whether that AI can actually read the schematic.**
 
-CircuitSight is a seeded factory of schematic questions with proven answers. It draws realistic electronic schematics (clean, KiCad-like, hand-drawn, scanned, with or without net labels), asks engineering questions about them, and proves every reference answer with two independent circuit solvers. It then measures where multimodal models fail: reading the drawing (perception), computing from it (reasoning), or reviewing it for design faults (design review).
+CircuitSight is a seeded factory of schematic questions with proven answers. It draws electronics schematics, from a two-resistor loop to a 30-part board with transistors, an op-amp, a 7805 regulator and an ESP32, in four styles (clean, KiCad-like, hand-drawn, scanned). It asks engineering questions about them and proves every reference answer with two independent circuit solvers (ngspice as a third). Then it measures where multimodal models fail: **reading** the drawing (perception), **computing** from it (reasoning), or **reviewing** it for design faults.
 
 Innodata AI Hackathon, Track 2: Visual Problem & Model Evaluation.
 
-![sample](tasks/c0075-L0-D1/image.png)
+![An L5 board: 7805, transistor LED switches, ESP32 GPIO divider, test points across crossing wires](validation/samples/c0014-L0-D5.png)
 
-Task `c0075-L0-D1` (KiCad-like style, net labels, L4): *"Every LED needs its own current-limiting resistor ... Which LEDs have no such resistor?"* → `D1`. D2 has R4 in its own branch. D1's branch holds only SW1, and R1-R3 are shared with D2, so they do not limit D1 alone. The same drawing also hides a design fault for question D4: SW3 is closed across the whole load, which shorts the battery (VCC to GND). The answer is proven by the wiring graph, the structure tree, and a solve with switches as 1 mΩ parts (9,000 A). R5 is a dangling distractor. Every fact needed is only in the picture.
+*An L5 board (KiCad-like style). "The ESP32 GPIO pin tolerates at most 3.3 V. With the switches exactly as drawn, does the voltage at that pin exceed 3.3 V?" To answer it the model has to find the divider that feeds the pin, notice that it hangs off the regulator's +5V rail rather than the 9 V battery, and read two resistor values. The signal wire crosses other columns without a junction dot, which means "not connected".*
 
 ## Why it matters
-AI tutors grade electronics homework and engineers paste schematics into chatbots for review. A misread value, a reversed LED or a missed open switch means burned parts, dead boards, and students learning the wrong thing. Schematics are dense line drawings where topology, tiny labels (`4k7`) and near-identical symbols (LED vs diode, open vs closed switch) decide the answer.
+AI tutors grade electronics homework, and engineers paste schematics into chatbots for review. A misread value, a reversed LED, a crossing read as a junction or a missed open switch means burned parts, a fried microcontroller pin and students learning the wrong thing. Schematics are dense line drawings where topology, tiny labels (`4k7`) and near-identical symbols decide the answer.
 
 ## What's in a task
-Each `tasks/<task_id>/` holds `image.png` and `task.json`. The JSON has the question, the reference answer and its tolerance, the full netlist, the layout and style, the solver evidence and the visibility evidence. That is everything needed to re-check the answer offline (schema: [`task_schema.json`](task_schema.json)).
+Each `tasks/<task_id>/` holds `image.png` and `task.json`. The JSON has the question (which states every assumption), the reference answer and its tolerance, the full netlist, the layout and style, the solver evidence and the label-visibility evidence: everything needed to re-check the answer offline. The schema is [`task_schema.json`](task_schema.json).
 
-- **11 skills in 3 families:** perception (component count, value reading, series/parallel topology), reasoning (equivalent resistance, current/voltage, LED on/off logic, reversed-LED fault), design review (LED without its own resistor, LED over 20 mA, resistor over 0.25 W, short across the battery)
-- **4 difficulty tiers:** 2-3 → 9-12 parts, plus a dangling distractor at L4
-- **Layout twins:** the same circuit redrawn; the answer must not change
-- **Minimal pairs:** one switch, value or LED changed (or a resistor added); the answer or the design verdict must change
-- **Drawing styles:** clean, KiCad-like (R1/SW1/BT1 + value), hand-drawn, scanned; net labels (VCC / GND / N1) in L3-L4
-- **Official set:** seed 42, 140 circuits → **524 tasks** (129 design review), 232 unique images, 67 twin groups, 40 minimal pairs
+- **15 skills in 3 categories:**
+  - **Perception:** count parts, read a value, series/parallel, and **connectivity across crossing wires** (are test points TP1 and TP2 on the same net? a dot means a junction, no dot means no connection).
+  - **Reasoning:** equivalent resistance, a current, which LEDs are lit, reversed LEDs, the **output voltage** of an op-amp or regulator, whether a **transistor switch** lights its LED.
+  - **Design review:** an LED without its own resistor, an LED over 20 mA, a resistor over 0.25 W, a short across the battery, an **ESP32 GPIO pin above 3.3 V**.
+- **5 tiers:** L1 2-3 parts → L4 9-12 parts → **L5 20-30-part boards** with rails drawn as net labels (9V / 12V / +5V / GND), crossings and mixed passive and active parts. Every tier appears in every drawing style.
+- **Layout twins:** the same circuit redrawn (mirrored, columns permuted). The answer must not change.
+- **Minimal pairs:** one switch, one value, one LED or **one junction dot** changed. The answer must change.
+- **Official set:** seed 42, 160 circuits → **636 tasks** (233 perception, 241 reasoning, 162 design review), 278 distinct drawings, 90 twin groups, 58 minimal pairs (13 of them one-dot pairs). L3-L5 make up 63 % of tasks; 55 % of design-review answers are "no fault".
 
-## Quick start (Docker, 3 commands)
+## Quick start (Docker)
 
 ```bash
 docker build -t circuitsight .
-docker run --rm circuitsight                                         # make demo: no API keys needed
-docker run --rm --env-file .env circuitsight make all                # full run with your keys
+docker run --rm circuitsight                                   # make demo: no API keys, no network needed
+docker run --rm -p 8000:8000 circuitsight make app             # web app on http://localhost:8000
+docker run --rm --env-file .env circuitsight make all          # full run with your own (free-tier) keys
 ```
 
-`make demo` regenerates every task from the seed, checks the regeneration is byte-identical, runs all validation and mutation tests, and rebuilds the report from **cached** model answers. It works with no API keys.
+`make demo` regenerates every task from the seed and checks that the regeneration is byte-identical. It runs all validation and mutation tests, then rebuilds the report and the web app from the **cached** model answers in `results/cache/`. It needs no API keys.
 
 ## Without Docker (Windows / macOS / Linux)
 
 ```bash
-python -m venv .venv && .venv/Scripts/activate      # Linux/macOS: source .venv/bin/activate
+python -m venv .venv && .venv/Scripts/activate        # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-python -m circuitsight generate --n 140 --seed 42   # tasks/
-python -m circuitsight validate --solver-study 500  # validation/validation_report.md
-python -m circuitsight mutate                       # validation/mutation_report.md
-python -m circuitsight models --write              # verify model ids + image input (needs keys in .env)
-python -m circuitsight evaluate --models all        # throttled, cached, resumable
-python -m circuitsight evaluate --models all --text-only   # leak check on a seeded 100-task sample
-python -m circuitsight report                       # results/ + docs/FINDINGS_NUMBERS.md
-python -m pytest -q tests                           # 145 unit tests
-python -m circuitsight viewer                       # viewer.html: browse every task + model answer offline
+python -m circuitsight generate --n 160 --seed 42     # tasks/
+python -m circuitsight validate --solver-study 500    # validation/validation_report.md
+python -m circuitsight mutate                         # validation/mutation_report.md
+python -m circuitsight models check                   # probe every model with a key -> results/models_check.json
+python -m circuitsight evaluate --models all          # throttled, cached, resumable; quota-limited models use samples
+python -m circuitsight evaluate --models all --netlist    # text-vs-image control (150 tasks as a text netlist)
+python -m circuitsight evaluate --models all --text-only  # no-image leak check (100 tasks)
+python -m circuitsight report                         # results/ + docs/FINDINGS_NUMBERS.md
+python -m circuitsight site                           # web app -> site/index.html (open in a browser)
+python -m pytest -q tests                             # unit tests
 ```
 
-Quick smoke run: `python -m circuitsight evaluate --limit 30` evaluates only the first ~30 tasks (whole circuits, so twin and pair groups stay complete).
+Keys go in `.env`, which is gitignored; [`.env.example`](.env.example) lists the variable names. A model whose key is missing is skipped and logged.
+
+## The web app
+`python -m circuitsight site` (or `make app`) builds a static multi-page site that works offline. It has these pages: **Home**, **Generate** (one example per tier × style), **Explore** (filter every task), **Task detail** (image, question, verified answer, every model's reply, related twins and pairs), **Results** (every number with n and a 95 % CI), **Failure gallery** (wrong answers tagged by error type), **Human mode** (answer the seeded 40-task set yourself; the download goes to `results/human/`) and **Method**. Screenshots are in [`docs/screenshots/`](docs/screenshots/). A lighter single-file browser is in [`tools/viewer.html`](tools/viewer.html).
 
 ## Validation evidence (official set, seed 42)
 
 | Check | Result |
 |---|---|
-| Solver A (numpy MNA) vs Solver B (sympy exact) on every solvable accepted circuit | 130/130 agree, drop rate 0 % |
-| Shorted-source circuits (no DC solution): short proven by graph + tree + 1 mΩ solve | 13/13 |
-| Solver agreement study on 500 fresh random circuits | 450/450 solvable agree; 50/50 shorted confirmed |
-| Solver C (ngspice 44.2, in Docker) vs Solver A | 203/203 benchmark netlists; 450/450 random circuits |
-| Textbook circuits, both solvers / design rules | 13/13 circuits / 18 rule cases |
-| Label-visibility evidence gate (incl. every net label paired) | 140/140 circuits; 232/232 images on re-render |
-| Stored answers re-derived offline two independent ways | 524/524 |
-| Images re-rendered from the netlist, byte-identical | 232/232 (Windows and Linux/Docker) |
-| Regenerate from seed → same SHA-256 manifest | identical (1049 files, digest `625033125c13af59`) on Windows **and** in Docker |
-| `make demo` in Docker, clean state, `--network none`, no API keys | all checks pass, all mutations caught, report rebuilt from cache |
-| Layout twins keep the answer / minimal pairs change it | 67/67 and 40/40 |
-| **Mutation tests:** corrupted answers caught | 1627/1627 |
-| **Mutation tests:** altered images caught (incl. erased net labels) | 224/224 |
-| **Mutation tests:** injected solver bugs caught (when they change a result) | 349/349 |
-| **Mutation tests:** bugs injected into design rules D1-D4 caught | 74/74 |
-| **Mutation tests:** tampered task files caught | 1048/1048 |
-| Text-only leak check (prior guesser vs chance) | 32.1 % vs 15.5 % overall (D questions are balanced near 50 % "no fault" by design); no template judged leaky |
+| Solver A (numpy MNA) vs Solver B (sympy exact) on every accepted solvable circuit | 241/241 agree, drop rate 0 % |
+| Solver agreement study, 500 fresh random circuits incl. transistor / op-amp / 7805 blocks | 432/432 solvable agree; 37/37 shorted sources confirmed |
+| Solver C (ngspice 44.2, in Docker) vs Solver A | 227/227 benchmark netlists; 432/432 random circuits (135 with active parts) |
+| Same checks inside Docker (Linux) on the Windows-built tasks | all pass; regeneration digest identical on both platforms (`validation/docker_run.log`) |
+| Stored answers re-derived offline two independent ways | 636/636 |
+| Schema-valid tasks / image hashes | 636/636 / 636/636 |
+| Images re-rendered from the netlist, byte-identical; every label visible, net labels paired | 278/278; 278/278 |
+| Layout twins keep the answer / minimal pairs change it | 90/90 and 58/58 |
+| Regenerate from seed → same SHA-256 manifest | identical (1273 files, digest `cc4ae120f3766092`) |
+| **Mutation tests:** corrupted answers caught / correct answers accepted | 1702/1702 / 1459/1459 |
+| **Mutation tests:** altered images caught (erased / swapped / wrong labels, flipped switch, reversed LED, net labels → wires) | 250/250 |
+| **Mutation tests:** injected solver bugs caught (when they change a result) | 499/499 |
+| **Mutation tests:** bugs injected into the design rules D1-D5 caught | 129/129 |
+| **Mutation tests:** tampered task files caught | 1272/1272 |
 
-Details: [`validation/`](validation/) and [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) (every manual fix).
+Details are in [`validation/`](validation/) and [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md), which records every manual fix.
 
 ## Model results
-> **Zero-cost plan:** Gemini 3.8 Flash (Google free tier) and Qwen 3.8 27B (Groq free tier). Paid providers are optional. Requests are throttled to the free limits, and a run stopped by a daily quota resumes from the cache.
->
-> **Verified free-tier limits (5 Dec 2026):** Gemini 3.8 Flash allows **20 requests/day**; Groq's Qwen 3.8 27B allows **200,000 tokens/day** (about 60-90 image questions). Neither can cover all 524 tasks in a day, so both run on a seeded **stratified sample** (15 tasks per skill, 165 tasks) and are reported as samples with confidence intervals.
->
-> **Status:** partial. Final numbers are in [`docs/FINDINGS.md`](docs/FINDINGS.md) and [`docs/FINDINGS_NUMBERS.md`](docs/FINDINGS_NUMBERS.md) once the sample is complete. `results/cache/` is committed, so `make demo` rebuilds the report offline with no keys. Browse every task and model answer in `viewer.html` (`python -m circuitsight viewer`).
+All models run on free tiers (**cost: ₹0**); the plan and its limits are in [`models.json`](models.json) and [`docs/TECHNICAL.md`](docs/TECHNICAL.md#6-evaluation-design). Findings, each with a number, a CI, n and an example image: [`docs/FINDINGS.md`](docs/FINDINGS.md). Every table: [`docs/FINDINGS_NUMBERS.md`](docs/FINDINGS_NUMBERS.md). Every answer: `results/per_task.csv` and the web app.
 
 ## Repo map
 ```
-circuitsight/      netlist.py render.py layouts.py solver_mna.py solver_sympy.py solver_spice.py
-                   questions.py checker.py evidence.py factory.py validate.py mutate.py
-                   providers.py evaluate.py report.py viewer.py
-tasks/             generated benchmark (image.png + task.json per task, manifest.json)
-validation/        generation, validation, mutation and solver-agreement reports, samples/
-results/           raw model answers, cache/, summary.json, per_task.csv, figures/, error_gallery.md
-docs/              TECHNICAL.md FINDINGS.md FINDINGS_NUMBERS.md BUILD_LOG.md VIDEO_SCRIPT.md DECK_CONTENT.md
-tests/             145 pytest tests
-models.json        evaluated models (ids overridable by env var)
+circuitsight/      netlist.py modules.py render.py layouts.py           circuit specs and drawing
+                   solver_mna.py solver_sympy.py solver_spice.py        three solvers
+                   questions.py design.py checker.py evidence.py        questions, rules, grading, evidence
+                   factory.py validate.py validate_solvers.py mutate.py generation and validation
+                   providers.py evaluate.py models_probe.py report.py   evaluation and report
+                   human.py site.py site_assets/ viewer.py              human baseline, web app
+tasks/             generated benchmark (image.png + task.json per task, manifest)
+validation/        generation, validation, mutation, solver-agreement reports, samples/, docker_run.log
+results/           raw answers, cache/, summary.json, per_task.csv, figures/, models_check.json, human/
+docs/              TECHNICAL FINDINGS FINDINGS_NUMBERS BUILD_LOG DECK_CONTENT VIDEO_SCRIPT, screenshots/
+tests/             pytest suite
+tools/viewer.html  single-file offline task browser
 ```
 
 ## Declared tools and models
-schemdraw (MIT), matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytesseract/tesseract, ngspice (BSD), pytest. Models: Gemini 3.8 Flash (free tier) and Qwen 3.8 27B via Groq (free tier); optional GPT, Claude, Qwen3-VL via OpenRouter (see [`models.json`](models.json)). Built with the Claude Code coding agent. Full list with licences: [`docs/TECHNICAL.md`](docs/TECHNICAL.md#7-reused-components-and-tools-all-declared).
+schemdraw (MIT), matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytesseract/tesseract, ngspice (BSD), pytest. The models evaluated (all free tier) and the full list with licences are in [`docs/TECHNICAL.md`](docs/TECHNICAL.md#7-reused-components-and-tools-all-declared). The repo was built with the Claude Code coding agent.

@@ -30,6 +30,34 @@
       "quota": "20 requests/day on the free tier (resets midnight Pacific)"
     },
     {
+      "name": "gemini-flash-lite",
+      "provider": "gemini",
+      "id": "gemini-3.5-flash-lite",
+      "id_env": "CS_GEMINI_LITE_MODEL",
+      "key_env": "GEMINI_API_KEY",
+      "rpm": 10,
+      "free_tier": true,
+      "enabled": true,
+      "sample": 0,
+      "netlist": true,
+      "verified": "2026-12-06: listed for the key; answered the probe image correctly (2.7 s)",
+      "quota": "separate per-model free quota from gemini-3.8-flash"
+    },
+    {
+      "name": "gemma-4-31b",
+      "provider": "gemini",
+      "id": "gemma-4-31b-it",
+      "id_env": "CS_GEMMA_MODEL",
+      "key_env": "GEMINI_API_KEY",
+      "rpm": 4,
+      "free_tier": true,
+      "enabled": true,
+      "sample": 150,
+      "netlist": true,
+      "verified": "2026-12-06: open-weights Gemma 4 31B via the Gemini API; answered the probe image (about 50 s per answer)",
+      "quota": "separate per-model free quota; slow (writes out its reasoning), so the 150-task sample"
+    },
+    {
       "name": "groq-llama-4-scout",
       "provider": "groq",
       "id": "meta-llama/llama-4-scout-17b-16e-instruct",

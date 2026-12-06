@@ -7,10 +7,13 @@
  "shorted": 37,
  "shorted_confirmed": 37,
  "agreement_rate": 1.0,
- "seconds": 23.2,
+ "seconds": 26.7,
  "module_circuits": 135,
  "module_rejected_by_guard": 31,
- "ngspice": "not installed",
+ "ngspice": {
+  "checked": 432,
+  "agree": 432
+ },
  "by_family": {
   "board": {
    "n": 25,
