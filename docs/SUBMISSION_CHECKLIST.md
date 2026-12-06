@@ -5,7 +5,7 @@
 ## Phase 1 - harder benchmark
 - ✅ 636 tasks from seed 42 (160 circuits): 15 skills, 5 tiers (L5 = 20-30-part boards), 4 styles in every tier, transistor / op-amp / 7805 / ESP32 blocks, crossings without dots, net labels.
 - ✅ Balance: L3-L5 = 63 % of tasks; all-switches-open capped (8.5 %); 55 % of design-review answers "no fault"; 90 twin groups, 58 minimal pairs (13 one-dot pairs).
-- ✅ Validation: 636/636 answers re-derived two ways, 241/241 A = B, 432/432 in the solver study, byte-identical regeneration (digest `cc4ae120f3766092`), 20 inspected samples.
+- ✅ Validation: 636/636 answers re-derived two ways, 241/241 A = B, 432/432 in the solver study, byte-identical regeneration (digest `61f45bfc3c43b4d3`), 20 inspected samples.
 
 ## Phase 2 - evaluation design
 - ✅ Text-vs-image control (`--netlist`, 150 tasks, paired gap with CIs).
@@ -37,7 +37,7 @@
 - ✅ README, TECHNICAL (incl. Limitations), FINDINGS, BUILD_LOG (every manual fix and decision); no "first / only" claims; cost ₹0.
 
 ## Phase 7 - Docker
-- ✅ `validate` inside Docker (`--network none`): all checks pass, same digest as Windows, **ngspice 227/227 and 432/432** (`validation/docker_run.log`); pytest in Docker 172 passed.
+- ✅ `validate` inside Docker (`--network none`): all checks pass, same digest as Windows, **ngspice 227/227 and 432/432** (`validation/docker_run.log`); pytest in Docker 183 passed.
 - ✅ `make demo` inside Docker with `--network none` and no keys: regenerates the benchmark (same digest), validates (ngspice 227/227), runs every mutation test, rebuilds the report and the web app from cached answers with the same numbers (`validation/docker_demo.log`).
 - ⚠️ `make all` (live API calls) needs keys in `.env`; it is the same pipeline as `make demo` without `--offline`.
 
@@ -47,7 +47,7 @@
 
 ## Still for the team before 11:55 PM IST
 1. Optional: answer the 40 Human-mode tasks (`make app`, Human mode), save the download in `results/human/`, run `python -m circuitsight report && python -m circuitsight site`, commit.
-2. Create the public GitHub repo and push (commands below), then check the README renders.
+2. ✅ Pushed to the public repo https://github.com/yeshwanthshaji2006-arch/CircuitSight (master).
 3. Record the video and fill in the deck from `docs/DECK_CONTENT.md`.
 4. After the hackathon: **rotate every API key** that was pasted into chat (Gemini, Groq, Mistral, GitHub token).
 

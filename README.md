@@ -70,7 +70,7 @@ Keys go in `.env`, which is gitignored; [`.env.example`](.env.example) lists the
 | Schema-valid tasks / image hashes | 636/636 / 636/636 |
 | Images re-rendered from the netlist, byte-identical; every label visible, net labels paired | 278/278; 278/278 |
 | Layout twins keep the answer / minimal pairs change it | 90/90 and 58/58 |
-| Regenerate from seed → same SHA-256 manifest | identical (1273 files, digest `cc4ae120f3766092`) |
+| Regenerate from seed → same SHA-256 manifest | identical (1273 files, digest `61f45bfc3c43b4d3`) |
 | **Mutation tests:** corrupted answers caught / correct answers accepted | 1875/1875 / 1459/1459 |
 | **Mutation tests:** altered images caught (erased / swapped / wrong labels, flipped switch, reversed LED, net labels → wires) | 250/250 |
 | **Mutation tests:** injected solver bugs caught (when they change a result) | 499/499 |
