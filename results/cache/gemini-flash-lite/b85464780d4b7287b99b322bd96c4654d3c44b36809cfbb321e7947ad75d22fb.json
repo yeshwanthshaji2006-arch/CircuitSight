@@ -1,0 +1,10 @@
+{
+ "raw": "Looking at the schematic, the label above resistor R2 is \"R2\" with a value of \"100R\", indicating a resistance of 100 ohms.\n\n100",
+ "error": null,
+ "latency_s": 2.2,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0131-L1-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

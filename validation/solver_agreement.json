@@ -7,7 +7,7 @@
  "shorted": 37,
  "shorted_confirmed": 37,
  "agreement_rate": 1.0,
- "seconds": 26.7,
+ "seconds": 31.3,
  "module_circuits": 135,
  "module_rejected_by_guard": 31,
  "ngspice": {

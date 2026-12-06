@@ -109,7 +109,13 @@ def render_key(task):
 
     PNG bytes are identical on one platform, but anti-aliasing can differ by a few pixels between
     OS builds of matplotlib/FreeType; keying on the render inputs keeps cached answers valid in Docker."""
-    return hashlib.sha256(json.dumps([task["spec"], task["layout"], task["style"]], sort_keys=True).encode()).hexdigest()
+    parts = [task["spec"], task["layout"], task["style"]]
+    # a drawing with a switch also depends on the switch symbol: a new symbol is a new picture, so old answers
+    # must not be reused for it (drawings without a switch keep their cached answers)
+    if any(c.get("kind") == "SW" for c in task["spec"].get("components", {}).values()):
+        from .render import SWITCH_SYMBOL_VERSION
+        parts.append({"switch_symbol": SWITCH_SYMBOL_VERSION})
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
 
 
 def cache_key(model_id, prompt_version, task, text_only, mode=None):

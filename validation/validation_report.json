@@ -17,7 +17,7 @@
  "pair_bad": [],
  "determinism": {
   "identical": true,
-  "digest": "cc4ae120f376609251a2593ecf31e49af6d57a3e6b906087170f81a539983c97",
+  "digest": "61f45bfc3c43b4d3562b8a1c3f2c0095ec8146f4beb29ec54ad5da72f42038c0",
   "files": 1273,
   "differing_files": []
  },
@@ -35,7 +35,7 @@
   "shorted": 37,
   "shorted_confirmed": 37,
   "agreement_rate": 1.0,
-  "seconds": 26.7,
+  "seconds": 31.3,
   "module_circuits": 135,
   "module_rejected_by_guard": 31,
   "ngspice": {
@@ -89,6 +89,6 @@
    }
   }
  },
- "seconds": 663.7,
+ "seconds": 753.2,
  "all_passed": true
 }

@@ -197,6 +197,47 @@ def answer_meta(key):
     return {"answer_type": "labelset", "unit": None, "tolerance": None}
 
 
+def short_question(key):
+    """One plain-English line for people browsing the benchmark (web app cards). The model never sees it:
+    it always gets the full question_text, with every assumption and the answer format."""
+    s = key["skill"]
+    if s == "P1":
+        return {"R": "How many resistors are drawn?", "LED": "How many LEDs are there?",
+                "SW": "How many switches are there?", "SW_CLOSED": "How many switches are closed?"}[key["kind"]]
+    if s == "P2":
+        return f"What is the value of {key['target']}?"
+    if s == "P3":
+        return f"Are {key['a']} and {key['b']} in series or in parallel?"
+    if s == "P4":
+        return "Are test points TP1 and TP2 connected?"
+    if s == "R5":
+        return {"OUT": "What is the voltage at OUT?", "GPIO": "What voltage reaches the ESP32 pin?",
+                "+5V": "What voltage is on the +5V rail?"}[key["node"]]
+    if s == "R6":
+        return f"Is LED {key['target']} on?"
+    if s == "D5":
+        return "Does the ESP32 pin exceed 3.3 V?"
+    if s == "R1":
+        return "What total resistance does the battery see?"
+    if s == "R2":
+        if key["quantity"] == "current":
+            return f"How much current flows through {key['target']}?"
+        return f"What voltage is across {key['target']}?"
+    if s == "R3":
+        return "Which LEDs are lit?"
+    if s == "R4":
+        return "Which LEDs are wired backwards?"
+    if s == "D1":
+        return "Which LEDs have no current-limiting resistor of their own?"
+    if s == "D2":
+        return f"Which LEDs carry more than {C.LED_MAX_MA:g} mA?"
+    if s == "D3":
+        return f"Which resistors dissipate more than {C.R_MAX_W:g} W?"
+    if s == "D4":
+        return "Is the battery short-circuited?"
+    raise ValueError(s)
+
+
 def question_text(key, spec):
     s = key["skill"]
     if s == "P1":

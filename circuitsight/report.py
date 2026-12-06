@@ -193,6 +193,43 @@ def load_rows(results_dir):
     return rows
 
 
+def switch_symbol_comparison(all_rows, tmap, results_dir):
+    """Same model, same switch questions, two drawings: the first switch symbol (v1, answers kept in
+    results/switch_symbol_v1/) vs the symbol that passed the switch legibility audit (v2, results/raw/).
+    Only tasks answered on both drawings are compared (paired)."""
+    old_dir = os.path.join(results_dir, "switch_symbol_v1")
+    if not os.path.isdir(old_dir):
+        return {}
+    old_rows = defaultdict(list)
+    for fn in sorted(os.listdir(old_dir)):
+        if fn.endswith(".jsonl"):
+            with open(os.path.join(old_dir, fn), encoding="utf-8") as f:
+                old_rows[fn[:-6]] = [json.loads(line) for line in f]
+    old_rows = regrade(old_rows, tmap)
+    out = {}
+    for m, rows in old_rows.items():
+        old = {r["task_id"]: r for r in rows if r.get("raw") is not None}
+        new = {r["task_id"]: r for r in all_rows.get(m, []) if r.get("raw") is not None}
+        ids = sorted(i for i in old.keys() & new.keys()
+                     if i in tmap and any(c.get("kind") == "SW" for c in tmap[i]["spec"]["components"].values()))
+        if not ids:
+            continue
+        pairs = [(1 if new[i]["correct"] else 0, 1 if old[i]["correct"] else 0) for i in ids]
+        tag_old = sum(error_tag(tmap[i], old[i]) == "ignored_switch" for i in ids)
+        tag_new = sum(error_tag(tmap[i], new[i]) == "ignored_switch" for i in ids)
+        out[m] = {"paired_tasks": len(ids),
+                  "old_symbol": round(sum(p[1] for p in pairs) / len(pairs), 4),
+                  "new_symbol": round(sum(p[0] for p in pairs) / len(pairs), 4),
+                  "old_ci95": bootstrap_ci([p[1] for p in pairs]), "new_ci95": bootstrap_ci([p[0] for p in pairs]),
+                  "gap_new_minus_old": round(sum(p[0] - p[1] for p in pairs) / len(pairs), 4),
+                  "gap_ci95": bootstrap_paired_diff_ci(pairs),
+                  "ignored_switch_old": tag_old, "ignored_switch_new": tag_new,
+                  "ignored_switch_old_rate": round(tag_old / len(ids), 4),
+                  "ignored_switch_new_rate": round(tag_new / len(ids), 4),
+                  "answer_changed": sum(not same_answer(tmap[i], old[i]["parsed"], new[i]["parsed"]) for i in ids)}
+    return out
+
+
 def regrade(all_rows, tmap):
     """Grade every stored answer again with the current checker, so a checker fix applies to every row the
     same way (rows keep the raw text; grading is cheap and deterministic)."""
@@ -810,6 +847,7 @@ def run(tasks_dir="tasks", results_dir="results", docs_dir="docs", log=print):
     summary["leak_pooled"] = leak_pooled(all_rows, tmap)
     summary["coverage"] = coverage_and_common(all_rows, tmap)
     summary["netlist_control"] = netlist_control(all_rows, tmap)
+    summary["switch_symbol_comparison"] = switch_symbol_comparison(all_rows, tmap, results_dir)
     summary["human"] = ({"status": "pending", "note": "no answer files in results/human/ yet"} if not hrows else
                         {"status": "done", "annotators": len({r["model_id"] for r in hrows}), "answers": len(hrows),
                          "tasks": len({r["task_id"] for r in hrows}), **acc_block(hrows, ci=True)})

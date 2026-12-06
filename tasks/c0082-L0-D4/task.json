@@ -21,7 +21,7 @@
  },
  "family": "bridge",
  "image": "image.png",
- "image_sha256": "5af647957bd549f4d11262a23bc1d95cfb13774b9a172c6bf4c3fc13685605db",
+ "image_sha256": "1fc8a0211d1cd1096eaa9bbf79b9dad8279de455acb75f302c9e3a62dc77d71c",
  "image_size": [
   1024,
   431

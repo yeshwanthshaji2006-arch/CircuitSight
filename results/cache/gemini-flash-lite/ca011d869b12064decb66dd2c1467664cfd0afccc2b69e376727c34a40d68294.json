@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R3 and R4 are wired, we trace their connections:\n- Both left terminals of R3 and R4 are connected together to the same common node.\n- Both right terminals of R3 and R4 are also connected together to the same common node.\nSince both ends of R3 are directly connected to the corresponding ends of R4, they share the same two nodes across them.\n\nparallel",
+ "error": null,
+ "latency_s": 2.43,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0122-L0-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

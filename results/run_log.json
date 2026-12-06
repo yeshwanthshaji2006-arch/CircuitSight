@@ -1,5 +1,5 @@
 {
- "time": "2026-12-06 16:30:25",
+ "time": "2026-12-06 19:55:27",
  "tasks": 636,
  "text_only": false,
  "mode": "image",
@@ -26,61 +26,63 @@
   },
   {
    "model": "gemini-flash",
-   "rows": 20,
-   "accuracy": 0.9,
+   "rows": 5,
+   "accuracy": 1.0,
    "file": "results\\raw\\gemini-flash.jsonl",
    "stats": {
-    "api_call": 20
+    "cache_hit": 5,
+    "skipped_no_cache": 15
    },
-   "status": "complete",
+   "status": "partial",
    "stop_reason": null,
    "selection": "seeded stratified sample of 20 tasks",
    "planned": 20,
-   "time": "2026-12-06 13:32:33"
+   "time": "2026-12-06 19:55:27"
   },
   {
    "model": "gemini-flash-lite",
-   "rows": 636,
-   "accuracy": 0.7264,
+   "rows": 332,
+   "accuracy": 0.7982,
    "file": "results\\raw\\gemini-flash-lite.jsonl",
    "stats": {
-    "api_call": 636
+    "cache_hit": 332,
+    "skipped_no_cache": 304
    },
-   "status": "complete",
+   "status": "partial",
    "stop_reason": null,
    "selection": "full benchmark",
    "planned": 636,
-   "time": "2026-12-06 12:46:32"
+   "time": "2026-12-06 19:55:27"
   },
   {
    "model": "gemma-4-31b",
-   "rows": 67,
-   "accuracy": 0.6418,
+   "rows": 45,
+   "accuracy": 0.7333,
    "file": "results\\raw\\gemma-4-31b.jsonl",
    "stats": {
-    "cache_hit": 67,
-    "skipped_no_cache": 83
+    "cache_hit": 45,
+    "skipped_no_cache": 105
    },
    "status": "partial",
    "stop_reason": null,
    "selection": "seeded stratified sample of 150 tasks",
    "planned": 150,
-   "time": "2026-12-06 16:30:25"
+   "time": "2026-12-06 19:55:27"
   },
   {
    "model": "groq-qwen3.8-27b",
-   "rows": 23,
-   "accuracy": 0.5217,
+   "rows": 10,
+   "accuracy": 0.7,
    "file": "results\\raw\\groq-qwen3.8-27b.jsonl",
    "stats": {
-    "cache_hit": 23,
-    "skipped_no_cache": 127
+    "cache_hit": 10,
+    "skipped_no_cache": 140
    },
    "status": "partial",
    "stop_reason": null,
    "selection": "seeded stratified sample of 150 tasks",
    "planned": 150,
-   "time": "2026-12-06 16:30:25"
+   "time": "2026-12-06 19:55:27"
   }
  ]
 }

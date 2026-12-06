@@ -85,7 +85,8 @@ def build(tasks_dir="tasks", results_dir="results", validation_dir="validation",
             "skill_name": Q.SKILLS[t["skill"]][0].replace("_", " "), "cat": t["category"], "tier": t["tier"],
             "family": FAMILY_LABEL.get(t["family"], t["family"]), "style": st, "style_label": STYLE_LABEL.get(st, st),
             "netlabels": bool(t["style"].get("netlabels")), "variant": VARIANT_LABEL.get(t["variant"], t["variant"]),
-            "v": t["variant"], "q": main, "boiler": boiler, "fmt": fmt, "full": t["question"],
+            "v": t["variant"], "s": Q.short_question(t["question_key"]), "q": main, "boiler": boiler, "fmt": fmt,
+            "full": t["question"],
             "a": t["answer_display"], "unit": t.get("unit") or "", "img": f"img/{sha}.png",
             "parts": sum(1 for e in t["netlist"] if e["kind"] != "V"),
             "twin": t.get("twin_group"), "pair": t.get("minimal_pair_group"), "role": t.get("minimal_pair_role"),
@@ -98,6 +99,15 @@ def build(tasks_dir="tasks", results_dir="results", validation_dir="validation",
     for p in sorted(glob.glob(os.path.join(results_dir, "figures", "*.png"))):
         shutil.copyfile(p, os.path.join(out, "fig", os.path.basename(p)))
     figs = sorted(os.path.basename(p) for p in glob.glob(os.path.join(out, "fig", "*.png")))
+    # switch legibility audit (tools/switch_audit.py): its verdict and images go on the Method page
+    audit = _read_json(os.path.join(validation_dir, "switch_audit", "audit.json"))
+    if audit:
+        os.makedirs(os.path.join(out, "audit"))
+        for p in sorted(glob.glob(os.path.join(validation_dir, "switch_audit", "*.png"))):
+            shutil.copyfile(p, os.path.join(out, "audit", os.path.basename(p)))
+        audit = {k: audit.get(k) for k in ("pass", "renderings", "open_gap_px_min", "open_gap_px_max", "rule",
+                                            "context_examples", "before")}
+        audit["images"] = sorted(os.path.basename(p) for p in glob.glob(os.path.join(out, "audit", "*.png")))
     data = {
         "tasks": out_tasks,
         "skills": {k: {"name": v[0].replace("_", " "), "cat": v[1]} for k, v in Q.SKILLS.items()},
@@ -109,6 +119,7 @@ def build(tasks_dir="tasks", results_dir="results", validation_dir="validation",
         "solver": _read_json(os.path.join(validation_dir, "solver_agreement.json")),
         "human_set": [t["task_id"] for t in human_set(tasks)],
         "figures": figs,
+        "switch_audit": audit,
         "models_check": _read_json(os.path.join(results_dir, "models_check.json")),
     }
     with open(os.path.join(out, "data.js"), "w", encoding="utf-8", newline="\n") as f:
@@ -140,7 +151,7 @@ def _slim_summary(s):
             "error_taxonomy")
     return {"tasks": s.get("tasks"), "models": {k: {x: v.get(x) for x in keep} for k, v in s.get("models", {}).items()},
             "netlist_control": s.get("netlist_control"), "human": s.get("human"), "coverage": s.get("coverage"),
-            "leak_pooled": s.get("leak_pooled")}
+            "leak_pooled": s.get("leak_pooled"), "switch_symbol_comparison": s.get("switch_symbol_comparison")}
 
 
 def main(argv=None):

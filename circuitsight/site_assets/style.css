@@ -136,3 +136,31 @@ tr:last-child td { border-bottom: 0; }
 .kv dt { color: var(--muted); }
 .kv dd { margin: 0; }
 .pager { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 18px 0; }
+
+/* Explore / gallery: big thumbnails, at least two per row on a desktop */
+.tiles.big { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 18px; }
+@media (max-width: 960px) { .tiles.big { grid-template-columns: 1fr; } }
+.tiles.big .tile .thumb { aspect-ratio: 16 / 9; padding: 4px; }
+.tile .thumb { position: relative; }
+.zoom { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .94); color: var(--ink2); font-size: 18px; line-height: 1; cursor: zoom-in;
+  box-shadow: var(--shadow); opacity: .85; }
+.zoom:hover, .zoom:focus-visible { opacity: 1; color: var(--accent); border-color: var(--accent); outline: none; }
+.chip-bad { background: var(--bad-soft); color: var(--bad); }
+.chip-good { background: var(--good-soft); color: var(--good); }
+
+/* click-to-zoom overlay */
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center;
+  justify-content: center; background: rgba(16, 24, 40, .82); padding: 48px 20px 20px; }
+.lightbox.on { display: flex; }
+.lb-scroll { max-width: 100%; max-height: calc(100vh - 110px); overflow: auto; background: #fff; border-radius: 8px; }
+.lb-scroll img { display: block; max-width: calc(100vw - 40px); max-height: calc(100vh - 110px); cursor: zoom-in; }
+.lb-scroll img.full { max-width: none; max-height: none; cursor: zoom-out; }
+.lb-close { position: absolute; top: 10px; right: 16px; width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.lb-hint { color: #e6edf3; font-size: 13px; margin-top: 10px; }
+
+/* Results headline cards */
+.headline { margin: 8px 0 18px; }
+.hcard .big { font-size: 40px; font-weight: 700; line-height: 1.1; margin: 6px 0 4px; letter-spacing: -.01em; }
+.hcard p { margin: 10px 0 0; }

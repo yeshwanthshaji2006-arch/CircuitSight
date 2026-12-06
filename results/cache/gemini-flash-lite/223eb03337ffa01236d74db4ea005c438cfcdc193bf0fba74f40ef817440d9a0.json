@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than 0.25 W, we calculate the power $P = \\frac{V^2}{R}$ or $I^2R$ for each resistor branch:\n\n- **R1 ($820\\,\\Omega$):** Connected to +5V via closed switch S1 and LED D1 (2.0V drop). Voltage across R1 is $5\\text{V} - 2\\text{V} = 3\\text{V}$. Current is $3\\text{V} / 820\\,\\Omega \\approx 3.66\\text{ mA}$. Power $P = (3)^2 / 820 \\approx 0.011\\text{ W}$ (< 0.25 W).\n- **R2 ($470\\,\\Omega$) and R3 ($1\\,\\text{k}\\Omega$):** Connected in series across 12V to ground. Total resistance = $1470\\,\\Omega$. Current $I = 12\\text{V} / 1470\\,\\Omega \\approx 8.16\\text{ mA}$.\n  - $P_{R2} = I^2 R_2 = (0.00816)^2 \\times 470 \\approx 0.031\\text{ W}$ (< 0.25 W).\n  - $P_{R3} = I^2 R_3 = (0.00816)^2 \\times 1000 \\approx 0.067\\text{ W}$ (< 0.25 W).\n- **R4 ($390\\,\\Omega$):** S2 is open (break), so current is 0 A, and power dissipation is 0 W.\n\nAll resistors dissipate well below the 0.25 W rating.\n\nNONE",
+ "error": null,
+ "latency_s": 3.66,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0061-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

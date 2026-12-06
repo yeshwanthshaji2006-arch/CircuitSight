@@ -9,7 +9,7 @@ Random circuits: **500** (seed 42): passive tree circuits L1-L4 (all families) a
 | Disagreements (logged in `solver_disagreements.json`) | 0 |
 | Solver C (ngspice) vs A, conducting parts, 2 % tol | 432/432 agree |
 
-Run time: 26.7 s
+Run time: 31.3 s
 
 ## By family
 

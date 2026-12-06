@@ -1,7 +1,7 @@
 {
  "seed": 42,
  "n_circuits_requested": 160,
- "seconds": 470.2,
+ "seconds": 516.0,
  "tasks": 636,
  "by_skill": {
   "D1": 20,

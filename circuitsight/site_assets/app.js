@@ -102,11 +102,21 @@
     });
     return out;
   }
+  function zoomBtn(src) {
+    return '<button type="button" class="zoom" data-zoom="' + esc(src) + '" title="Zoom" aria-label="Zoom the schematic">&#x2922;</button>';
+  }
+  function wrongCount(t) { return t.answers.filter(function (a) { return !a.ok; }).length; }
+  function hardness(t) {
+    var n = t.answers.length, w = t.answers.filter(function (a) { return !a.ok; }).length;
+    return n ? w / n : -1;
+  }
   function tile(t) {
+    var n = t.answers.length, w = t.answers.filter(function (a) { return !a.ok; }).length;
     return '<a class="tile" href="#/task/' + encodeURIComponent(t.id) + '"><div class="thumb"><img loading="lazy" src="' +
-      t.img + '" alt="schematic"></div><div class="body"><div class="row" style="gap:6px">' + catChip(t.cat) +
-      '<span class="chip">' + esc(t.tier) + '</span><span class="chip">' + esc(t.style_label) + "</span></div>" +
-      '<p class="q">' + esc(t.q) + "</p></div></a>";
+      t.img + '" alt="schematic">' + zoomBtn(t.img) + '</div><div class="body"><div class="row" style="gap:6px">' + catChip(t.cat) +
+      '<span class="chip">' + esc(t.tier) + '</span><span class="chip">' + esc(t.style_label) + "</span>" +
+      (n ? '<span class="chip ' + (w ? "chip-bad" : "chip-good") + '">' + w + "/" + n + " models wrong</span>" : "") + "</div>" +
+      '<p class="q">' + esc(t.s || t.q) + "</p></div></a>";
   }
 
   // ---------------------------------------------------------------- Generate
@@ -144,7 +154,22 @@
   }
 
   // ---------------------------------------------------------------- Explore
-  var EX = {cat: "", skill: "", tier: "", style: "", q: "", wrong: "", page: 0};
+  var EX = {cat: "", skill: "", tier: "", style: "", q: "", wrong: "", sort: "hard", page: 0};
+  var TIER_N = {L1: 1, L2: 2, L3: 3, L4: 4, L5: 5};
+  var SORTS = [["hard", "Hardest first"], ["easy", "Easiest first"], ["id", "Task id"]];
+  function sortTasks(list) {
+    var f = list.slice();
+    if (EX.sort === "id") return f;
+    var sign = EX.sort === "easy" ? -1 : 1;
+    // hardest = most model answers wrong; unanswered tasks go last; ties: bigger tier, then more parts
+    return f.sort(function (a, b) {
+      var ha = hardness(a), hb = hardness(b);
+      if ((ha < 0) !== (hb < 0)) return ha < 0 ? 1 : -1;
+      return sign * (hb - ha) || sign * (wrongCount(b) - wrongCount(a)) || sign * (TIER_N[b.tier] - TIER_N[a.tier]) ||
+        sign * (b.parts - a.parts) ||
+        (a.id < b.id ? -1 : 1);
+    });
+  }
   function explore() {
     var skills = Object.keys(CS.skills);
     function sel(key, label, opts) {
@@ -156,8 +181,9 @@
       return (!EX.cat || t.cat === EX.cat) && (!EX.skill || t.skill === EX.skill) && (!EX.tier || t.tier === EX.tier) &&
         (!EX.style || t.style === EX.style) &&
         (!EX.wrong || t.answers.some(function (a) { return !a.ok; })) &&
-        (!EX.q || (t.q + " " + t.family + " " + t.a).toLowerCase().indexOf(EX.q.toLowerCase()) >= 0);
+        (!EX.q || (t.s + " " + t.q + " " + t.family + " " + t.a).toLowerCase().indexOf(EX.q.toLowerCase()) >= 0);
     });
+    f = sortTasks(f);
     var per = 48, pages = Math.max(1, Math.ceil(f.length / per));
     EX.page = Math.min(EX.page, pages - 1);
     app.innerHTML = "<h1>Explore</h1>" +
@@ -167,10 +193,13 @@
       sel("skill", "Skill", skills.map(function (s) { return [s, skillLabel(s)]; })) +
       sel("tier", "Tier", Object.keys(TIER_HELP).map(function (k) { return [k, k + " (" + TIER_HELP[k] + ")"]; })) +
       sel("style", "Style", STYLES) +
+      '<label>Sort <select data-k="sort">' + SORTS.map(function (o) {
+        return '<option value="' + o[0] + '"' + (EX.sort === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+      }).join("") + "</select></label>" +
       (CS.models.length ? '<label><input type="checkbox" data-k="wrong"' + (EX.wrong ? " checked" : "") + "> a model got it wrong</label>" : "") +
       '<label>Search <input type="text" data-k="q" value="' + esc(EX.q) + '" placeholder="e.g. op-amp, LED"></label>' +
       '<span class="muted small" style="margin-left:auto">' + num(f.length) + " tasks</span></div>" +
-      '<div class="tiles">' + f.slice(EX.page * per, EX.page * per + per).map(tile).join("") + "</div>" +
+      '<div class="tiles big">' + f.slice(EX.page * per, EX.page * per + per).map(tile).join("") + "</div>" +
       (pages > 1 ? '<div class="pager"><button class="btn" data-p="-1"' + (EX.page ? "" : " disabled") + '>Previous</button><span class="muted">Page ' +
         (EX.page + 1) + " of " + pages + '</span><button class="btn" data-p="1"' + (EX.page < pages - 1 ? "" : " disabled") + ">Next</button></div>" : "");
     Array.prototype.forEach.call(app.querySelectorAll("[data-k]"), function (el) {
@@ -204,10 +233,10 @@
       '<div class="row" style="margin-bottom:16px">' + catChip(t.cat) + '<span class="chip">' + esc(skillLabel(t.skill)) + "</span>" +
       '<span class="chip">' + esc(t.family) + '</span><span class="chip">' + t.parts + " parts</span>" +
       '<span class="chip">' + esc(t.variant) + "</span>" + (t.netlabels ? '<span class="chip">net labels</span>' : "") + "</div>" +
-      '<div class="detail"><div class="schem"><img src="' + t.img + '" alt="circuit schematic"></div><div>' +
-      '<div class="card"><div class="muted small">Question</div><div class="question">' + esc(t.q) + "</div>" +
-      '<div class="small muted">' + esc(t.fmt) + "</div>" +
-      '<details><summary>Full prompt sent to the model (assumptions and format)</summary><p>' + esc(t.full) + "</p></details></div>" +
+      '<div class="detail"><div class="schem"><img src="' + t.img + '" alt="circuit schematic" data-zoom="' + esc(t.img) +
+      '" title="Click to zoom" style="cursor:zoom-in"></div><div>' +
+      '<div class="card"><div class="muted small">Question</div><div class="question">' + esc(t.s || t.q) + "</div>" +
+      '<details><summary>Exact prompt sent to model</summary><p>' + esc(t.full) + "</p></details></div>" +
       '<div class="card" style="margin-top:14px"><div class="muted small">Verified answer</div><div class="answer">' + esc(t.a) +
       (t.unit ? ' <span class="muted" style="font-size:15px">' + esc(t.unit) + "</span>" : "") + "</div>" +
       '<div class="small muted">Computed by two independent solvers' + (t.agree ? " that agree" : "") + "; re-derived during validation.</div>" +
@@ -270,10 +299,30 @@
       return '<figure class="fig"><img loading="lazy" src="fig/' + f + '" alt="' + esc(f) + '"><figcaption>' +
         esc(cap(f.replace(".png", "").replace(/_/g, " "))) + "</figcaption></figure>";
     }).join("");
-    app.innerHTML = "<h1>Results</h1>" +
+    // headline cards: the model with the largest paired text-vs-image sample, and its design-review miss rate
+    var hm = Object.keys(nc).filter(function (m) { return nc[m].paired_tasks; }).sort(function (a, b) {
+      return nc[b].paired_tasks - nc[a].paired_tasks; })[0];
+    var hg = hm ? nc[hm].overall : null;
+    var hd = hm && s.models[hm] ? (s.models[hm].design_review || {}).all : null;
+    var heads = (hg || hd) ? '<div class="grid g2 headline">' +
+      (hg ? '<div class="card hcard"><div class="muted small">Text vs image &middot; ' + esc(modelLabel(hm)) + "</div>" +
+        '<div class="big">' + pts(hg.gap_netlist_minus_image) + "</div>" +
+        '<div class="small">95% CI ' + pct(hg.gap_ci95[0]) + " to " + pct(hg.gap_ci95[1]) + " &middot; n = " + num(hg.n) + " paired tasks</div>" +
+        '<p class="sub small">Same tasks, same model: <b>' + pct(hg.image) + "</b> from the image vs <b>" + pct(hg.netlist) +
+        "</b> from a text netlist of the identical circuit. This is what reading the drawing costs.</p></div>" : "") +
+      (hd ? '<div class="card hcard"><div class="muted small">Design review &middot; ' + esc(modelLabel(hm)) + "</div>" +
+        '<div class="big">' + pct(hd.missed_fault_rate) + " missed</div>" +
+        '<div class="small">95% CI ' + pct(hd.missed_ci95[0]) + " to " + pct(hd.missed_ci95[1]) + " &middot; n = " + num(hd.fault_tasks) +
+        " circuits with a real fault</div>" +
+        '<p class="sub small">Real faults the model failed to report. False alarms on clean circuits: <b>' + pct(hd.false_alarm_rate) +
+        "</b> (n = " + num(hd.clean_tasks) + "). &ldquo;No problems found&rdquo; is the answer to trust least.</p></div>" : "") +
+      "</div>" : "";
+    app.innerHTML = "<h1>Results</h1>" + heads +
       '<p class="sub">All numbers come from <code>results/summary.json</code>. Brackets are 95% bootstrap confidence intervals; ' +
-      "n is the number of tasks behind each number. Quota-limited free-tier models answered a seeded stratified sample " +
-      "(equal tasks per skill), not the whole benchmark.</p>" +
+      "n is the number of tasks behind each number. Only answers given on the final drawings count (see the switch legibility audit on " +
+      "the Method page). Free-tier daily quotas cut the re-run short: Gemini Flash-lite has answered every task without a switch and a seeded " +
+      "random part of those with one, so its overall score over-represents switch-free tasks; compare models and slices by their n. " +
+      "Smaller models answered a seeded stratified sample (equal tasks per skill).</p>" +
       "<h2>Overall</h2><div class=\"tablewrap\"><table><thead><tr><th>Model</th><th class=\"num\">Accuracy</th><th></th>" +
       '<th class="num">Tasks (n)</th><th class="num">Parse failures</th><th class="num">API errors</th></tr></thead><tbody>' +
       overall + "</tbody></table></div>" +
@@ -320,10 +369,11 @@
       '<p class="small muted">' + Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).map(function (k) {
         return esc(k.replace(/_/g, " ")) + " " + counts[k];
       }).join(" · ") + "</p>" +
-      '<div class="tiles">' + f.slice(0, 120).map(function (x) {
+      '<div class="tiles big">' + f.slice(0, 120).map(function (x) {
         return '<a class="tile" href="#/task/' + encodeURIComponent(x.t.id) + '"><div class="thumb"><img loading="lazy" src="' + x.t.img +
-          '"></div><div class="body"><div class="row" style="gap:6px"><span class="badge no">' + esc((x.a.tag || "wrong").replace(/_/g, " ")) +
-          '</span><span class="chip">' + esc(modelLabel(x.a.m)) + '</span></div><p class="q">' + esc(x.t.q) + "</p>" +
+          '">' + zoomBtn(x.t.img) + '</div><div class="body"><div class="row" style="gap:6px"><span class="badge no">' +
+          esc((x.a.tag || "wrong").replace(/_/g, " ")) + '</span><span class="chip">' + esc(modelLabel(x.a.m)) +
+          '</span></div><p class="q">' + esc(x.t.s || x.t.q) + "</p>" +
           '<div class="small">Correct: <b class="ok">' + esc(x.t.a) + '</b> &nbsp; Model: <b class="no">' + esc(fmtParsed(x.a.parsed)) +
           "</b></div></div></a>";
       }).join("") + "</div>";
@@ -462,6 +512,7 @@
       "<li>7805: 5.0 V out when input &ge; 7 V, otherwise input minus 2 V.</li>" +
       "<li>ESP32 GPIO: 3.3 V maximum, draws no current.</li>" +
       "<li>Wires that cross without a dot are not connected; a dot is a junction.</li></ul></div></div>" +
+      switchAudit() +
       "<h2>Controls that make the scores meaningful</h2><div class=\"grid g3\">" +
       card("Leak check", "100 tasks sent without the image, plus a prior baseline that always gives the most common answer: " +
         "a question that can be answered blind is flagged.") +
@@ -476,6 +527,55 @@
       '<p class="small muted" style="margin-top:24px">Cost of every model run in this project: &#8377;0 (free tiers only).</p>';
   }
 
+  function symbolCompare() {
+    var sc = (S() || {}).switch_symbol_comparison || {};
+    var rows = Object.keys(sc).filter(function (m) { return sc[m].paired_tasks >= 20; }).map(function (m) {
+      var e = sc[m];
+      return "<tr><td>" + esc(modelLabel(m)) + '</td><td class="num">' + num(e.paired_tasks) + '</td><td class="num">' + pct(e.old_symbol) +
+        " " + ci(e.old_ci95) + '</td><td class="num">' + pct(e.new_symbol) + " " + ci(e.new_ci95) + '</td><td class="num"><b>' +
+        pts(e.gap_new_minus_old) + "</b> " + ci(e.gap_ci95) + '</td><td class="num">' + e.ignored_switch_old + " &rarr; " +
+        e.ignored_switch_new + "</td></tr>";
+    }).join("");
+    if (!rows) return "";
+    return '<h3>Did the clearer drawing change the answers?</h3><p class="sub small">Same model, same switch questions, old drawing vs ' +
+      "audited drawing (paired). If the old symbol had caused the errors, accuracy would rise and the ignored-switch count would fall.</p>" +
+      '<div class="tablewrap"><table><thead><tr><th>Model</th><th class="num">Tasks (n)</th><th class="num">Old symbol</th>' +
+      '<th class="num">New symbol</th><th class="num">Change</th><th class="num">Ignored-switch errors</th></tr></thead><tbody>' + rows +
+      "</tbody></table></div>";
+  }
+  function switchAudit() {
+    var a = CS.switch_audit;
+    if (!a) return "";
+    function fig(file, cap) {
+      if ((a.images || []).indexOf(file) < 0) return "";
+      return '<figure class="fig"><img loading="lazy" src="audit/' + esc(file) + '" data-zoom="audit/' + esc(file) +
+        '" style="cursor:zoom-in" alt="' + esc(cap) + '"><figcaption>' + esc(cap) + "</figcaption></figure>";
+    }
+    var ctx = (a.context_examples || []).map(function (c) {
+      var base = "context_" + c.style + "_" + c.task_id;
+      return fig(base + "_as_in_benchmark.png", c.task_id + " (" + c.style + "), as in the benchmark: " +
+          Object.keys(c.switches_in_benchmark).map(function (k) { return k + " " + c.switches_in_benchmark[k]; }).join(", ")) +
+        fig(base + "_switches_flipped.png", c.task_id + " (" + c.style + "), every switch flipped");
+    }).join("");
+    return '<h2>Switch legibility audit</h2>' +
+      '<p class="sub">"Ignored switch" is the most common error tag, so before calling it a model weakness we checked that the ' +
+      "drawing is not the problem. Every switch state was rendered in all four styles, horizontally and vertically, at the thinnest " +
+      "and thickest line width, at the benchmark's own resolution, and measured on the pixels: a closed switch must be one unbroken " +
+      "stroke from contact to contact, an open one must leave a clear gap.</p>" +
+      '<div class="stats">' + stat(a.pass ? "pass" : "FAIL", "audit verdict") + stat(num(a.renderings), "renderings checked") +
+      stat(a.open_gap_px_min + "-" + a.open_gap_px_max + " px", "gap on every open switch") + stat("0 px", "gap on every closed switch") + "</div>" +
+      '<div class="note"><b>What changed.</b> The first version used schemdraw\'s normally-closed contact symbol: a tilted blade ' +
+      "that only grazes the top of the far contact. It passed the pixel test but, looked at by eye, it resembles an open switch, so it " +
+      "was replaced: a closed switch now lies flat from contact to contact, an open one is lifted about 40 degrees. The benchmark was " +
+      "re-rendered (same circuits, questions and answers) and the switch tasks were asked again on the new drawings. Only answers on " +
+      "the final drawings count anywhere on this site; the old answers are kept only for the comparison below.</div>" +
+      symbolCompare() +
+      '<div class="grid g2" style="margin-top:14px;align-items:start">' + fig("before_old_symbol.png", "Before: the old symbol (open, closed)") +
+      fig("symbols_clean.png", "After: clean style, open (left) and closed (right)") + fig("symbols_kicad.png", "After: KiCad-like style") +
+      fig("symbols_sketch.png", "After: hand-drawn style") + fig("symbols_scan.png", "After: scanned style") + ctx + "</div>" +
+      '<p class="small muted">Reproduce: <code>python tools/switch_audit.py</code> &rarr; <code>validation/switch_audit/</code>.</p>';
+  }
+
   // ---------------------------------------------------------------- router
   function route() {
     var h = (location.hash || "#/").slice(2), parts = h.split("/"), r = parts[0] || "";
@@ -483,8 +583,31 @@
     var pages = {"": home, generate: generate, explore: explore, results: results, failures: failures, human: human, method: method};
     if (r === "task") task(decodeURIComponent(parts.slice(1).join("/")));
     else (pages[r] || home)();
-    if (r !== "explore") window.scrollTo(0, 0);
+    // every page, Explore included, opens at the top (instant, not the smooth scroll set in CSS)
+    window.scrollTo({top: 0, left: 0, behavior: "instant"});
   }
+
+  // ---------------------------------------------------------------- click-to-zoom (any element with data-zoom)
+  var LB = document.createElement("div");
+  LB.className = "lightbox";
+  LB.setAttribute("role", "dialog");
+  LB.setAttribute("aria-label", "Zoomed schematic");
+  LB.innerHTML = '<button type="button" class="lb-close" aria-label="Close">&times;</button><div class="lb-scroll"><img alt="zoomed schematic"></div>' +
+    '<div class="lb-hint">Click the image to switch between fit and full size &middot; Esc or &times; to close</div>';
+  document.body.appendChild(LB);
+  var LBIMG = LB.querySelector("img");
+  function openZoom(src) { LBIMG.src = src; LBIMG.classList.remove("full"); LB.classList.add("on"); document.body.style.overflow = "hidden"; }
+  function closeZoom() { LB.classList.remove("on"); document.body.style.overflow = ""; }
+  document.addEventListener("click", function (e) {
+    var z = e.target.closest ? e.target.closest("[data-zoom]") : null;
+    if (z) { e.preventDefault(); e.stopPropagation(); openZoom(z.getAttribute("data-zoom")); return; }
+    if (!LB.classList.contains("on")) return;
+    if (e.target === LBIMG) { LBIMG.classList.toggle("full"); return; }
+    closeZoom();  // anywhere but the image closes it
+    e.preventDefault();
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && LB.classList.contains("on")) closeZoom(); });
+
   window.addEventListener("hashchange", route);
   route();
 })();

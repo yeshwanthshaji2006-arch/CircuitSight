@@ -16,10 +16,10 @@
 - ✅ Unit tests on fake model outputs (`tests/test_eval_design.py`).
 
 ## Phase 3 - free models only
-- ✅ Gemini 3.5 Flash-Lite: all 636 tasks + 150 netlist control + 100 no-image check.
-- ✅ Gemini 3.8 Flash: 20-task sample (20 requests/day).
-- ⚠️ Qwen 3.8 27B (Groq): 23 image + 21 netlist answers before its 200K tokens/day limit; reported with CIs as a small sample.
-- ⚠️ Gemma 4 31B: 67 image + 77 netlist answers of the 150-task sample (about half the free-endpoint calls failed; failures are not counted). Same text-vs-image gap as Flash-Lite.
+- ⚠️ Gemini 3.5 Flash-Lite: 332 of 636 tasks on the final (audited) drawings, the rest resume from cache after its daily quota resets; 150 netlist control + 100 no-image check complete.
+- ⚠️ Gemini 3.8 Flash: 5 answers on the final drawings (20 requests/day, used up before the redrawn switch tasks).
+- ⚠️ Qwen 3.8 27B (Groq): 10 image answers on the final drawings + 21 netlist answers before its 200K tokens/day limit; reported with CIs.
+- ⚠️ Gemma 4 31B: 45 image answers on the final drawings + 77 netlist answers (slow, often overloaded free endpoint; failed calls are not counted).
 - ❌ Mistral: key valid, but HTTP 402 until the free "Experiment" plan is activated in the Mistral console (no billing added, by rule).
 - ❌ GitHub Models: token valid, but `models.github.ai` returns a bare "OK" on this network; client implemented and unit-tested.
 - ✅ `models check` -> `results/models_check.json`; disk cache; resume; parse failures separate from API errors; temperature 0; prompt v3 versioned in the cache key; missing key -> skipped and logged. Cost ₹0.

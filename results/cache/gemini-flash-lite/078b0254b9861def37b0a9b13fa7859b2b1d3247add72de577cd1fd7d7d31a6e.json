@@ -1,0 +1,10 @@
+{
+ "raw": "To find which LEDs carry more than 20 mA:\n- SW1 is open, so no base current flows into transistor Q1 ($I_B = 0$). Thus, Q1 is off and D1 carries 0 mA.\n- SW2 is open, so no current flows through resistor R3 and LED D2. Thus, D2 carries 0 mA.\n\nNONE",
+ "error": null,
+ "latency_s": 3.3,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0004-L0-D2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

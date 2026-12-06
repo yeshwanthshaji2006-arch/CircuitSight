@@ -40,7 +40,7 @@
  },
  "family": "parallel",
  "image": "image.png",
- "image_sha256": "456c864679e0dbd0177d0eab0973347269b53a2428f86e70136db07b09a34063",
+ "image_sha256": "12058e11e337e746e5a74250d46eaa97dedd31a267a2560e54ac3dbc568415db",
  "image_size": [
   1024,
   514

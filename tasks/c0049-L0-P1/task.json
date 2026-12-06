@@ -14,7 +14,7 @@
  },
  "family": "series_parallel",
  "image": "image.png",
- "image_sha256": "2b7c0aac49c5591ed2845ffd01043aeb8c3a516e1ca00fe30b0c42d0c9b7aa2b",
+ "image_sha256": "69b70aecd18e9cb831f91aca887e1af64de9169c2ad4fcab1f9253b708ef61b8",
  "image_size": [
   1024,
   396

@@ -12,14 +12,14 @@
   "provider": "groq",
   "id": "qwen/qwen3.8-27b",
   "status": "ok_vision",
-  "detail": "The image displays a solid, uniform color. This color is cle",
+  "detail": "The image displays a solid, uniform color that is a shade of",
   "rate_limit_headers": {
    "x-ratelimit-limit-requests": "1000",
    "x-ratelimit-remaining-requests": "999",
    "x-ratelimit-reset-requests": "1m26.4s",
    "x-ratelimit-limit-tokens": "8000",
-   "x-ratelimit-remaining-tokens": "5691",
-   "x-ratelimit-reset-tokens": "17.317s"
+   "x-ratelimit-remaining-tokens": "5559",
+   "x-ratelimit-reset-tokens": "18.307s"
   }
  },
  {
@@ -34,8 +34,104 @@
   "name": "gemini-flash",
   "provider": "gemini",
   "id": "gemini-3.8-flash",
+  "status": "no_quota",
+  "detail": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemini-flash",
+  "provider": "gemini",
+  "id": "gemini-3.7-flash",
+  "status": "no_quota",
+  "detail": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemini-flash",
+  "provider": "gemini",
+  "id": "gemini-3.6-flash",
   "status": "ok_vision",
-  "detail": "Red",
+  "detail": "The image shows a solid fill of a single primary color, whic",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemini-flash-lite",
+  "provider": "gemini",
+  "id": "gemini-3.8-flash",
+  "status": "no_quota",
+  "detail": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemini-flash-lite",
+  "provider": "gemini",
+  "id": "gemini-3.8-flash-tts",
+  "status": "no_vision",
+  "detail": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Image input modality is not enabled for this model\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemini-flash-lite",
+  "provider": "gemini",
+  "id": "gemini-3.8-flash-lite-tts",
+  "status": "no_vision",
+  "detail": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Image input modality is not enabled for this model\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemini-flash-lite",
+  "provider": "gemini",
+  "id": "gemini-3.7-flash",
+  "status": "no_quota",
+  "detail": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemini-flash-lite",
+  "provider": "gemini",
+  "id": "gemini-3.6-flash",
+  "status": "ok_vision",
+  "detail": "The image shows a solid fill of a single color across a squa",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemma-4-31b",
+  "provider": "gemini",
+  "id": "gemini-3.8-flash",
+  "status": "no_quota",
+  "detail": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemma-4-31b",
+  "provider": "gemini",
+  "id": "gemini-3.8-flash-tts",
+  "status": "no_vision",
+  "detail": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Image input modality is not enabled for this model\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemma-4-31b",
+  "provider": "gemini",
+  "id": "gemini-3.8-flash-lite-tts",
+  "status": "no_vision",
+  "detail": "HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Image input modality is not enabled for this model\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemma-4-31b",
+  "provider": "gemini",
+  "id": "gemini-3.7-flash",
+  "status": "no_quota",
+  "detail": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on t",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gemma-4-31b",
+  "provider": "gemini",
+  "id": "gemini-3.6-flash",
+  "status": "ok_vision",
+  "detail": "The image displays a solid red square.\n\nred",
   "rate_limit_headers": {}
  },
  {

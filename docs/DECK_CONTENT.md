@@ -50,7 +50,7 @@ flowchart LR
 ```
 
 ## 8. Technologies
-Python 3.12, schemdraw, matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytest, ngspice, tesseract OCR, Docker; a plain HTML/JS static web app. Models (free tiers): Google Gemini 3.5 Flash-Lite (full benchmark), Gemini 3.8 Flash, Gemma 4 31B and Qwen 3.8 27B on Groq (samples). Mistral and GitHub Models clients are implemented and unit-tested but could not be run (no free API budget / blocked network). Built with the Claude Code coding agent.
+Python 3.12, schemdraw, matplotlib, numpy, sympy, Pillow, jsonschema, requests, pytest, ngspice, tesseract OCR, Docker; a plain HTML/JS static web app. Models (free tiers): Google Gemini 3.5 Flash-Lite (main model), Gemini 3.8 Flash, Gemma 4 31B and Qwen 3.8 27B on Groq (samples). Mistral and GitHub Models clients are implemented and unit-tested but could not be run (no free API budget / blocked network). Built with the Claude Code coding agent.
 
 ## 9. Cost
 - **₹0.** Every tool is open source (MIT / BSD / Apache) and every model ran on a free tier; no billing was ever enabled.
@@ -66,9 +66,9 @@ Python 3.12, schemdraw, matplotlib, numpy, sympy, Pillow, jsonschema, requests, 
 
 ## 11. Key results
 - **Validation:** 636/636 answers re-derived two ways; 432/432 random circuits A = B; byte-identical regeneration; 1875/1875 corrupted answers and 250/250 doctored images caught.
-- **Findings** (Gemini 3.5 Flash-Lite, free tier, all 636 tasks; 95 % CIs):
-  1. **Reading the drawing costs about 20 points.** The same 150 tasks: 68.0 % from the image, 88.7 % from a text netlist; paired gap +20.7 pts [12.7, 28.7]. Same gap in Gemma 4 31B (+25.0 pts, n=36) and Qwen 3.8 27B (+42.9 pts, n=21).
-  2. **Closed switches are read as open.** 60 of 174 wrong answers; only 14.3 % of real battery shorts reported (n = 7).
-  3. **Crossings without a dot are read as connected.** "Not connected" test points: 35.0 % [15.0, 60.0] (n = 20), against 82.0 % for connected ones; overall equal to always answering YES.
-  4. **Boards break it.** 88.4 % on 2-3-part circuits, 49.5 % [38.7, 60.2] on 20-30-part boards (n = 93).
-- Picture: `c0001-L0-D4` (closed switch read as open, short missed) next to the text-vs-image figure.
+- **Findings** (Gemini 3.5 Flash-Lite, free tier; final drawings, 332 of 636 tasks so far; 95 % CIs):
+  1. **Switch errors are the model's, not the drawing's.** Switch legibility audit passed after the closed symbol was redrawn; on 111 switch tasks asked on both symbols: 67.6 % vs 66.7 %, paired change -0.9 pts [-7.2, 5.4].
+  2. **Reversed LEDs are almost never spotted.** 18.8 % [0.0, 37.5] (n = 16), below the 42.9 % of a blind guess.
+  3. **Boards break it.** 91.4 % on 2-3-part circuits, 60.0 % [43.3, 76.7] on 20-30-part boards (n = 30).
+  4. **Reasoning, not only reading.** Perception 89.3 % vs reasoning 67.7 % (+21.7 pts [12.3, 31.1]); a text netlist adds only +5.8 pts [-2.9, 14.5] (n = 69).
+- Picture: `c0050-L0-D4` (switch drawn closed, model says open, short missed) next to the switch audit sheet (Method page).
