@@ -12,16 +12,21 @@ SKILLS = {
     "P1": ("component_count", "perception"),
     "P2": ("value_reading", "perception"),
     "P3": ("topology", "perception"),
+    "P4": ("connectivity", "perception"),
     "R1": ("equivalent_resistance", "reasoning"),
     "R2": ("current_voltage", "reasoning"),
     "R3": ("led_logic_state", "reasoning"),
     "R4": ("fault_reversed_led", "reasoning"),
+    "R5": ("output_voltage", "reasoning"),
+    "R6": ("active_led_state", "reasoning"),
     "D1": ("led_missing_resistor", "design"),
     "D2": ("led_overcurrent", "design"),
     "D3": ("resistor_overpower", "design"),
     "D4": ("source_short", "design"),
+    "D5": ("gpio_overvoltage", "design"),
 }
-D_SKILLS = ("D1", "D2", "D3", "D4")
+D_SKILLS = ("D1", "D2", "D3", "D4", "D5")
+YN_SKILLS = ("P4", "R6", "D4", "D5")
 
 FMT_INT = "Answer with only an integer."
 FMT_OHMS = "Answer with only a number in ohms (for example 4700), no units."
@@ -126,6 +131,13 @@ def answer_for(key, spec, net, sol, method="primary"):
         return int(spec["components"][key["target"]]["value"])
     if s == "P3":
         return relation_graph(net, key["a"], key["b"])
+    if s == "P4":
+        return D.tp_connected(spec, method)
+    if s == "R5":
+        v = D.node_voltage(spec, sol, key["node"], method)
+        return 0.0 if abs(v) < 1e-9 else v
+    if s == "R6":
+        return "YES" if D.led_current_a(net, sol, key["target"], method) > C.LED_ON_THRESHOLD else "NO"
     if s == "R1":
         return spec["battery"]["volts"] / sol["supply_current"]
     if s == "R2":
@@ -154,6 +166,8 @@ def design_answer(s, spec, net, sol, method="primary"):
     if s == "D4":
         short = D.source_shorted_tree(spec) if indep else D.source_shorted_graph(net)
         return "YES" if short else "NO"
+    if s == "D5":
+        return "YES" if D.node_voltage(spec, sol, "GPIO", method) > C.GPIO_MAX_V else "NO"
     raise ValueError(s)
 
 
@@ -163,8 +177,10 @@ def is_no_fault(answer):
 
 def answer_meta(key):
     s = key["skill"]
-    if s == "D4":
+    if s in YN_SKILLS:
         return {"answer_type": "enum", "unit": None, "tolerance": None, "choices": ["YES", "NO"]}
+    if s == "R5":
+        return {"answer_type": "float", "unit": "V", "tolerance": {"rel": C.TOL_IV, "abs": C.ABS_FLOOR_V}}
     if s == "P1":
         return {"answer_type": "int", "unit": None, "tolerance": {"rel": 0.0, "abs": 0.0}}
     if s == "P2":
@@ -195,6 +211,20 @@ def question_text(key, spec):
     if s == "P3":
         return (f"Look at how {key['a']} and {key['b']} are wired, regardless of switch positions. "
                 f"Are they connected in series, in parallel, or neither? {FMT_ENUM}")
+    if s == "P4":
+        return ("Look at test points TP1 and TP2. Are they electrically connected by wires alone, that is, on "
+                "the same net? Wires that cross without a junction dot are NOT connected; a dot marks a "
+                f"connection. {FMT_YN}")
+    if s == "R5":
+        where = {"OUT": "the node labelled OUT", "GPIO": "the ESP32 GPIO pin", "+5V": "the +5V rail"}[key["node"]]
+        return (f"With the switches exactly as drawn, what is the voltage at {where}, measured from GND, in volts? "
+                f"It may be negative. {C.ACTIVE_ASSUMPTIONS_TEXT} {FMT_V}")
+    if s == "R6":
+        return (f"With the switches exactly as drawn, is LED {key['target']} lit? {C.ACTIVE_ASSUMPTIONS_TEXT} "
+                f"{FMT_YN}")
+    if s == "D5":
+        return ("Design review: the ESP32 GPIO pin tolerates at most 3.3 V. With the switches exactly as drawn, "
+                f"does the voltage at that pin exceed 3.3 V? {C.ACTIVE_ASSUMPTIONS_TEXT} {FMT_YN}")
     if s == "R1":
         return ("What is the total equivalent resistance seen by the battery, in ohms, with the switches "
                 "exactly as drawn? Treat a closed switch as a wire and an open switch as a break. "
@@ -240,7 +270,7 @@ def display(answer, key):
     s = key["skill"]
     if isinstance(answer, list):
         return ", ".join(answer) if answer else "NONE"
-    if s in ("P1", "P2", "P3", "D4"):
+    if s in ("P1", "P2", "P3") + YN_SKILLS:
         return str(answer)
     if s == "R1":
         return f"{answer:.4g}" if answer < 1e5 else f"{answer:.0f}"
@@ -252,6 +282,8 @@ def candidate_keys(spec, net, sol, shorted=False) -> dict[str, list[dict]]:
     """All askable keys per skill for this circuit (unambiguous and well-defined only).
     A circuit whose source is shorted has no finite solution: only perception, D1 and D4 apply."""
     out = {k: [] for k in SKILLS}
+    if spec.get("module"):
+        return module_candidate_keys(spec, net, sol, out)
     rs = comps_of(spec, "R", include_stub=False)
     all_rs = comps_of(spec, "R")
     leds = comps_of(spec, "LED")
@@ -291,9 +323,52 @@ def candidate_keys(spec, net, sol, shorted=False) -> dict[str, list[dict]]:
     return out
 
 
+def module_candidate_keys(spec, net, sol, out):
+    """Askable questions on block-built circuits (GPIO, NPN, op-amp, regulator, boards)."""
+    from .modules import named_nodes
+    leds = comps_of(spec, "LED")
+    sws = comps_of(spec, "SW")
+    rs = comps_of(spec, "R")
+    out["P1"].append({"skill": "P1", "kind": "R"})
+    if leds:
+        out["P1"].append({"skill": "P1", "kind": "LED"})
+    if sws:
+        out["P1"].append({"skill": "P1", "kind": "SW_CLOSED"})
+    for r in rs:
+        out["P2"].append({"skill": "P2", "target": r})
+    if any("name" in t for t in spec.get("testpoints", [])):
+        out["P4"].append({"skill": "P4"})
+    nodes = named_nodes(spec)
+    for name in sorted(nodes):
+        v = D.node_voltage(spec, sol, name)
+        if name == "GPIO" and C.D5_AMBIG_V[0] < v < C.D5_AMBIG_V[1]:
+            continue
+        out["R5"].append({"skill": "R5", "node": name})
+    for r in rs:
+        if abs(sol["current"][r]) > 1e-5:
+            out["R2"].append({"skill": "R2", "target": r, "quantity": "current"})
+    driven = D.active_driven_leds(spec)
+    for n in leds:
+        if n in driven:
+            out["R6"].append({"skill": "R6", "target": n})
+    if leds:
+        out["R3"].append({"skill": "R3"})
+        if not D.d2_ambiguous(spec, sol):
+            out["D2"].append({"skill": "D2"})
+    if not D.d3_ambiguous(spec, sol):
+        out["D3"].append({"skill": "D3"})
+    if "GPIO" in nodes:
+        v = D.node_voltage(spec, sol, "GPIO")
+        if not (C.D5_AMBIG_V[0] < v < C.D5_AMBIG_V[1]):
+            out["D5"].append({"skill": "D5"})
+    return out
+
+
 def depends_on(key, spec):
     """Labels that must be visible in the image for the question to be answerable."""
     s = key["skill"]
+    if s == "P4":
+        return ["tp:TP1", "tp:TP2"]
     if s == "P2":
         return [key["target"]]
     if s == "P3":

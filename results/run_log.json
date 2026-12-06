@@ -1,100 +1,86 @@
 {
- "time": "2026-12-05 19:29:09",
- "tasks": 165,
+ "time": "2026-12-06 16:30:25",
+ "tasks": 636,
  "text_only": false,
- "offline": false,
- "selection": "seeded stratified sample, 165 tasks, equal per skill",
+ "mode": "image",
+ "offline": true,
+ "selection": "full benchmark",
  "models": [
   {
    "model": "baseline-prior",
-   "rows": 524,
-   "accuracy": 0.3206,
+   "rows": 636,
+   "accuracy": 0.3899,
    "file": "results\\raw\\baseline-prior.jsonl",
    "selection": "full benchmark",
-   "time": "2026-12-05 18:42:44"
+   "planned": 636,
+   "time": "2026-12-06 13:00:18"
   },
   {
    "model": "baseline-random",
-   "rows": 524,
-   "accuracy": 0.1546,
+   "rows": 636,
+   "accuracy": 0.2594,
    "file": "results\\raw\\baseline-random.jsonl",
    "selection": "full benchmark",
-   "time": "2026-12-05 18:42:44"
-  },
-  {
-   "model": "claude-opus-5-5",
-   "rows": 0,
-   "stats": {
-    "skipped_no_cache": 479
-   },
-   "status": "partial",
-   "stop_reason": null
+   "planned": 636,
+   "time": "2026-12-06 13:00:18"
   },
   {
    "model": "gemini-flash",
-   "rows": 16,
-   "accuracy": 0.8125,
+   "rows": 20,
+   "accuracy": 0.9,
    "file": "results\\raw\\gemini-flash.jsonl",
    "stats": {
-    "api_call": 16,
-    "api_error": 2,
-    "not_run_quota": 149
+    "api_call": 20
    },
-   "status": "quota_exhausted",
-   "stop_reason": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quo",
-   "selection": "seeded stratified sample, 165 tasks, equal per skill",
-   "time": "2026-12-05 19:29:09"
+   "status": "complete",
+   "stop_reason": null,
+   "selection": "seeded stratified sample of 20 tasks",
+   "planned": 20,
+   "time": "2026-12-06 13:32:33"
   },
   {
-   "model": "gpt-6.2-astra",
-   "rows": 0,
+   "model": "gemini-flash-lite",
+   "rows": 636,
+   "accuracy": 0.7264,
+   "file": "results\\raw\\gemini-flash-lite.jsonl",
    "stats": {
-    "skipped_no_cache": 479
+    "api_call": 636
    },
-   "status": "partial",
-   "stop_reason": null
+   "status": "complete",
+   "stop_reason": null,
+   "selection": "full benchmark",
+   "planned": 636,
+   "time": "2026-12-06 12:46:32"
   },
   {
-   "model": "groq-llama-4-scout",
-   "rows": 0,
+   "model": "gemma-4-31b",
+   "rows": 67,
+   "accuracy": 0.6418,
+   "file": "results\\raw\\gemma-4-31b.jsonl",
    "stats": {
-    "skipped_no_cache": 479
+    "cache_hit": 67,
+    "skipped_no_cache": 83
    },
    "status": "partial",
-   "stop_reason": null
-  },
-  {
-   "model": "groq-qwen3.6-27b",
-   "rows": 0,
-   "stats": {
-    "skipped_no_cache": 479
-   },
-   "status": "partial",
-   "stop_reason": null
+   "stop_reason": null,
+   "selection": "seeded stratified sample of 150 tasks",
+   "planned": 150,
+   "time": "2026-12-06 16:30:25"
   },
   {
    "model": "groq-qwen3.8-27b",
-   "rows": 63,
-   "accuracy": 0.5238,
+   "rows": 23,
+   "accuracy": 0.5217,
    "file": "results\\raw\\groq-qwen3.8-27b.jsonl",
    "stats": {
-    "api_call": 63,
-    "api_error": 1,
-    "not_run_quota": 102
-   },
-   "status": "quota_exhausted",
-   "stop_reason": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8gt6kyveebrhpg5pc2k68b9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198908, Requested 2143. Please try again in 7m34.032s. Need more tokens? Upgrade to Dev Tier today at h",
-   "selection": "seeded stratified sample, 165 tasks, equal per skill",
-   "time": "2026-12-05 19:29:09"
-  },
-  {
-   "model": "qwen3-vl-235b",
-   "rows": 0,
-   "stats": {
-    "skipped_no_cache": 479
+    "cache_hit": 23,
+    "skipped_no_cache": 127
    },
    "status": "partial",
-   "stop_reason": null
+   "stop_reason": null,
+   "selection": "seeded stratified sample of 150 tasks",
+   "planned": 150,
+   "time": "2026-12-06 16:30:25"
   }
  ]
 }

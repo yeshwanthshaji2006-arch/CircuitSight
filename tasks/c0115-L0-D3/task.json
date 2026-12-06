@@ -6,25 +6,22 @@
  "choices": null,
  "circuit_id": "c0115",
  "counterfactuals": {
-  "ignored_switch": [
-   []
-  ],
   "misread_value": [
    []
   ]
  },
  "evidence": {
-  "checked": 12,
-  "min_font_px": 12.222222222222221,
+  "checked": 10,
+  "min_font_px": 15.555555555555555,
   "problems": [],
   "visible": true
  },
  "family": "bridge",
  "image": "image.png",
- "image_sha256": "9a5e681970464ce529d19d0b4e18ccf5095bad624dd2232d87ff671ddd208424",
+ "image_sha256": "45f1ae5b56e245fb316c922af6f2f938b1cf13353139814ea8e81f4b1cb6df6d",
  "image_size": [
-  1347,
-  525
+  1160,
+  447
  ],
  "layout": {
   "mirror": false,
@@ -42,7 +39,7 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 12.0
+   "value": 6.0
   },
   {
    "closed": null,
@@ -50,87 +47,71 @@
    "n1": 1,
    "n2": 2,
    "name": "R1",
-   "value": 180.0
+   "value": 390.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 2,
-   "n2": 4,
+   "n2": 3,
    "name": "R2",
-   "value": 15000.0
+   "value": 22000.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 2,
+   "n1": 3,
    "n2": 5,
    "name": "R3",
-   "value": 8200.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 4,
-   "n2": 3,
-   "name": "R4",
-   "value": 1200.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 5,
-   "n2": 3,
-   "name": "R5",
-   "value": 470.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 4,
-   "n2": 5,
-   "name": "R6",
-   "value": 15000.0
+   "value": 2700.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 3,
    "n2": 6,
-   "name": "R7",
-   "value": 120.0
+   "name": "R4",
+   "value": 1800.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 4,
+   "name": "R5",
+   "value": 680.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 6,
+   "n2": 4,
+   "name": "R6",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R7",
+   "value": 3300.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
    "n2": 7,
    "name": "R8",
-   "value": 3900.0
+   "value": 12000.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 7,
+   "n1": 4,
    "n2": 0,
    "name": "R9",
-   "value": 4700.0
-  },
-  {
-   "closed": false,
-   "kind": "SW",
-   "n1": 1,
-   "n2": 0,
-   "name": "S1",
-   "value": 0.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 0,
-   "n2": 8,
-   "name": "R10",
-   "value": 1500.0
+   "value": 390.0
   }
  ],
  "perception_partner": "c0115-L0-P3",
@@ -138,7 +119,7 @@
  "question_key": {
   "skill": "D3"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D3",
  "skill_name": "resistor_overpower",
@@ -147,161 +128,132 @@
   "diode_on": {},
   "diode_state_method_A": "iterative",
   "resistor_power_W": {
-   "R1": 0.0001224903929,
-   "R10": 0.0,
-   "R2": 0.001243770364,
-   "R3": 0.002364367434,
-   "R4": 9.567655934e-05,
-   "R5": 0.0001383543956,
-   "R6": 4.685642595e-07,
-   "R7": 8.16602619e-05,
-   "R8": 0.002653958512,
-   "R9": 0.003198360258
+   "R1": 2.415566523e-05,
+   "R2": 0.00136262727,
+   "R3": 2.603867517e-05,
+   "R4": 4.086208208e-05,
+   "R5": 6.315143291e-06,
+   "R6": 9.070378793e-06,
+   "R7": 1.110796124e-08,
+   "R8": 0.0,
+   "R9": 2.415566523e-05
   },
-  "supply_current_A": 0.0008249375618,
-  "supply_current_B": 0.0008249375618,
-  "supply_current_B_exact": "6176999854071/7487839250000000"
+  "supply_current_A": 0.0002488726646,
+  "supply_current_B": 0.0002488726646,
+  "supply_current_B_exact": "11598/46602145"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 12.0
+   "volts": 6.0
   },
-  "bypass": "whole",
+  "bypass": null,
   "circuit_id": "c0115",
   "components": {
    "R1": {
     "kind": "R",
-    "label": "180 Ω",
-    "label_style": "plain",
-    "value": 180
-   },
-   "R10": {
-    "kind": "R",
-    "label": "1500 Ω",
-    "label_style": "plain",
-    "stub": true,
-    "value": 1500
+    "label": "390R",
+    "label_style": "rkm",
+    "value": 390
    },
    "R2": {
     "kind": "R",
-    "label": "15000 Ω",
-    "label_style": "plain",
-    "value": 15000
+    "label": "22kΩ",
+    "label_style": "kohm",
+    "value": 22000
    },
    "R3": {
     "kind": "R",
-    "label": "8200 Ω",
-    "label_style": "plain",
-    "value": 8200
+    "label": "2.7kΩ",
+    "label_style": "kohm",
+    "value": 2700
    },
    "R4": {
     "kind": "R",
-    "label": "1.2kΩ",
+    "label": "1.8kΩ",
     "label_style": "kohm",
-    "value": 1200
+    "value": 1800
    },
    "R5": {
     "kind": "R",
-    "label": "470Ω",
-    "label_style": "kohm",
-    "value": 470
+    "label": "680R",
+    "label_style": "rkm",
+    "value": 680
    },
    "R6": {
     "kind": "R",
-    "label": "15000 Ω",
+    "label": "390 Ω",
     "label_style": "plain",
-    "value": 15000
+    "value": 390
    },
    "R7": {
     "kind": "R",
-    "label": "120Ω",
-    "label_style": "kohm",
-    "value": 120
+    "label": "3300 Ω",
+    "label_style": "plain",
+    "value": 3300
    },
    "R8": {
     "kind": "R",
-    "label": "3.9kΩ",
-    "label_style": "kohm",
-    "value": 3900
+    "label": "12k",
+    "label_style": "rkm",
+    "stub": true,
+    "value": 12000
    },
    "R9": {
     "kind": "R",
-    "label": "4k7",
+    "label": "390R",
     "label_style": "rkm",
-    "value": 4700
-   },
-   "S1": {
-    "closed": false,
-    "kind": "SW"
+    "value": 390
    }
   },
   "family": "bridge",
   "has_distractor": true,
   "low_ohm": false,
-  "n_components": 11,
+  "n_components": 9,
   "profile": "resistive",
   "tier": "L4",
   "tree": {
    "c": [
     {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
      "c": [
       {
-       "c": [
-        {
-         "n": "R1",
-         "t": "L"
-        },
-        {
-         "c": [
-          {
-           "n": "R2",
-           "t": "L"
-          },
-          {
-           "n": "R3",
-           "t": "L"
-          },
-          {
-           "n": "R4",
-           "t": "L"
-          },
-          {
-           "n": "R5",
-           "t": "L"
-          },
-          {
-           "n": "R6",
-           "t": "L"
-          }
-         ],
-         "t": "B"
-        },
-        {
-         "n": "R7",
-         "t": "L"
-        },
-        {
-         "n": "R8",
-         "t": "L"
-        },
-        {
-         "n": "R9",
-         "t": "L"
-        }
-       ],
-       "t": "S"
+       "n": "R3",
+       "t": "L"
       },
       {
-       "n": "S1",
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      },
+      {
+       "n": "R6",
+       "t": "L"
+      },
+      {
+       "n": "R7",
        "t": "L"
       }
      ],
-     "t": "P"
+     "t": "B"
     },
     {
-     "n": "R10",
+     "n": "R8",
      "t": "X"
+    },
+    {
+     "n": "R9",
+     "t": "L"
     }
    ],
    "t": "S"
@@ -310,9 +262,9 @@
  "style": {
   "elem_len": 3.0,
   "font": "DejaVu Sans",
-  "fontsize": 11,
-  "kicad": true,
-  "lw": 1.0,
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 2.5,
   "net_split": false,
   "netlabels": false,
   "scan": false,
@@ -332,8 +284,7 @@
   "R6",
   "R7",
   "R8",
-  "R9",
-  "R10"
+  "R9"
  ],
  "variant": "L0"
 }

@@ -1,6 +1,6 @@
 {
-  "_comment": "Zero-cost plan, verified 2026-12-05 with `python -m circuitsight models`: Gemini 3.8 Flash (free tier) and Qwen 3.8 27B on Groq (free tier; the only vision model the Groq key offers - Llama 4 Scout, Qwen 3.6 and Llama 4 Maverick are not available). OpenAI/Anthropic/OpenRouter are optional and skipped without a key. rpm = our self-imposed request cap per model. Override any id with the env var in id_env.",
-  "prompt_version": "v1",
+  "_comment": "Zero-cost plan (free tiers only, never billing). `python -m circuitsight models` verifies every id and image input and writes results/models_check.json. rpm = our own request cap. `sample` = size of the seeded stratified sample (equal per skill) a quota-limited model gets instead of the full benchmark; 0 = full benchmark. Every sample of 150 is the same 150 tasks as the netlist-as-text control. `netlist` = also run that control. A missing key skips the model and is logged. Override any id with the env var in id_env.",
+  "prompt_version": "v3",
   "models": [
     {
       "name": "gemini-flash",
@@ -24,7 +24,38 @@
         "preview"
       ],
       "enabled": true,
-      "verified": "2026-12-05: newest Flash listed for the key; answered the probe image correctly"
+      "verified": "2026-12-05: newest Flash listed for the key; answered the probe image correctly",
+      "sample": 20,
+      "netlist": false,
+      "quota": "20 requests/day on the free tier (resets midnight Pacific)"
+    },
+    {
+      "name": "gemini-flash-lite",
+      "provider": "gemini",
+      "id": "gemini-3.5-flash-lite",
+      "id_env": "CS_GEMINI_LITE_MODEL",
+      "key_env": "GEMINI_API_KEY",
+      "rpm": 10,
+      "free_tier": true,
+      "enabled": true,
+      "sample": 0,
+      "netlist": true,
+      "verified": "2026-12-06: listed for the key; answered the probe image correctly (2.7 s)",
+      "quota": "separate per-model free quota from gemini-3.8-flash"
+    },
+    {
+      "name": "gemma-4-31b",
+      "provider": "gemini",
+      "id": "gemma-4-31b-it",
+      "id_env": "CS_GEMMA_MODEL",
+      "key_env": "GEMINI_API_KEY",
+      "rpm": 4,
+      "free_tier": true,
+      "enabled": true,
+      "sample": 150,
+      "netlist": true,
+      "verified": "2026-12-06: open-weights Gemma 4 31B via the Gemini API; answered the probe image (about 50 s per answer)",
+      "quota": "separate per-model free quota; slow (writes out its reasoning), so the 150-task sample"
     },
     {
       "name": "groq-llama-4-scout",
@@ -35,7 +66,9 @@
       "rpm": 25,
       "free_tier": true,
       "enabled": false,
-      "verified": "2026-12-05: not offered to this Groq key (absent from /openai/v1/models)"
+      "verified": "2026-12-05: not offered to this Groq key (absent from /openai/v1/models)",
+      "sample": 0,
+      "netlist": true
     },
     {
       "name": "groq-qwen3.8-27b",
@@ -47,7 +80,10 @@
       "free_tier": true,
       "enabled": true,
       "verified": "2026-12-05: the only vision model on this Groq key; answered the probe image correctly. Headers: 1000 requests/day, 8000 tokens/min; ~1130 tokens per image task, so rpm 6",
-      "replaces": "qwen/qwen3.6-27b (not offered)"
+      "replaces": "qwen/qwen3.6-27b (not offered)",
+      "sample": 150,
+      "netlist": true,
+      "quota": "~200K tokens/day rolling (~1130 tokens per image task): covers ~150 image tasks + part of the control per day"
     },
     {
       "name": "groq-llama-4-maverick",
@@ -58,7 +94,12 @@
       "rpm": 25,
       "free_tier": true,
       "enabled": false,
-      "verified": "2026-12-05: not offered to this Groq key (absent from /openai/v1/models)"
+      "verified": "2026-12-05: not offered to this Groq key (absent from /openai/v1/models)",
+      "sample": 0,
+      "netlist": true,
+      "fallback_for": [
+        "groq-llama-4-scout"
+      ]
     },
     {
       "name": "gpt-6.2-astra",
@@ -83,6 +124,82 @@
       "id_env": "CS_OPENROUTER_MODEL",
       "key_env": "OPENROUTER_API_KEY",
       "optional": true
+    },
+    {
+      "name": "mistral-small",
+      "provider": "mistral",
+      "id": "mistral-small-latest",
+      "id_env": "CS_MISTRAL_MODEL",
+      "key_env": "MISTRAL_API_KEY",
+      "rpm": 50,
+      "free_tier": true,
+      "enabled": true,
+      "sample": 0,
+      "netlist": true,
+      "candidates": [
+        "mistral-small-latest",
+        "mistral-medium-latest",
+        "pixtral-12b-latest",
+        "pixtral-large-latest"
+      ],
+      "quota": "free Experiment plan: about 1 request/s"
+    },
+    {
+      "name": "github-gpt-4.1",
+      "provider": "github",
+      "id": "openai/gpt-4.1",
+      "id_env": "CS_GITHUB_MODEL_1",
+      "key_env": "GITHUB_TOKEN",
+      "rpm": 8,
+      "free_tier": true,
+      "enabled": true,
+      "sample": 50,
+      "netlist": false,
+      "quota": "GitHub Models free: high tier, ~50 requests/day, 10/min"
+    },
+    {
+      "name": "github-gpt-4o",
+      "provider": "github",
+      "id": "openai/gpt-4o",
+      "id_env": "CS_GITHUB_MODEL_2",
+      "key_env": "GITHUB_TOKEN",
+      "rpm": 8,
+      "free_tier": true,
+      "enabled": true,
+      "sample": 50,
+      "netlist": false,
+      "quota": "GitHub Models free: high tier, ~50 requests/day, 10/min"
+    },
+    {
+      "name": "github-gpt-4.1-mini",
+      "provider": "github",
+      "id": "openai/gpt-4.1-mini",
+      "id_env": "CS_GITHUB_MODEL_3",
+      "key_env": "GITHUB_TOKEN",
+      "rpm": 12,
+      "free_tier": true,
+      "enabled": true,
+      "sample": 150,
+      "netlist": false,
+      "quota": "GitHub Models free: low tier, ~150 requests/day, 15/min"
+    },
+    {
+      "name": "nvidia-vision",
+      "provider": "nvidia",
+      "id": "meta/llama-4-maverick-17b-128e-instruct",
+      "id_env": "CS_NVIDIA_MODEL",
+      "key_env": "NVIDIA_API_KEY",
+      "rpm": 20,
+      "free_tier": true,
+      "enabled": false,
+      "optional": true,
+      "sample": 150,
+      "netlist": false,
+      "candidates": [
+        "meta/llama-4-maverick-17b-128e-instruct",
+        "meta/llama-3.2-90b-vision-instruct"
+      ],
+      "note": "fallback only: enabled by `models --write` if a primary model is unavailable"
     },
     {
       "name": "baseline-random",

@@ -1,0 +1,10 @@
+{
+ "raw": "To find the total equivalent resistance seen by the battery, we examine the circuit connections for resistors R1 ($330\\,\\Omega$) and R2 ($100\\,\\Omega$). Both resistors are connected in parallel across the positive and negative terminals of the 12 V battery.\n\nUsing the parallel resistance formula:\n$R_{eq} = \\frac{R_1 \\times R_2}{R_1 + R_2} = \\frac{330 \\times 100}{330 + 100} = \\frac{33000}{430} \\approx 76.74\\,\\Omega$\n\n77",
+ "error": null,
+ "latency_s": 2.47,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0064-L0-R1",
+ "mode": "image",
+ "prompt_version": "v3"
+}

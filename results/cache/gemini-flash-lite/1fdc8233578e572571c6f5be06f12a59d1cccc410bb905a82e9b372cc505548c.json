@@ -1,0 +1,10 @@
+{
+ "raw": "To find the total number of resistors, we locate each resistor symbol labeled with an 'R' prefix:\n- R1 (1k2)\n- R2 (12k)\n- R3 (4k7)\n- R4 (8k2)\n- R5 (3k3)\n\nCounting these symbols gives a total of 5 resistors.\n\n5",
+ "error": null,
+ "latency_s": 2.6,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0156-L0-P1",
+ "mode": "image",
+ "prompt_version": "v3"
+}

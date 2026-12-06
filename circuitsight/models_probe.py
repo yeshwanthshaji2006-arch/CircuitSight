@@ -18,6 +18,7 @@ import io
 import json
 import os
 import re
+import time
 
 from PIL import Image
 
@@ -142,16 +143,61 @@ def run(write=False, log=print):
     else:
         log("Gemini: GEMINI_API_KEY not set - skipped")
 
+    # ---------------- Mistral / GitHub Models / NVIDIA: probe the configured id, then its candidates
+    for prov in ("mistral", "github", "nvidia"):
+        ms = [m for m in cfg["models"] if m["provider"] == prov]
+        if not ms:
+            continue
+        key_env = ms[0]["key_env"]
+        k = os.environ.get(key_env)
+        if not k:
+            log(f"{prov}: {key_env} not set - skipped")
+            for m in ms:
+                report.append((m["name"], m["id"], "skipped_no_key", f"{key_env} not set"))
+            continue
+        try:
+            listed = providers.list_models(prov, k)
+            ids = {(x.get("id") or x.get("name") or "") for x in listed}
+            log(f"{prov}: {len(ids)} models listed")
+        except Exception as exc:  # listing is a convenience; the image probe below is what counts
+            ids = set()
+            log(f"{prov}: could not list models ({str(exc)[:120]})")
+        for m in ms:
+            chosen = None
+            for cid in [m["id"]] + [c for c in m.get("candidates", []) if c != m["id"]]:
+                status, detail = probe(prov, cid, k)
+                note = "" if not ids else (" (listed)" if cid in ids else " (not in list)")
+                log(f"  {m['name']:24s} {cid:48s} {status:15s} {detail}{note}")
+                report.append((m["name"], cid, status, detail))
+                if status == "ok_vision":
+                    chosen = cid
+                    break
+            if chosen:
+                m["id"] = chosen
+                if not m.get("optional"):
+                    m["enabled"] = True
+            elif not m.get("optional"):
+                m["enabled"] = False
+                log(f"  -> {m['name']} disabled (no candidate answered the image probe)")
+
     if write:
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(cfg, f, indent=2, ensure_ascii=False)
             f.write("\n")
         log(f"models.json updated")
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    with open(os.path.join(ROOT, "results", "model_probe.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump([{"name": a, "id": b, "status": c, "detail": d,
-                    "rate_limit_headers": LIMITS.get(("groq" if "groq" in a else "gemini", b), {})}
-                   for a, b, c, d in report], f, indent=1)
+    prov_of = {m["name"]: m["provider"] for m in cfg["models"]}
+    for m in cfg["models"]:  # models not probed at all: say why
+        if m["provider"] != "baseline" and not any(r[0] == m["name"] for r in report):
+            why = (f"{m['key_env']} not set" if not os.environ.get(m["key_env"] or "")
+                   else "not probed (optional provider)")
+            report.append((m["name"], m["id"], "skipped", why))
+    check = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "prompt_version": cfg.get("prompt_version"),
+             "models": [{"name": a, "provider": prov_of.get(a), "id": b, "status": c, "detail": d,
+                         "rate_limit_headers": LIMITS.get((prov_of.get(a), b), {})} for a, b, c, d in report]}
+    for fn, obj in (("models_check.json", check), ("model_probe.json", check["models"])):
+        with open(os.path.join(ROOT, "results", fn), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(obj, f, indent=1)
     for (prov, mid), h in LIMITS.items():
         if h:
             log(f"  limits {prov}:{mid}: " + ", ".join(f"{k.replace('x-ratelimit-', '')}={v}" for k, v in h.items()))
@@ -160,6 +206,8 @@ def run(write=False, log=print):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument("action", nargs="?", default="check", choices=["check"],
+                    help="`models check` (the default): probe every model with a key -> results/models_check.json")
     ap.add_argument("--write", action="store_true", help="update models.json with the verified choices")
     a = ap.parse_args(argv)
     run(a.write)

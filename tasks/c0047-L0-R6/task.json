@@ -1,0 +1,212 @@
+{
+ "answer": "YES",
+ "answer_display": "YES",
+ "answer_type": "enum",
+ "category": "reasoning",
+ "choices": [
+  "YES",
+  "NO"
+ ],
+ "circuit_id": "c0047",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 6,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "regulator",
+ "image": "image.png",
+ "image_sha256": "37fa15c86dd9a289311ed1545bfd97853d1159626199bc6056c066c6c0b43cac",
+ "image_size": [
+  1024,
+  728
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 6.0
+  },
+  {
+   "closed": null,
+   "kind": "REG",
+   "n1": 1,
+   "n2": 2,
+   "n3": 0,
+   "name": "U1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 3,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  }
+ ],
+ "perception_partner": "c0047-L0-P1",
+ "question": "With the switches exactly as drawn, is LED D1 lit? Assume ideal parts: wires have zero resistance; a closed switch is a wire and an open switch is a break; a conducting LED drops exactly 2.0 V and is lit only above 1 mA; an NPN transistor either is off (no current) or conducts with V_BE = 0.7 V and, when saturated, V_CE = 0.2 V (current gain 100); the op-amp is ideal (no input current) and powered from +/-12 V, so its output cannot go beyond those rails; the 7805 regulator outputs 5 V when its input is at least 7 V, otherwise its input minus 2 V, and draws input current equal to its output current; the ESP32 GPIO pin draws no current. Answer with exactly one word: YES or NO.",
+ "question_key": {
+  "skill": "R6",
+  "target": "D1"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R6",
+ "skill_name": "active_led_state",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "U1": "drop"
+  },
+  "active_part_states_B": {
+   "U1": "drop"
+  },
+  "diode_on": {
+   "D1": true,
+   "D2": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 2.43902439,
+   "D2": 26.66666667
+  },
+  "named_node_voltage_V": {
+   "+5V": 4.0
+  },
+  "resistor_power_W": {
+   "R1": 0.00487804878,
+   "R2": 0.1066666667
+  },
+  "supply_current_A": 0.02910569106,
+  "supply_current_B": 0.02910569106,
+  "supply_current_B_exact": "179/6150"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 6.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "rail": "VIN",
+    "type": "reg",
+    "u": "U1"
+   },
+   {
+    "id": "b2",
+    "led": "D1",
+    "r": "R1",
+    "rail": "5V",
+    "sw": false,
+    "type": "ledcol"
+   },
+   {
+    "id": "b3",
+    "led": "D2",
+    "r": "R2",
+    "rail": "VIN",
+    "sw": false,
+    "type": "ledcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0047",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "820Ω",
+    "label_style": "kohm",
+    "value": 820
+   },
+   "R2": {
+    "kind": "R",
+    "label": "150Ω",
+    "label_style": "kohm",
+    "value": 150
+   },
+   "U1": {
+    "kind": "REG",
+    "part": "7805"
+   }
+  },
+  "dots": [],
+  "family": "regulator",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 5,
+  "profile": "module",
+  "rails_as_labels": true,
+  "testpoints": [],
+  "tier": "L2",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": true,
+  "scan": true,
+  "sketch": false
+ },
+ "task_id": "c0047-L0-R6",
+ "tier": "L2",
+ "tolerance": null,
+ "twin_group": "c0047-R6",
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

@@ -1,0 +1,225 @@
+{
+ "answer": [
+  "D1"
+ ],
+ "answer_display": "D1",
+ "answer_type": "labelset",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0090",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 7,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "switch_led",
+ "image": "image.png",
+ "image_sha256": "a4c6a8500af2fcf4d9434027bd0681823d80787228bf1fdee6ce11a219f249df",
+ "image_size": [
+  1024,
+  362
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0090-mp",
+ "minimal_pair_role": "base",
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 68.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 3,
+   "n2": 2,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": false,
+   "kind": "SW",
+   "n1": 3,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 82.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 5,
+   "n2": 0,
+   "name": "S2",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": "c0090-L0-P3",
+ "question": "Which LEDs are connected backwards, that is, with the anode facing the battery's negative side so the battery can never push forward current through them? Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
+ "question_key": {
+  "skill": "R4"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R4",
+ "skill_name": "fault_reversed_led",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": false,
+   "D2": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": -4.499999847e-06,
+   "D2": 85.36585366
+  },
+  "resistor_power_W": {
+   "R1": 1.376999906e-15,
+   "R2": 0.5975609756
+  },
+  "supply_current_A": 0.08536585816,
+  "supply_current_B": 0.08536585816,
+  "supply_current_B_exact": "7000000607/82000002788"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": null,
+  "circuit_id": "c0090",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": true,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "68 Ω",
+    "label_style": "plain",
+    "value": 68
+   },
+   "R2": {
+    "kind": "R",
+    "label": "82 Ω",
+    "label_style": "plain",
+    "value": 82
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "switch_led",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 6,
+  "profile": "led",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "D1",
+       "t": "L"
+      },
+      {
+       "n": "S1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "c": [
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "D2",
+       "t": "L"
+      },
+      {
+       "n": "S2",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0090-L0-R4",
+ "tier": "L3",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": [
+  "D1",
+  "D2"
+ ],
+ "variant": "L0"
+}

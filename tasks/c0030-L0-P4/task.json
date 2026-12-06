@@ -1,0 +1,512 @@
+{
+ "answer": "NO",
+ "answer_display": "NO",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "YES",
+  "NO"
+ ],
+ "circuit_id": "c0030",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "board",
+ "image": "image.png",
+ "image_sha256": "3a8ed8c13d5e98e8ece460a79faa90f3ba074f495ef069f0bf81fc1d16a990be",
+ "image_size": [
+  2424,
+  731
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0030-dot",
+ "minimal_pair_role": "base",
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "REG",
+   "n1": 1,
+   "n2": 2,
+   "n3": 0,
+   "name": "U1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R1",
+   "value": 10000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 0,
+   "name": "R2",
+   "value": 12000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R3",
+   "value": 12000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R4",
+   "value": 8200.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 5,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R5",
+   "value": 1500.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 7,
+   "name": "R6",
+   "value": 180.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 8,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 8,
+   "n2": 0,
+   "n3": 6,
+   "name": "Q1",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 9,
+   "name": "R7",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 9,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 10,
+   "name": "R8",
+   "value": 18000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 10,
+   "n2": 0,
+   "name": "R9",
+   "value": 15000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 10,
+   "n2": 11,
+   "name": "R10",
+   "value": 5600.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 12,
+   "name": "R11",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 12,
+   "n2": 13,
+   "name": "D3",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 13,
+   "n2": 0,
+   "n3": 11,
+   "name": "Q2",
+   "value": 100.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 14,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 14,
+   "n2": 15,
+   "name": "R12",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 15,
+   "n2": 0,
+   "name": "D4",
+   "value": 2.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at test points TP1 and TP2. Are they electrically connected by wires alone, that is, on the same net? Wires that cross without a junction dot are NOT connected; a dot marks a connection. Answer with exactly one word: YES or NO.",
+ "question_key": {
+  "skill": "P4"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "P4",
+ "skill_name": "connectivity",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "Q1": "sat",
+   "Q2": "sat",
+   "U1": "reg"
+  },
+  "active_part_states_B": {
+   "Q1": "sat",
+   "Q2": "sat",
+   "U1": "reg"
+  },
+  "diode_on": {
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "D4": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 37.77777778,
+   "D2": 46.66666667,
+   "D3": 2.8,
+   "D4": 8.536585366
+  },
+  "named_node_voltage_V": {
+   "+5V": 5.0,
+   "GPIO": 4.909090909
+  },
+  "resistor_power_W": {
+   "R1": 0.001673553719,
+   "R10": 7.292590556e-05,
+   "R11": 0.00784,
+   "R12": 0.05975609756,
+   "R2": 0.002008264463,
+   "R3": 0.0023821194,
+   "R4": 0.00162778159,
+   "R5": 0.04592666667,
+   "R6": 0.2568888889,
+   "R7": 0.3266666667,
+   "R8": 0.0007445863298,
+   "R9": 0.0001195370171
+  },
+  "supply_current_A": 0.1023723847,
+  "supply_current_B": 0.1023723847,
+  "supply_current_B_exact": "63624216383/621497844000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "rail": "VIN",
+    "type": "reg",
+    "u": "U1"
+   },
+   {
+    "id": "b2",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b3",
+    "type": "div"
+   },
+   {
+    "id": "b3",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b4",
+    "r1": "R3",
+    "r2": "R4",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   },
+   {
+    "id": "b5",
+    "led": "D1",
+    "q": "Q1",
+    "rail": "VIN",
+    "rb": "R5",
+    "rc": "R6",
+    "sw": false,
+    "sw_name": "S1",
+    "type": "npn_sw"
+   },
+   {
+    "id": "b6",
+    "led": "D2",
+    "r": "R7",
+    "rail": "VIN",
+    "sw": false,
+    "type": "ledcol"
+   },
+   {
+    "id": "b7",
+    "led": "D3",
+    "q": "Q2",
+    "ra": "R8",
+    "rail": "5V",
+    "rb": "R10",
+    "rb2": "R9",
+    "rc": "R11",
+    "sw": false,
+    "type": "npn_div"
+   },
+   {
+    "id": "b8",
+    "led": "D4",
+    "r": "R12",
+    "rail": "VIN",
+    "sw": true,
+    "sw_name": "S2",
+    "type": "ledcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0030",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D3": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D4": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "Q1": {
+    "kind": "NPN"
+   },
+   "Q2": {
+    "kind": "NPN"
+   },
+   "R1": {
+    "kind": "R",
+    "label": "10k",
+    "label_style": "rkm",
+    "value": 10000
+   },
+   "R10": {
+    "kind": "R",
+    "label": "5.6kΩ",
+    "label_style": "kohm",
+    "value": 5600
+   },
+   "R11": {
+    "kind": "R",
+    "label": "1kΩ",
+    "label_style": "kohm",
+    "value": 1000
+   },
+   "R12": {
+    "kind": "R",
+    "label": "820 Ω",
+    "label_style": "plain",
+    "value": 820
+   },
+   "R2": {
+    "kind": "R",
+    "label": "12k",
+    "label_style": "rkm",
+    "value": 12000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "12k",
+    "label_style": "rkm",
+    "value": 12000
+   },
+   "R4": {
+    "kind": "R",
+    "label": "8.2kΩ",
+    "label_style": "kohm",
+    "value": 8200
+   },
+   "R5": {
+    "kind": "R",
+    "label": "1500 Ω",
+    "label_style": "plain",
+    "value": 1500
+   },
+   "R6": {
+    "kind": "R",
+    "label": "180R",
+    "label_style": "rkm",
+    "value": 180
+   },
+   "R7": {
+    "kind": "R",
+    "label": "150Ω",
+    "label_style": "kohm",
+    "value": 150
+   },
+   "R8": {
+    "kind": "R",
+    "label": "18000 Ω",
+    "label_style": "plain",
+    "value": 18000
+   },
+   "R9": {
+    "kind": "R",
+    "label": "15k",
+    "label_style": "rkm",
+    "value": 15000
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "U1": {
+    "kind": "REG",
+    "part": "7805"
+   }
+  },
+  "dots": [],
+  "family": "board",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 21,
+  "profile": "module",
+  "rails_as_labels": true,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b2:g",
+     "on": "signal"
+    }
+   },
+   {
+    "name": "TP2",
+    "side": "right",
+    "where": {
+     "above": true,
+     "block": "b4",
+     "net": "VIN",
+     "on": "spine"
+    }
+   },
+   {
+    "crossing": "b2xb4@VIN"
+   }
+  ],
+  "tier": "L5",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": false,
+  "netlabels": true,
+  "scan": true,
+  "sketch": false
+ },
+ "task_id": "c0030-L0-P4",
+ "tier": "L5",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

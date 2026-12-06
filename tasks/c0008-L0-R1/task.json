@@ -76,7 +76,7 @@
  "question_key": {
   "skill": "R1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R1",
  "skill_name": "equivalent_resistance",

@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than 0.25 W, we calculate the power for each resistor connected across the 12 V voltage source in parallel:\n\n1. **For R1 ($330\\,\\Omega$):**\n   $$P_1 = \\frac{V^2}{R_1} = \\frac{12^2}{330} = \\frac{144}{330} \\approx 0.436\\text{ W}$$\n   Since $0.436\\text{ W} > 0.25\\text{ W}$, R1 exceeds the rating.\n\n2. **For R2 ($100\\,\\Omega$):**\n   $$P_2 = \\frac{V^2}{R_2} = \\frac{12^2}{100} = \\frac{144}{100} = 1.44\\text{ W}$$\n   Since $1.44\\text{ W} > 0.25\\text{ W}$, R2 exceeds the rating.\n\nBoth resistors exceed the 0.25 W power rating.\n\nR1, R2",
+ "error": null,
+ "latency_s": 2.96,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0064-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

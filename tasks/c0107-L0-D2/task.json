@@ -162,12 +162,12 @@
    "value": 2.0
   }
  ],
- "perception_partner": "c0107-L0-P2",
+ "perception_partner": "c0107-L0-P3",
  "question": "Design review: every LED is rated for a maximum forward current of 20 mA. With the switches exactly as drawn, which LEDs carry more than 20 mA? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
  "question_key": {
   "skill": "D2"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D2",
  "skill_name": "led_overcurrent",

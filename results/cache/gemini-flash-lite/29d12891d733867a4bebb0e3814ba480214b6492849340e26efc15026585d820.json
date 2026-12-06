@@ -1,0 +1,10 @@
+{
+ "raw": "To find which resistors dissipate more than $0.25\\text{ W}$, we calculate the power $P = \\frac{V^2}{R}$ for each resistor across the $9\\text{ V}$ source:\n\n- **R1 (120 $\\Omega$):** $P = \\frac{9^2}{120} = \\frac{81}{120} = 0.675\\text{ W}$ (> 0.25 W)\n- **R2 (1 k$\\Omega$):** $P = \\frac{9^2}{1000} = 0.081\\text{ W}$ (< 0.25 W)\n- **R3 (33 $\\Omega$):** $P = \\frac{9^2}{33} = \\frac{81}{33} \\approx 2.45\\text{ W}$ (> 0.25 W)\n- **R4 (180 $\\Omega$):** $P = \\frac{9^2}{180} = \\frac{81}{180} = 0.45\\text{ W}$ (> 0.25 W)\n\nR1, R3, and R4 all exceed the 0.25 W power rating.\n\nR1, R3, R4",
+ "error": null,
+ "latency_s": 3.2,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0065-M1-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

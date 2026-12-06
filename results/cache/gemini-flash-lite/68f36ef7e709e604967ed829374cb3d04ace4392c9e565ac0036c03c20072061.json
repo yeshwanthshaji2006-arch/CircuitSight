@@ -1,0 +1,10 @@
+{
+ "raw": "To find the current through resistor $R1$, we analyze the circuit configuration:\n- The voltage source $BT1$ provides $9\\text{V}$.\n- Switch $SW1$ is open, so no current flows through the top branch containing $R3$.\n- Resistors $R1$ ($120\\,\\Omega$) and $R2$ ($100\\,\\Omega$) are connected in parallel directly across the $9\\text{V}$ source.\n- Using Ohm's law, the current through $R1$ is $I_{R1} = \\frac{V}{R1} = \\frac{9\\text{V}}{120\\,\\Omega} = 0.075\\text{A} = 75\\text{mA}$.\n\n75",
+ "error": null,
+ "latency_s": 2.25,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0097-L2-R2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

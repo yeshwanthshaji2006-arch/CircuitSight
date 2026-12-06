@@ -1,13 +1,13 @@
 {
- "answer": 1,
- "answer_display": "1",
+ "answer": 4,
+ "answer_display": "4",
  "answer_type": "int",
  "category": "perception",
  "choices": null,
  "circuit_id": "c0049",
  "counterfactuals": {},
  "evidence": {
-  "checked": 1,
+  "checked": 4,
   "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
@@ -79,12 +79,12 @@
   }
  ],
  "perception_partner": null,
- "question": "How many switches are in this schematic? Answer with only an integer.",
+ "question": "How many resistors are drawn in this schematic? Count every resistor symbol, including any that is not connected at both ends. Answer with only an integer.",
  "question_key": {
-  "kind": "SW",
+  "kind": "R",
   "skill": "P1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P1",
  "skill_name": "component_count",

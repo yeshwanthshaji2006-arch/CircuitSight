@@ -1,6 +1,6 @@
-"""Build `viewer.html`: a single offline page to browse the benchmark and the model answers.
+"""Build `tools/viewer.html`: a single offline page to browse the benchmark and the model answers.
 
-    python -m circuitsight viewer            # writes viewer.html next to tasks/, then open it in a browser
+    python -m circuitsight viewer            # writes tools/viewer.html, then open it in a browser
 
 No server and no network: the page embeds the task metadata and model answers as JSON and loads
 the PNGs from tasks/ by relative path, so it works by double-clicking the file.
@@ -78,8 +78,13 @@ def _validation(validation_dir):
     }
 
 
-def build(tasks_dir="tasks", results_dir="results", validation_dir="validation", out="viewer.html"):
+def build(tasks_dir="tasks", results_dir="results", validation_dir="validation", out="tools/viewer.html"):
     tasks = _load_tasks(tasks_dir)
+    root = os.path.dirname(tasks_dir) or "."
+    out_dir = os.path.dirname(out) or "."
+    os.makedirs(out_dir, exist_ok=True)
+    for t in tasks:  # image paths relative to wherever the page is written
+        t["img"] = os.path.relpath(os.path.join(root, t["img"]), out_dir).replace(os.sep, "/")
     res, models = _load_results(results_dir)
     data = {"tasks": tasks, "results": res, "models": models, "validation": _validation(validation_dir),
             "cats": CAT_LABEL}
@@ -95,7 +100,7 @@ def main(argv=None):
     ap.add_argument("--tasks", default="tasks")
     ap.add_argument("--results", default="results")
     ap.add_argument("--validation", default="validation")
-    ap.add_argument("--out", default="viewer.html")
+    ap.add_argument("--out", default="tools/viewer.html")
     a = ap.parse_args(argv)
     out, n, m = build(a.tasks, a.results, a.validation, a.out)
     print(f"wrote {out}: {n} tasks, {m} model answers - open it in a browser")

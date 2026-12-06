@@ -1,62 +1,25 @@
 {
- "time": "2026-12-05 17:38:01",
+ "time": "2026-12-06 13:50:46",
  "tasks": 100,
  "text_only": true,
- "offline": true,
+ "mode": "text-only",
+ "offline": false,
+ "selection": "text-only seeded sample of 100 base drawings",
  "models": [
   {
-   "model": "gemini-flash__textonly",
-   "rows": 0,
+   "model": "gemini-flash-lite__textonly",
+   "rows": 100,
+   "accuracy": 0.32,
+   "file": "results\\raw\\gemini-flash-lite__textonly.jsonl",
    "stats": {
-    "skipped_no_cache": 100
+    "api_call": 37,
+    "cache_hit": 63
    },
-   "status": "partial",
-   "stop_reason": null
-  },
-  {
-   "model": "groq-llama-4-scout__textonly",
-   "rows": 0,
-   "stats": {
-    "skipped_no_cache": 100
-   },
-   "status": "partial",
-   "stop_reason": null
-  },
-  {
-   "model": "groq-qwen3.6-27b__textonly",
-   "rows": 0,
-   "stats": {
-    "skipped_no_cache": 100
-   },
-   "status": "partial",
-   "stop_reason": null
-  },
-  {
-   "model": "gpt-6.2-astra__textonly",
-   "rows": 0,
-   "stats": {
-    "skipped_no_cache": 100
-   },
-   "status": "partial",
-   "stop_reason": null
-  },
-  {
-   "model": "claude-opus-5-5__textonly",
-   "rows": 0,
-   "stats": {
-    "skipped_no_cache": 100
-   },
-   "status": "partial",
-   "stop_reason": null
-  },
-  {
-   "model": "qwen3-vl-235b__textonly",
-   "rows": 0,
-   "stats": {
-    "skipped_no_cache": 100
-   },
-   "status": "partial",
-   "stop_reason": null
+   "status": "complete",
+   "stop_reason": null,
+   "selection": "text-only seeded sample of 100 base drawings",
+   "planned": 100,
+   "time": "2026-12-06 13:50:46"
   }
  ]
 }

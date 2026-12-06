@@ -1,0 +1,10 @@
+{
+ "raw": "To find which resistors dissipate more than $0.25\\text{ W}$, we calculate the power $P = \\frac{V^2}{R}$ for each resistor connected across the 5 V source.\n\n- **R1 ($56\\,\\Omega$):** $P_1 = \\frac{5^2}{56} \\approx \\frac{25}{56} \\approx 0.446\\text{ W} > 0.25\\text{ W}$\n- **R2 ($820\\,\\Omega$):** $P_2 = \\frac{5^2}{820} \\approx 0.030\\text{ W} < 0.25\\text{ W}$\n- **R3 ($680\\,\\Omega$) and R4 ($82\\,\\Omega$)** are in series, totaling $R_{34} = 680 + 82 = 762\\,\\Omega$:\n  $P_{34} = \\frac{5^2}{762} \\approx 0.033\\text{ W} < 0.25\\text{ W}$\n\nOnly R1 exceeds the $0.25\\text{ W}$ power rating.\n\nR1",
+ "error": null,
+ "latency_s": 2.93,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0017-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,10 @@
+{
+ "raw": "To find which LEDs carry more than 20 mA:\n- SW1 is open, so no base current flows into transistor Q1, meaning Q1 is off and D1 carries 0 mA.\n- SW2 is closed. It connects the 12V supply through R3 ($330\\ \\Omega$) and LED D2 to ground.\n- Current through D2: $I = \\frac{12\\text{V} - V_{LED}}{R3} = \\frac{12\\text{V} - 2.0\\text{V}}{330\\ \\Omega} = \\frac{10\\text{V}}{330\\ \\Omega} \\approx 30.3\\text{mA}$.\nSince 30.3 mA exceeds the 20 mA maximum rating, D2 carries too much current.\n\nD2",
+ "error": null,
+ "latency_s": 4.17,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0004-L0-D2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R1 and R2 are wired, we look at their terminal connections. Both the left side of R1 and the left side of R2 are connected together at the same node. Similarly, both the right side of R1 and the right side of R2 are connected together at another common node. Since both ends of R1 are connected directly to the corresponding ends of R2, the two resistors are wired in parallel.\n\nparallel",
+ "error": null,
+ "latency_s": 2.65,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0088-L0-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,302 @@
+{
+ "answer": "NO",
+ "answer_display": "NO",
+ "answer_type": "enum",
+ "category": "design",
+ "choices": [
+  "YES",
+  "NO"
+ ],
+ "circuit_id": "c0043",
+ "counterfactuals": {
+  "ignored_switch": [
+   "NO"
+  ]
+ },
+ "evidence": {
+  "checked": 11,
+  "min_font_px": 15.555555555555555,
+  "problems": [],
+  "visible": true
+ },
+ "family": "series_parallel",
+ "image": "image.png",
+ "image_sha256": "a39bb77f80163c4d626ea3a6085d968421bb7e0cbefe0552a3941156d3f0ea80",
+ "image_size": [
+  1444,
+  329
+ ],
+ "layout": {
+  "mirror": false,
+  "parallel": true,
+  "perm_seed": "c0043-v2-0",
+  "series": true,
+  "spacing": 1.25,
+  "variant": 2
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R8",
+   "value": 120.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 0,
+   "name": "S2",
+   "value": 0.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 3,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R4",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 5,
+   "name": "R2",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R3",
+   "value": 82.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R5",
+   "value": 39.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 8,
+   "name": "R1",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 8,
+   "n2": 9,
+   "name": "R6",
+   "value": 39.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 9,
+   "n2": 0,
+   "name": "R7",
+   "value": 56.0
+  }
+ ],
+ "perception_partner": "c0043-L2-P1",
+ "question": "Design review: with the switches exactly as drawn, is there a short circuit across the battery, that is, a path from one battery terminal to the other made only of wires and closed switches, with no resistor, LED or diode in it? Answer with exactly one word: YES or NO.",
+ "question_key": {
+  "skill": "D4"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "D4",
+ "skill_name": "source_short",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.02216625926,
+   "R2": 0.02216625926,
+   "R3": 0.01817633259,
+   "R4": 0.08644841111,
+   "R5": 0.008644841111,
+   "R6": 0.008644841111,
+   "R7": 0.01241310519,
+   "R8": 1.2
+  },
+  "supply_current_A": 0.1148883375,
+  "supply_current_B": 0.1148883375,
+  "supply_current_B_exact": "463/4030"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "bypass": null,
+  "circuit_id": "c0043",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "100R",
+    "label_style": "rkm",
+    "value": 100
+   },
+   "R2": {
+    "kind": "R",
+    "label": "100 Ω",
+    "label_style": "plain",
+    "value": 100
+   },
+   "R3": {
+    "kind": "R",
+    "label": "82Ω",
+    "label_style": "kohm",
+    "value": 82
+   },
+   "R4": {
+    "kind": "R",
+    "label": "390 Ω",
+    "label_style": "plain",
+    "value": 390
+   },
+   "R5": {
+    "kind": "R",
+    "label": "39Ω",
+    "label_style": "kohm",
+    "value": 39
+   },
+   "R6": {
+    "kind": "R",
+    "label": "39 Ω",
+    "label_style": "plain",
+    "value": 39
+   },
+   "R7": {
+    "kind": "R",
+    "label": "56Ω",
+    "label_style": "kohm",
+    "value": 56
+   },
+   "R8": {
+    "kind": "R",
+    "label": "120Ω",
+    "label_style": "kohm",
+    "value": 120
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "series_parallel",
+  "has_distractor": false,
+  "low_ohm": true,
+  "n_components": 10,
+  "profile": "resistive",
+  "tier": "L4",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "S1",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      },
+      {
+       "n": "R6",
+       "t": "L"
+      },
+      {
+       "n": "R7",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "c": [
+      {
+       "n": "R8",
+       "t": "L"
+      },
+      {
+       "n": "S2",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": true
+ },
+ "task_id": "c0043-L2-D4",
+ "tier": "L4",
+ "tolerance": null,
+ "twin_group": "c0043-D4",
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L2"
+}

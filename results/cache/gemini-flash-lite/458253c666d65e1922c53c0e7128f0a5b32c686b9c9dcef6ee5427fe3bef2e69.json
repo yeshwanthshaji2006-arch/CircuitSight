@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how many switches are drawn in the closed position, let's examine each switch in the schematic:\n- **S1**: The lever connects the two terminal contacts, making a continuous path. Thus, S1 is **closed**.\n- **S2**: The lever is angled open, breaking the circuit path. Thus, S2 is **open**.\n- **S3**: The lever is angled open, breaking the circuit path. Thus, S3 is **open**.\n\nOnly switch S1 is closed.\n\n1",
+ "error": null,
+ "latency_s": 3.85,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0085-L0-P1",
+ "mode": "image",
+ "prompt_version": "v3"
+}

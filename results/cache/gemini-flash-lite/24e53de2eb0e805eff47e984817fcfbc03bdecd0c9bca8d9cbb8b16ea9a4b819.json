@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R1 and R2 are wired, we trace their connections:\n- Both the left-hand terminals of R1 and R2 are connected together at the same node.\n- Both the right-hand terminals of R1 and R2 are connected together at another common node.\n\nSince both terminals of R1 are directly connected to the corresponding terminals of R2, the two resistors share the same two common nodes, placing them in parallel across the voltage source.\n\nparallel",
+ "error": null,
+ "latency_s": 2.11,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0064-L0-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,10 @@
+{
+ "raw": "To find which LEDs carry more than 20 mA:\n- **D1:** SW1 is open, so no current flows through D1.\n- **D2:** Connected in series with R4 ($180\\,\\Omega$) directly across the 9V supply. Voltage drop across LED = 2.0 V. Voltage across R4 = $9\\text{ V} - 2.0\\text{ V} = 7.0\\text{ V}$. Current $I_{D2} = 7.0\\text{ V} / 180\\,\\Omega \\approx 38.9\\text{ mA}$, which exceeds 20 mA.\n- **D3:** SW2 is open, so no current flows through D3.\n\nNONE\nD2",
+ "error": null,
+ "latency_s": 3.47,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0029-L0-D2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,10 @@
+{
+ "raw": "*   V1: Battery (12V)\n    *   R1: Resistor (4.7 kΩ)\n    *   R2: Resistor (8.2 kΩ)\n    *   R3: Resistor (3.3 kΩ)\n    *   R4: Resistor (1 kΩ)\n    *   D1: LED\n    *   Q1: NPN Transistor\n\n    *   D1 is explicitly listed as an \"LED\".\n\n    *   Are there any other components listed as LEDs? No.\n    *   D1 is the only LED.\nThe netlist lists the following components:\n- V1: battery\n- R1: resistor\n- R2: resistor\n- R3: resistor\n- R4: resistor\n- D1: LED\n- Q1: NPN transistor\n\nThere is only one LED (D1) in the circuit.\n\n1",
+ "error": null,
+ "latency_s": 35.27,
+ "attempts": 2,
+ "model_id": "gemma-4-31b-it",
+ "task_id": "c0084-L0-P1",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

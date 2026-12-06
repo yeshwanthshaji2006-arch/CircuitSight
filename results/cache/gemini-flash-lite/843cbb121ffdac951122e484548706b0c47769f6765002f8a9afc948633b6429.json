@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors exceed the 0.25 W power rating, we calculate the power dissipated by each resistor with switch S1 closed (connecting node 2 to ground, node 0):\n\n- **R1** is connected directly across the 9 V battery (nodes 1 and 0):\n  $P_{R1} = \\frac{V^2}{R1} = \\frac{9^2}{120} = \\frac{81}{120} = 0.675\\text{ W}$ (Exceeds 0.25 W)\n\n- **R2** is connected directly across the 9 V battery (nodes 1 and 0):\n  $P_{R2} = \\frac{V^2}{R2} = \\frac{9^2}{100} = \\frac{81}{100} = 0.81\\text{ W}$ (Exceeds 0.25 W)\n\n- **R3** is connected between node 1 (9 V) and node 2 (ground through S1):\n  $P_{R3} = \\frac{V^2}{R3} = \\frac{9^2}{56} = \\frac{81}{56} \\approx 1.446\\text{ W}$ (Exceeds 0.25 W)\n\nAll three resistors dissipate more than 0.25 W.\n\nR1, R2, R3",
+ "error": null,
+ "latency_s": 2.09,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0097-L0-D3",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

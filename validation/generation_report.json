@@ -1,114 +1,181 @@
 {
  "seed": 42,
- "n_circuits_requested": 140,
- "seconds": 212.0,
- "tasks": 524,
+ "n_circuits_requested": 160,
+ "seconds": 470.2,
+ "tasks": 636,
  "by_skill": {
-  "D1": 23,
-  "D2": 27,
-  "D3": 44,
-  "D4": 35,
-  "P1": 61,
-  "P2": 69,
-  "P3": 62,
-  "R1": 58,
-  "R2": 78,
-  "R3": 30,
-  "R4": 37
+  "D1": 20,
+  "D2": 41,
+  "D3": 43,
+  "D4": 20,
+  "D5": 38,
+  "P1": 59,
+  "P2": 57,
+  "P3": 58,
+  "P4": 59,
+  "R1": 41,
+  "R2": 47,
+  "R3": 41,
+  "R4": 28,
+  "R5": 42,
+  "R6": 42
  },
  "by_tier": {
-  "L1": 122,
-  "L2": 148,
-  "L3": 123,
-  "L4": 131
+  "L1": 86,
+  "L2": 150,
+  "L3": 142,
+  "L4": 165,
+  "L5": 93
  },
  "by_family": {
-  "bridge": 84,
-  "ladder": 46,
-  "parallel": 95,
-  "series": 117,
-  "series_parallel": 72,
-  "switch_led": 110
+  "board": 93,
+  "bridge": 41,
+  "gpio": 95,
+  "ladder": 17,
+  "npn_led": 68,
+  "opamp": 28,
+  "parallel": 74,
+  "regulator": 62,
+  "series": 61,
+  "series_parallel": 44,
+  "switch_led": 53
  },
  "by_category": {
-  "design": 129,
-  "perception": 192,
-  "reasoning": 203
+  "design": 162,
+  "perception": 233,
+  "reasoning": 241
  },
  "by_answer_type": {
-  "enum": 97,
-  "float": 205,
-  "int": 61,
-  "labelset": 161
+  "enum": 217,
+  "float": 187,
+  "int": 59,
+  "labelset": 173
  },
- "twin_groups": 67,
- "minimal_pair_groups": 40,
- "unique_images": 232,
+ "twin_groups": 90,
+ "minimal_pair_groups": 58,
+ "unique_images": 278,
  "by_style": {
-  "clean": 232,
-  "kicad": 152,
-  "scan": 55,
-  "sketch": 85
+  "clean": 304,
+  "kicad": 154,
+  "scan": 84,
+  "sketch": 94
  },
  "by_netlabels": {
-  "net_labels": 117,
-  "wires_only": 407
+  "net_labels": 224,
+  "wires_only": 412
  },
  "design_balance": {
   "D1": {
-   "no_fault": 11,
-   "fault": 12
-  },
-  "D2": {
-   "no_fault": 17,
+   "no_fault": 10,
    "fault": 10
   },
+  "D2": {
+   "no_fault": 24,
+   "fault": 17
+  },
   "D3": {
-   "no_fault": 28,
-   "fault": 16
+   "no_fault": 19,
+   "fault": 24
   },
   "D4": {
-   "no_fault": 21,
-   "fault": 14
+   "no_fault": 13,
+   "fault": 7
+  },
+  "D5": {
+   "no_fault": 23,
+   "fault": 15
+  }
+ },
+ "balance": {
+  "L3_L5_task_share": 0.6289,
+  "all_switches_open_task_share": 0.0849,
+  "design_no_fault_share": 0.5494,
+  "yes_share": {
+   "P4": 0.661,
+   "R6": 0.5952,
+   "D4": 0.35,
+   "D5": 0.3947
+  },
+  "tier_x_style": {
+   "L1": {
+    "clean": 50,
+    "kicad": 20,
+    "scan": 5,
+    "sketch": 11
+   },
+   "L2": {
+    "clean": 69,
+    "kicad": 42,
+    "scan": 18,
+    "sketch": 21
+   },
+   "L3": {
+    "clean": 62,
+    "kicad": 37,
+    "scan": 30,
+    "sketch": 13
+   },
+   "L4": {
+    "clean": 72,
+    "kicad": 45,
+    "scan": 23,
+    "sketch": 25
+   },
+   "L5": {
+    "clean": 51,
+    "kicad": 10,
+    "scan": 8,
+    "sketch": 24
+   }
   }
  },
  "stats": {
-  "circuits_accepted": 140,
-  "circuits_attempted": 143,
-  "circuits_bare_led": 13,
-  "circuits_bypass_switch": 33,
-  "circuits_kicad": 36,
-  "circuits_netlabels": 34,
-  "circuits_shorted": 13,
-  "evidence_checked": 140,
-  "evidence_passed": 140,
-  "minimal_pair_not_found": 2,
-  "minimal_pairs": 40,
+  "circuits_accepted": 160,
+  "circuits_all_open": 11,
+  "circuits_attempted": 252,
+  "circuits_bare_led": 6,
+  "circuits_bypass_switch": 22,
+  "circuits_kicad": 37,
+  "circuits_module": 80,
+  "circuits_netlabels": 59,
+  "circuits_shorted": 11,
+  "evidence_checked": 160,
+  "evidence_passed": 160,
+  "minimal_pair_not_found": 7,
+  "minimal_pairs": 58,
+  "mp_add_dot": 13,
   "mp_add_resistor": 1,
-  "mp_change_value": 15,
+  "mp_change_value": 28,
   "mp_flip_switch": 11,
-  "mp_reverse_led": 13,
+  "mp_reverse_led": 5,
   "mp_skill_D1": 1,
-  "mp_skill_D2": 3,
-  "mp_skill_D3": 3,
-  "mp_skill_D4": 5,
-  "mp_skill_R1": 9,
-  "mp_skill_R2": 6,
-  "mp_skill_R3": 6,
-  "mp_skill_R4": 7,
+  "mp_skill_D2": 1,
+  "mp_skill_D3": 4,
+  "mp_skill_D4": 2,
+  "mp_skill_D5": 3,
+  "mp_skill_P4": 13,
+  "mp_skill_R1": 6,
+  "mp_skill_R2": 5,
+  "mp_skill_R3": 7,
+  "mp_skill_R4": 4,
+  "mp_skill_R5": 6,
+  "mp_skill_R6": 6,
+  "reject_all_switches_open_cap": 45,
+  "reject_led_near_threshold": 3,
+  "reject_module_size": 23,
+  "reject_npn_active_region": 21,
+  "reject_npn_near_active": 15,
+  "reject_npn_near_threshold": 5,
   "reject_unrealistic_current": 3,
-  "shorted_attempted": 13,
-  "solver_agree": 130,
-  "solver_pairs_checked": 130,
-  "twin_images": 52
+  "shorted_attempted": 11,
+  "solver_agree": 241,
+  "solver_pairs_checked": 241,
+  "twin_images": 60,
+  "twin_rejected_answer_mismatch": 1,
+  "twin_rejected_evidence": 3
  },
  "solver_agreement_rate": 1.0,
  "solver_drop_rate": 0.0,
  "evidence_pass_rate": 1.0,
- "ocr": {
-  "images": 140,
-  "labels_recovered": 495,
-  "labels_total": 863,
-  "rate": 0.574
- }
+ "ocr": "tesseract not installed (runs in Docker)"
 }

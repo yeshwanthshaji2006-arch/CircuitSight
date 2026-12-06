@@ -1,19 +1,19 @@
 {
- "answer": 0.3211678832,
- "answer_display": "0.3212",
+ "answer": 11.67883212,
+ "answer_display": "11.68",
  "answer_type": "float",
  "category": "reasoning",
  "choices": null,
  "circuit_id": "c0098",
  "counterfactuals": {
   "ignored_switch": [
-   0.3211678832,
-   0.220859282
+   11.67883212,
+   8.031246618
   ],
   "misread_value": [
-   0.3211678832,
-   0.03290949888,
-   2.588235294
+   11.67883212,
+   11.9670905,
+   9.411764706
   ]
  },
  "evidence": {
@@ -35,8 +35,8 @@
   "spacing": 1.0,
   "variant": 0
  },
- "minimal_pair_group": "c0098-mp",
- "minimal_pair_role": "base",
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
  "mutation": null,
  "netlist": [
   {
@@ -96,14 +96,14 @@
    "value": 0.0
   }
  ],
- "perception_partner": "c0098-L0-P1",
- "question": "With the switches exactly as drawn, what is the magnitude of the voltage across R3, in volts? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in volts, no units.",
+ "perception_partner": "c0098-L0-P3",
+ "question": "With the switches exactly as drawn, what is the magnitude of the voltage across R2, in volts? Assume ideal wires; a closed switch is a wire and an open switch is a break. Answer with only a number in volts, no units.",
  "question_key": {
   "quantity": "voltage",
   "skill": "R2",
-  "target": "R3"
+  "target": "R2"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R2",
  "skill_name": "current_voltage",
@@ -230,7 +230,7 @@
   "abs": 0.01,
   "rel": 0.02
  },
- "twin_group": null,
+ "twin_group": "c0098-R2",
  "unit": "V",
  "valid_labels": null,
  "variant": "L0"

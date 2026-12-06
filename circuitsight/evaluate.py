@@ -31,6 +31,7 @@ from .checker import grade
 from .validate import load_tasks, read_png
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NETLIST_SAMPLE = 150  # size of the netlist-as-text control sample
 
 
 def load_models(path=None):
@@ -89,9 +90,11 @@ def stratified_sample(tasks, n, seed=42):
     by = defaultdict(list)
     for t in tasks:
         by[t["skill"]].append(t)
-    k = max(1, n // max(1, len(by)))
+    k0, extra = divmod(n, max(1, len(by)))
+    k0 = max(1, k0)
     out = []
-    for sk in sorted(by):
+    for i, sk in enumerate(sorted(by)):
+        k = k0 + (1 if i < extra else 0)
         rng = random.Random(f"strat|{seed}|{sk}")
         base = sorted((t for t in by[sk] if t["variant"] == "L0"), key=lambda t: t["task_id"])
         rest = sorted((t for t in by[sk] if t["variant"] != "L0"), key=lambda t: t["task_id"])
@@ -109,10 +112,67 @@ def render_key(task):
     return hashlib.sha256(json.dumps([task["spec"], task["layout"], task["style"]], sort_keys=True).encode()).hexdigest()
 
 
-def cache_key(model_id, prompt_version, task, text_only):
-    s = json.dumps([model_id, prompt_version, task["question"], None if text_only else render_key(task),
-                    "text-only" if text_only else "image"])
+def cache_key(model_id, prompt_version, task, text_only, mode=None):
+    """mode: 'image' (default), 'text-only' (leak check) or 'netlist' (text-vs-image control)."""
+    mode = mode or ("text-only" if text_only else "image")
+    if mode == "netlist":
+        s = json.dumps([model_id, prompt_version, netlist_prompt(task), "netlist"])
+    else:
+        s = json.dumps([model_id, prompt_version, task["question"], None if mode == "text-only" else render_key(task),
+                        mode])
     return hashlib.sha256(s.encode()).hexdigest()
+
+
+# ------------------------------------------------------------------ netlist-as-text control
+def _fmt_val(kind, v):
+    if kind == "R":
+        if v >= 1e6:
+            return f"{v / 1e6:g} MΩ"
+        return f"{v / 1e3:g} kΩ" if v >= 1e3 else f"{v:g} Ω"
+    return f"{v:g} V"
+
+
+def netlist_text(task):
+    """The task's circuit as a plain-text netlist: every drawn part, its value / state and the nodes it
+    connects, plus every labelled point (test points, named nodes) a question may refer to. Same circuit,
+    same names as the drawing; only the perception step is removed."""
+    lines = ["NETLIST (the circuit from the schematic, written as text; node 0 is ground / the battery - "
+             "terminal; parts are listed by their names in the schematic)"]
+    for e in task["netlist"]:
+        k, n, a, b = e["kind"], e["name"], e["n1"], e["n2"]
+        if k == "V":
+            lines.append(f"{n}: battery {e['value']:g} V, + terminal at node {a}, - terminal at node {b}")
+        elif k == "R":
+            lines.append(f"{n}: resistor {_fmt_val('R', e['value'])} between node {a} and node {b}")
+        elif k == "SW":
+            lines.append(f"{n}: switch, {'CLOSED' if e['closed'] else 'OPEN'}, between node {a} and node {b}")
+        elif k in ("LED", "DIODE"):
+            lines.append(f"{n}: {'LED' if k == 'LED' else 'diode'}, anode at node {a}, cathode at node {b}")
+        elif k == "NPN":
+            lines.append(f"{n}: NPN transistor, collector at node {a}, base at node {e['n3']}, emitter at node {b}")
+        elif k == "OPAMP":
+            lines.append(f"{n}: op-amp (powered from +/-{e['value']:g} V), output at node {a}, "
+                         f"non-inverting (+) input at node {e['n3']}, inverting (-) input at node {e['n4']}")
+        elif k == "REG":
+            lines.append(f"{n}: 7805 regulator, IN at node {a}, OUT at node {b}, GND at node {e['n3']}")
+        else:
+            lines.append(f"{n}: {k} between node {a} and node {b}")
+    labels = []
+    spec = task.get("spec") or {}
+    if spec.get("module"):
+        from . import modules as M
+        for name, node in M.named_nodes(spec).items():
+            labels.append(f"{name}{' (ESP32 GPIO pin, 3.3 V max, draws no current)' if name == 'GPIO' else ''}"
+                          f" = node {node}")
+        for name, node in M.tp_nodes(spec).items():
+            labels.append(f"test point {name} = node {node}")
+    if labels:
+        lines.append("Labelled points: " + "; ".join(labels))
+    return "\n".join(lines)
+
+
+def netlist_prompt(task):
+    return f"{netlist_text(task)}\n\n{task['question']}"
 
 
 # ------------------------------------------------------------------ baselines
@@ -166,11 +226,12 @@ def baseline_prior(task, prior):
 
 
 # ------------------------------------------------------------------ main loop
-def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, prior, log):
-    name = m["name"] + ("__textonly" if text_only else "")
+def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, prior, log, mode=None):
+    mode = mode or ("text-only" if text_only else "image")
+    name = m["name"] + {"image": "", "text-only": "__textonly", "netlist": "__netlist"}[mode]
     rows = []
     if m["provider"] == "baseline":
-        if text_only:
+        if mode != "image":
             return None
         for t in tasks:
             raw = baseline_random(t) if m["id"] == "random" else baseline_prior(t, prior)
@@ -185,7 +246,7 @@ def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, pr
     t_start = time.time()
 
     def one(t):
-        ck = cache_key(m["id"], cfg["prompt_version"], t, text_only)
+        ck = cache_key(m["id"], cfg["prompt_version"], t, text_only, mode)
         cp = os.path.join(cache_dir, ck + ".json")
         if os.path.isfile(cp):
             with open(cp, encoding="utf-8") as f:
@@ -199,15 +260,16 @@ def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, pr
         if stop["reason"]:
             stats["not_run_quota"] += 1
             return None
-        png = None if text_only else read_png(tasks_dir, t)
+        png = read_png(tasks_dir, t) if mode == "image" else None
+        question = netlist_prompt(t) if mode == "netlist" else t["question"]
         try:
-            rec = providers.call(m["provider"], m["id"], key, t["question"], png, limiter=limiter)
+            rec = providers.call(m["provider"], m["id"], key, question, png, limiter=limiter)
         except providers.QuotaExhausted as exc:
             stop["reason"] = str(exc)
             stats["not_run_quota"] += 1
             log(f"  {name}: QUOTA EXHAUSTED -> stopping this model; rerun later to resume from cache. ({exc})")
             return None
-        rec.update({"model_id": m["id"], "task_id": t["task_id"], "mode": "text-only" if text_only else "image",
+        rec.update({"model_id": m["id"], "task_id": t["task_id"], "mode": mode,
                     "prompt_version": cfg["prompt_version"]})
         stats["api_call"] += 1
         if rec["raw"] is not None:
@@ -215,6 +277,8 @@ def run_model(m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers, pr
                 json.dump(rec, f, indent=1, ensure_ascii=False)
         else:
             stats["api_error"] += 1
+            if stats["api_error"] <= 3:          # show the first few so a systematic failure is visible
+                log(f"  {name}: API error on {t['task_id']}: {str(rec.get('error'))[:200]}")
         if stats["api_call"] % 25 == 0:
             rate = stats["api_call"] / max(1e-9, time.time() - t_start) * 60
             log(f"  {name}: {stats['api_call']} calls, {stats['cache_hit']} cached, {stats['api_error']} errors "
@@ -257,11 +321,15 @@ def _write(rows, out_dir, name):
 
 
 def run(tasks_dir="tasks", out_dir="results", models="all", limit=0, text_only=False, offline=False,
-        workers=4, sample=100, stratified=0, log=print):
+        workers=4, sample=100, stratified=0, log=print, netlist=False):
     load_dotenv()
     cfg = load_models()
     all_tasks = load_tasks(tasks_dir)
-    if text_only:
+    mode = "netlist" if netlist else ("text-only" if text_only else "image")
+    if netlist:
+        tasks = stratified_sample(all_tasks, stratified or NETLIST_SAMPLE)
+        selection = f"netlist-as-text control: seeded stratified sample of {len(tasks)} tasks, equal per skill"
+    elif text_only:
         tasks = text_only_sample(all_tasks, sample)
         selection = f"text-only seeded sample of {len(tasks)} base drawings"
     elif stratified:
@@ -270,13 +338,15 @@ def run(tasks_dir="tasks", out_dir="results", models="all", limit=0, text_only=F
     else:
         tasks = select_tasks(all_tasks, limit)
         selection = "full benchmark" if not limit else f"first ~{limit} tasks (whole circuits, seeded order)"
-    if text_only and limit:
+    if (text_only or netlist) and limit:
         tasks = tasks[:limit]
     prior = make_prior(all_tasks)
     wanted = None if models == "all" else set(models.split(","))
     run_log = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "tasks": len(tasks), "text_only": text_only,
-               "offline": offline, "selection": selection, "models": []}
-    log(f"evaluating {len(tasks)} tasks ({'TEXT ONLY, seeded sample of base drawings' if text_only else 'with images'}"
+               "mode": mode, "offline": offline, "selection": selection, "models": []}
+    how = {"image": "with images", "text-only": "TEXT ONLY, seeded sample of base drawings",
+           "netlist": "NETLIST AS TEXT instead of the image (control)"}[mode]
+    log(f"evaluating {len(tasks)} tasks ({how}"
         f"{', offline/cache only' if offline else ''})")
     todo = []
     for m in cfg["models"]:
@@ -295,20 +365,33 @@ def run(tasks_dir="tasks", out_dir="results", models="all", limit=0, text_only=F
         if m.get("rpm") and not offline and os.environ.get(m.get("key_env") or ""):
             log(f"  {m['name']}: throttled to {m['rpm']} requests/min "
                 f"(~{len(tasks) / m['rpm']:.0f} min if nothing is cached)")
+        if netlist and models == "all" and not m.get("netlist"):
+            continue
         todo.append(m)
+    # per-model task list: quota-limited models get their seeded stratified sample of the full benchmark
+    plan = {}
+    for m in todo:
+        if mode == "image" and not limit and not stratified and m.get("sample"):
+            plan[m["name"]] = stratified_sample(all_tasks, m["sample"])
+            log(f"  {m['name']}: seeded stratified sample of {len(plan[m['name']])} tasks (free-tier quota)")
+        else:
+            plan[m["name"]] = tasks
     # each model in its own thread so free-tier throttling of one does not hold up the others
     results = {}
     with ThreadPoolExecutor(max_workers=max(1, len(todo))) as ex:
-        futs = {m["name"]: ex.submit(run_model, m, cfg, tasks, tasks_dir, out_dir, text_only, offline, workers,
-                                     prior, log) for m in todo}
+        futs = {m["name"]: ex.submit(run_model, m, cfg, plan[m["name"]], tasks_dir, out_dir, text_only, offline, workers,
+                                     prior, log, mode) for m in todo}
         for name, fu in futs.items():
             results[name] = fu.result()
     for m in todo:
         if results.get(m["name"]):
-            run_log["models"].append({**results[m["name"]], "selection": selection, "time": run_log["time"]})
+            sel = selection if plan[m["name"]] is tasks else f"seeded stratified sample of {len(plan[m['name']])} tasks"
+            run_log["models"].append({**results[m["name"]], "selection": sel, "planned": len(plan[m["name"]]),
+                                      "time": run_log["time"]})
     os.makedirs(out_dir, exist_ok=True)
     # merge with earlier runs: one entry per model, the latest run of that model wins
-    path = os.path.join(out_dir, "run_log_textonly.json" if text_only else "run_log.json")
+    path = os.path.join(out_dir, {"image": "run_log.json", "text-only": "run_log_textonly.json",
+                                  "netlist": "run_log_netlist.json"}[mode])
     merged = {}
     if os.path.isfile(path):
         with open(path, encoding="utf-8") as f:
@@ -336,10 +419,14 @@ def main(argv=None):
                     help="text-only: seeded random sample size of base-drawing tasks (0 = all)")
     ap.add_argument("--stratified", type=int, default=0,
                     help="evaluate a seeded sample of ~N tasks with an equal number per skill (quota-limited models)")
+    ap.add_argument("--netlist", action="store_true",
+                    help="text-vs-image control: send the circuit as a text netlist instead of the image "
+                         f"(seeded stratified sample, default {150} tasks; change with --stratified)")
     ap.add_argument("--offline", action="store_true", help="never call APIs; use cached responses only")
     ap.add_argument("--workers", type=int, default=4, help="parallel requests for models WITHOUT an rpm limit")
     a = ap.parse_args(argv)
-    run(a.tasks, a.out, a.models, a.limit, a.text_only, a.offline, a.workers, a.sample, a.stratified)
+    run(a.tasks, a.out, a.models, a.limit, a.text_only, a.offline, a.workers, a.sample, a.stratified,
+        netlist=a.netlist)
 
 
 if __name__ == "__main__":

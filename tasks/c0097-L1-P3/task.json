@@ -1,0 +1,185 @@
+{
+ "answer": "parallel",
+ "answer_display": "parallel",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "series",
+  "parallel",
+  "neither"
+ ],
+ "circuit_id": "c0097",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "parallel",
+ "image": "image.png",
+ "image_sha256": "752deaea407f062b19a897addd678eca77c2cf024cd41e182fe19bb2712c612f",
+ "image_size": [
+  1024,
+  416
+ ],
+ "layout": {
+  "mirror": true,
+  "parallel": true,
+  "perm_seed": "c0097-v1-0",
+  "series": false,
+  "spacing": 1.0,
+  "variant": 1
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 9.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R1",
+   "value": 120.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R2",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R3",
+   "value": 56.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 2,
+   "n2": 0,
+   "name": "S1",
+   "value": 0.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at how R1 and R2 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question_key": {
+  "a": "R1",
+  "b": "R2",
+  "skill": "P3"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "P3",
+ "skill_name": "topology",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.675,
+   "R2": 0.81,
+   "R3": 1.446428571
+  },
+  "supply_current_A": 0.3257142857,
+  "supply_current_B": 0.3257142857,
+  "supply_current_B_exact": "57/175"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 9.0
+  },
+  "bypass": null,
+  "circuit_id": "c0097",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "120Ω",
+    "label_style": "kohm",
+    "value": 120
+   },
+   "R2": {
+    "kind": "R",
+    "label": "100Ω",
+    "label_style": "kohm",
+    "value": 100
+   },
+   "R3": {
+    "kind": "R",
+    "label": "56Ω",
+    "label_style": "kohm",
+    "value": 56
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "family": "parallel",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 4,
+  "profile": "led",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "n": "R2",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "S1",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0097-L1-P3",
+ "tier": "L2",
+ "tolerance": null,
+ "twin_group": "c0097-P3",
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L1"
+}

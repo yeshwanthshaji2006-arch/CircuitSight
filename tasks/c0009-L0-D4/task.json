@@ -16,16 +16,16 @@
  },
  "evidence": {
   "checked": 6,
-  "min_font_px": 12.222222222222221,
+  "min_font_px": 14.444444444444445,
   "problems": [],
   "visible": true
  },
  "family": "series_parallel",
  "image": "image.png",
- "image_sha256": "fe687a74e33090040eb588e1da543b61908089b7c27fa59259ce887b3ce5330f",
+ "image_sha256": "e3299596b76df41e3c35f290e70abbcd2515857045fa6993723d0ff52d64e00f",
  "image_size": [
   1024,
-  396
+  400
  ],
  "layout": {
   "mirror": false,
@@ -86,12 +86,12 @@
    "value": 0.0
   }
  ],
- "perception_partner": "c0009-L0-P1",
+ "perception_partner": "c0009-L0-P3",
  "question": "Design review: with the switches exactly as drawn, is there a short circuit across the battery, that is, a path from one battery terminal to the other made only of wires and closed switches, with no resistor, LED or diode in it? Answer with exactly one word: YES or NO.",
  "question_key": {
   "skill": "D4"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D4",
  "skill_name": "source_short",
@@ -183,13 +183,13 @@
  "style": {
   "elem_len": 3.0,
   "font": "DejaVu Sans",
-  "fontsize": 11,
-  "kicad": true,
-  "lw": 1.0,
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.0,
   "net_split": false,
   "netlabels": false,
   "scan": false,
-  "sketch": false
+  "sketch": true
  },
  "task_id": "c0009-L0-D4",
  "tier": "L2",

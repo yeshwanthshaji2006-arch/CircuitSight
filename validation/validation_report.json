@@ -1,72 +1,94 @@
 {
- "tasks": 524,
- "schema_valid": 524,
+ "tasks": 636,
+ "schema_valid": 636,
  "schema_errors": [],
  "hash_mismatch": [],
- "images_rerendered": 232,
+ "images_rerendered": 278,
  "image_inconsistent": [],
  "labels_not_visible": [],
- "netlabel_images": 54,
- "shorted_circuit_tasks": 34,
- "answer_rederived_ok": 524,
+ "netlabel_images": 98,
+ "shorted_circuit_tasks": 26,
+ "answer_rederived_ok": 636,
  "answer_errors": [],
  "solver_ab_disagree": [],
- "twin_groups": 67,
+ "twin_groups": 90,
  "twin_bad": [],
- "pair_groups": 40,
+ "pair_groups": 58,
  "pair_bad": [],
  "determinism": {
   "identical": true,
-  "digest": "625033125c13af59b944d243208600f1357674a65c7dc8584216967544f1d4ac",
-  "files": 1049,
+  "digest": "cc4ae120f376609251a2593ecf31e49af6d57a3e6b906087170f81a539983c97",
+  "files": 1273,
   "differing_files": []
  },
  "ngspice": {
-  "netlists": 203,
-  "agree": 203,
+  "netlists": 227,
+  "agree": 227,
   "examples": []
  },
  "solver_study": {
   "n": 500,
   "seed": 42,
-  "solvable": 450,
-  "agree": 450,
+  "solvable": 432,
+  "agree": 432,
   "disagree": 0,
-  "shorted": 50,
-  "shorted_confirmed": 50,
+  "shorted": 37,
+  "shorted_confirmed": 37,
   "agreement_rate": 1.0,
-  "seconds": 14.8,
+  "seconds": 26.7,
+  "module_circuits": 135,
+  "module_rejected_by_guard": 31,
   "ngspice": {
-   "checked": 450,
-   "agree": 450
+   "checked": 432,
+   "agree": 432
   },
   "by_family": {
+   "board": {
+    "n": 25,
+    "agree": 25
+   },
    "bridge": {
-    "n": 56,
-    "agree": 56
+    "n": 40,
+    "agree": 40
+   },
+   "gpio": {
+    "n": 39,
+    "agree": 39
    },
    "ladder": {
-    "n": 60,
-    "agree": 60
+    "n": 44,
+    "agree": 44
+   },
+   "npn_led": {
+    "n": 15,
+    "agree": 15
+   },
+   "opamp": {
+    "n": 16,
+    "agree": 16
    },
    "parallel": {
-    "n": 99,
-    "agree": 99
+    "n": 66,
+    "agree": 66
+   },
+   "regulator": {
+    "n": 40,
+    "agree": 40
    },
    "series": {
-    "n": 82,
-    "agree": 82
+    "n": 55,
+    "agree": 55
    },
    "series_parallel": {
-    "n": 65,
-    "agree": 65
+    "n": 42,
+    "agree": 42
    },
    "switch_led": {
-    "n": 88,
-    "agree": 88
+    "n": 50,
+    "agree": 50
    }
   }
  },
- "seconds": 295.6,
+ "seconds": 663.7,
  "all_passed": true
 }

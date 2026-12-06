@@ -1,0 +1,289 @@
+{
+ "answer": "NO",
+ "answer_display": "NO",
+ "answer_type": "enum",
+ "category": "reasoning",
+ "choices": [
+  "YES",
+  "NO"
+ ],
+ "circuit_id": "c0109",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 11,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "npn_led",
+ "image": "image.png",
+ "image_sha256": "a1105e3c26b49d0474e73daf5abbfb1e73cf66ab7dae7e840f48711140e13c9a",
+ "image_size": [
+  1024,
+  631
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": "c0109-mp",
+ "minimal_pair_role": "base",
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 27000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 1500.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R3",
+   "value": 27000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R4",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 5,
+   "n2": 0,
+   "n3": 3,
+   "name": "Q1",
+   "value": 100.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 6,
+   "name": "R5",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 6,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 7,
+   "name": "R6",
+   "value": 390.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 7,
+   "n2": 0,
+   "name": "R7",
+   "value": 5600.0
+  }
+ ],
+ "perception_partner": "c0109-L0-P2",
+ "question": "With the switches exactly as drawn, is LED D1 lit? Assume ideal parts: wires have zero resistance; a closed switch is a wire and an open switch is a break; a conducting LED drops exactly 2.0 V and is lit only above 1 mA; an NPN transistor either is off (no current) or conducts with V_BE = 0.7 V and, when saturated, V_CE = 0.2 V (current gain 100); the op-amp is ideal (no input current) and powered from +/-12 V, so its output cannot go beyond those rails; the 7805 regulator outputs 5 V when its input is at least 7 V, otherwise its input minus 2 V, and draws input current equal to its output current; the ESP32 GPIO pin draws no current. Answer with exactly one word: YES or NO.",
+ "question_key": {
+  "skill": "R6",
+  "target": "D1"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R6",
+ "skill_name": "active_led_state",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "Q1": "off"
+  },
+  "active_part_states_B": {
+   "Q1": "off"
+  },
+  "diode_on": {
+   "D1": true,
+   "D2": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 2.99999754e-06,
+   "D2": 7.692307692
+  },
+  "named_node_voltage_V": {},
+  "resistor_power_W": {
+   "R1": 0.000831025062,
+   "R2": 4.61679205e-05,
+   "R3": 1.869699815e-15,
+   "R4": 7.379987897e-15,
+   "R5": 0.02307692308,
+   "R6": 0.0002717383731,
+   "R7": 0.003901884331
+  },
+  "supply_current_A": 0.008702473844,
+  "supply_current_B": 0.008702473844,
+  "supply_current_B_exact": "228567117537826651/26264614136965932000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "led": "D1",
+    "q": "Q1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R3",
+    "rb2": "R2",
+    "rc": "R4",
+    "type": "npn_div"
+   },
+   {
+    "id": "b2",
+    "led": "D2",
+    "r": "R5",
+    "rail": "VIN",
+    "sw": false,
+    "type": "ledcol"
+   },
+   {
+    "id": "b3",
+    "r1": "R6",
+    "r2": "R7",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0109",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "Q1": {
+    "kind": "NPN"
+   },
+   "R1": {
+    "kind": "R",
+    "label": "27000 Ω",
+    "label_style": "plain",
+    "value": 27000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "1k5",
+    "label_style": "rkm",
+    "value": 1500
+   },
+   "R3": {
+    "kind": "R",
+    "label": "27000 Ω",
+    "label_style": "plain",
+    "value": 27000
+   },
+   "R4": {
+    "kind": "R",
+    "label": "820R",
+    "label_style": "rkm",
+    "value": 820
+   },
+   "R5": {
+    "kind": "R",
+    "label": "390R",
+    "label_style": "rkm",
+    "value": 390
+   },
+   "R6": {
+    "kind": "R",
+    "label": "390Ω",
+    "label_style": "kohm",
+    "value": 390
+   },
+   "R7": {
+    "kind": "R",
+    "label": "5600 Ω",
+    "label_style": "plain",
+    "value": 5600
+   }
+  },
+  "dots": [],
+  "family": "npn_led",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 10,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [],
+  "tier": "L4",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 1.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0109-L0-R6",
+ "tier": "L4",
+ "tolerance": null,
+ "twin_group": "c0109-R6",
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

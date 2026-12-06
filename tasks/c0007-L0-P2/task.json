@@ -8,16 +8,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 1,
-  "min_font_px": 14.444444444444445,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
- "family": "ladder",
+ "family": "npn_led",
  "image": "image.png",
- "image_sha256": "4bf369b29cbc04307ffbf183e6aa1a6065a787ec5cb8f355de1c380c1b4de3ca",
+ "image_sha256": "330a3398ab24fb6c51ced77f90021ad0c9a5ff80136339d794fbbe57386203ac",
  "image_size": [
-  1430,
-  697
+  1024,
+  724
  ],
  "layout": {
   "mirror": false,
@@ -35,313 +35,154 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 6.0
+   "value": 9.0
   },
   {
-   "closed": null,
-   "kind": "R",
+   "closed": false,
+   "kind": "SW",
    "n1": 1,
    "n2": 2,
-   "name": "R1",
-   "value": 1200.0
+   "name": "S1",
+   "value": 0.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 2,
    "n2": 3,
-   "name": "R2",
-   "value": 10000.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 2,
-   "n2": 0,
-   "name": "R3",
-   "value": 330.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 2,
-   "n2": 4,
-   "name": "R4",
-   "value": 2200.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 4,
-   "n2": 0,
-   "name": "R5",
-   "value": 1500.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 4,
-   "n2": 5,
-   "name": "R6",
+   "name": "R1",
    "value": 6800.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 5,
-   "n2": 0,
-   "name": "R7",
-   "value": 560.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 5,
-   "n2": 6,
-   "name": "R8",
-   "value": 150.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 6,
-   "n2": 0,
-   "name": "R9",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
    "value": 470.0
   },
   {
    "closed": null,
-   "kind": "R",
-   "n1": 6,
-   "n2": 7,
-   "name": "R10",
-   "value": 1500.0
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D1",
+   "value": 2.0
   },
   {
    "closed": null,
-   "kind": "R",
-   "n1": 7,
+   "kind": "NPN",
+   "n1": 5,
    "n2": 0,
-   "name": "R11",
-   "value": 33000.0
+   "n3": 3,
+   "name": "Q1",
+   "value": 100.0
   }
  ],
  "perception_partner": null,
- "question": "What is the resistance of R9, in ohms? Answer with only a number in ohms (for example 4700), no units.",
+ "question": "What is the resistance of R2, in ohms? Answer with only a number in ohms (for example 4700), no units.",
  "question_key": {
   "skill": "P2",
-  "target": "R9"
+  "target": "R2"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P2",
  "skill_name": "value_reading",
  "solver_evidence": {
   "A_vs_B": "agree",
-  "diode_on": {},
-  "diode_state_method_A": "iterative",
-  "resistor_power_W": {
-   "R1": 0.01917187349,
-   "R10": 2.303225935e-10,
-   "R11": 5.067097057e-09,
-   "R2": 0.0,
-   "R3": 0.004389252771,
-   "R4": 0.0002695732492,
-   "R5": 0.0001252309112,
-   "R6": 2.539074449e-05,
-   "R7": 5.716644855e-07,
-   "R8": 1.275064314e-07,
-   "R9": 3.888531445e-07
+  "active_part_states_A": {
+   "Q1": "act"
   },
-  "supply_current_A": 0.003997069082,
-  "supply_current_B": 0.003997069082,
-  "supply_current_B_exact": "13289544527/3324822327300"
+  "active_part_states_B": {
+   "Q1": "act"
+  },
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 0.0008369939627
+  },
+  "named_node_voltage_V": {},
+  "resistor_power_W": {
+   "R1": 4.684456291e-13,
+   "R2": 3.2926268e-10
+  },
+  "supply_current_A": 8.452939062e-07,
+  "supply_current_B": 8.452939062e-07,
+  "supply_current_B_exact": "845300051501/1000007270003196000"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 6.0
+   "volts": 9.0
   },
+  "blocks": [
+   {
+    "id": "b1",
+    "led": "D1",
+    "q": "Q1",
+    "rail": "VIN",
+    "rb": "R1",
+    "rc": "R2",
+    "sw_name": "S1",
+    "type": "npn_sw"
+   }
+  ],
   "bypass": null,
   "circuit_id": "c0007",
   "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "Q1": {
+    "kind": "NPN"
+   },
    "R1": {
-    "kind": "R",
-    "label": "1k2",
-    "label_style": "rkm",
-    "value": 1200
-   },
-   "R10": {
-    "kind": "R",
-    "label": "1.5kΩ",
-    "label_style": "kohm",
-    "value": 1500
-   },
-   "R11": {
-    "kind": "R",
-    "label": "33k",
-    "label_style": "rkm",
-    "value": 33000
-   },
-   "R2": {
-    "kind": "R",
-    "label": "10kΩ",
-    "label_style": "kohm",
-    "stub": true,
-    "value": 10000
-   },
-   "R3": {
-    "kind": "R",
-    "label": "330Ω",
-    "label_style": "kohm",
-    "value": 330
-   },
-   "R4": {
-    "kind": "R",
-    "label": "2k2",
-    "label_style": "rkm",
-    "value": 2200
-   },
-   "R5": {
-    "kind": "R",
-    "label": "1.5kΩ",
-    "label_style": "kohm",
-    "value": 1500
-   },
-   "R6": {
     "kind": "R",
     "label": "6k8",
     "label_style": "rkm",
     "value": 6800
    },
-   "R7": {
-    "kind": "R",
-    "label": "560R",
-    "label_style": "rkm",
-    "value": 560
-   },
-   "R8": {
-    "kind": "R",
-    "label": "150R",
-    "label_style": "rkm",
-    "value": 150
-   },
-   "R9": {
+   "R2": {
     "kind": "R",
     "label": "470R",
     "label_style": "rkm",
     "value": 470
+   },
+   "S1": {
+    "closed": false,
+    "kind": "SW"
    }
   },
-  "family": "ladder",
-  "has_distractor": true,
+  "dots": [],
+  "family": "npn_led",
+  "has_distractor": false,
   "low_ohm": false,
-  "n_components": 11,
-  "profile": "resistive",
-  "tier": "L4",
-  "tree": {
-   "c": [
-    {
-     "n": "R1",
-     "t": "L"
-    },
-    {
-     "n": "R2",
-     "t": "X"
-    },
-    {
-     "c": [
-      {
-       "n": "R3",
-       "t": "L"
-      },
-      {
-       "c": [
-        {
-         "n": "R4",
-         "t": "L"
-        },
-        {
-         "c": [
-          {
-           "n": "R5",
-           "t": "L"
-          },
-          {
-           "c": [
-            {
-             "n": "R6",
-             "t": "L"
-            },
-            {
-             "c": [
-              {
-               "n": "R7",
-               "t": "L"
-              },
-              {
-               "c": [
-                {
-                 "n": "R8",
-                 "t": "L"
-                },
-                {
-                 "c": [
-                  {
-                   "n": "R9",
-                   "t": "L"
-                  },
-                  {
-                   "c": [
-                    {
-                     "n": "R10",
-                     "t": "L"
-                    },
-                    {
-                     "n": "R11",
-                     "t": "L"
-                    }
-                   ],
-                   "t": "S"
-                  }
-                 ],
-                 "t": "P"
-                }
-               ],
-               "t": "S"
-              }
-             ],
-             "t": "P"
-            }
-           ],
-           "t": "S"
-          }
-         ],
-         "t": "P"
-        }
-       ],
-       "t": "S"
-      }
-     ],
-     "t": "P"
-    }
-   ],
-   "t": "S"
-  }
+  "module": true,
+  "n_components": 5,
+  "profile": "module",
+  "rails_as_labels": true,
+  "testpoints": [],
+  "tier": "L2",
+  "tree": null
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Sans Mono",
-  "fontsize": 13,
-  "kicad": false,
-  "lw": 1.5,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
   "net_split": false,
-  "netlabels": false,
+  "netlabels": true,
   "scan": false,
-  "sketch": true
+  "sketch": false
  },
  "task_id": "c0007-L0-P2",
- "tier": "L4",
+ "tier": "L2",
  "tolerance": {
   "abs": 1e-06,
   "rel": 0.0

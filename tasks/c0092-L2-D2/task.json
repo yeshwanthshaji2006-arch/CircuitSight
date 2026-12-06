@@ -1,0 +1,258 @@
+{
+ "answer": [],
+ "answer_display": "NONE",
+ "answer_type": "labelset",
+ "category": "design",
+ "choices": null,
+ "circuit_id": "c0092",
+ "counterfactuals": {
+  "misread_value": [
+   [],
+   [
+    "D1"
+   ]
+  ]
+ },
+ "evidence": {
+  "checked": 7,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "gpio",
+ "image": "image.png",
+ "image_sha256": "eb74c4ffa25ba3614536ef2636193a452a9a1be3c5810ebacd4b3172b2489cb2",
+ "image_size": [
+  1062,
+  631
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": "c0092-m2-1",
+  "spacing": 1.0,
+  "variant": 2
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 10000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 33000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R3",
+   "value": 220.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 3,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R4",
+   "value": 1200.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 0,
+   "name": "R5",
+   "value": 12000.0
+  }
+ ],
+ "perception_partner": "c0092-L2-P4",
+ "question": "Design review: every LED is rated for a maximum forward current of 20 mA. With the switches exactly as drawn, which LEDs carry more than 20 mA? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
+ "question_key": {
+  "skill": "D2"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "D2",
+ "skill_name": "led_overcurrent",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {},
+  "active_part_states_B": {},
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 13.63636364
+  },
+  "named_node_voltage_V": {
+   "GPIO": 3.837209302
+  },
+  "resistor_power_W": {
+   "R1": 0.0001352082207,
+   "R2": 0.0004461871282,
+   "R3": 0.04090909091,
+   "R4": 0.0001721763085,
+   "R5": 0.001721763085
+  },
+  "supply_current_A": 0.01413143058,
+  "supply_current_B": 0.01413143058,
+  "supply_current_B_exact": "8021/567600"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b2",
+    "type": "div"
+   },
+   {
+    "id": "b2",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b3",
+    "led": "D1",
+    "r": "R3",
+    "rail": "VIN",
+    "sw": false,
+    "type": "ledcol"
+   },
+   {
+    "id": "b4",
+    "r1": "R4",
+    "r2": "R5",
+    "rail": "VIN",
+    "sw": false,
+    "type": "rcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0092",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "10kΩ",
+    "label_style": "kohm",
+    "value": 10000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "33kΩ",
+    "label_style": "kohm",
+    "value": 33000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "220Ω",
+    "label_style": "kohm",
+    "value": 220
+   },
+   "R4": {
+    "kind": "R",
+    "label": "1.2kΩ",
+    "label_style": "kohm",
+    "value": 1200
+   },
+   "R5": {
+    "kind": "R",
+    "label": "12kΩ",
+    "label_style": "kohm",
+    "value": 12000
+   }
+  },
+  "dots": [],
+  "family": "gpio",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 6,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b1:g",
+     "on": "signal"
+    }
+   },
+   {
+    "name": "TP2",
+    "side": "left",
+    "where": {
+     "anchor": "b1:g",
+     "on": "anchor"
+    }
+   },
+   {
+    "crossing": "b1xb4@VIN"
+   }
+  ],
+  "tier": "L3",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 1.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0092-L2-D2",
+ "tier": "L3",
+ "tolerance": null,
+ "twin_group": "c0092-D2",
+ "unit": null,
+ "valid_labels": [
+  "D1"
+ ],
+ "variant": "L2"
+}

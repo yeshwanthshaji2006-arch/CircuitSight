@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R1 and R3 are wired, we look at their connections to the rest of the circuit. Both terminals of R1 and both terminals of R3 are connected directly to the same two common nodes (the left vertical bus and the right vertical bus), placing them across the same voltage source. Therefore, they are connected in parallel.\n\nparallel",
+ "error": null,
+ "latency_s": 2.76,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0089-L2-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,10 @@
+{
+ "raw": "*   V1: 9V battery (node 1 to node 0).\n    *   R1: 12kΩ (node 1 to node 2).\n    *   R2: 3.9kΩ (node 2 to node 0).\n    *   S1: Closed switch (node 1 to node 3).\n    *   R3: 1kΩ (node 3 to node 4).\n    *   D1: LED (node 4 to node 0).\n    *   S2: Closed switch (node 1 to node 5).\n    *   R4: 1kΩ (node 5 to node 6).\n    *   D2: LED (node 6 to node 0).\n    *   S3: Open switch (node 1 to node 7).\n    *   R5: 560Ω (node 7 to node 8).\n    *   D3: LED (node 8 to node 0).\n    *   GPIO: node 2.\n    *   TP1: node 2.\n    *   TP2: node 2.\n\n    *   TP1 is at node 2.\n    *   TP2 is at node 2.\n\n    *   Since both TP1 and TP2 are assigned to node 2, they are on the same net.\n\n    *   Are TP1 and TP2 electrically connected by wires alone (on the same net)?\n    *   Yes, they are both at node 2.\nTP1 and TP2 are both explicitly assigned to node 2 in the netlist. Since they share the same node number, they are on the same electrical net.\n\nYES",
+ "error": null,
+ "latency_s": 29.08,
+ "attempts": 1,
+ "model_id": "gemma-4-31b-it",
+ "task_id": "c0037-L0-P4",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

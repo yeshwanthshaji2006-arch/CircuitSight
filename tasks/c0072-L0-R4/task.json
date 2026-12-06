@@ -69,7 +69,7 @@
  "question_key": {
   "skill": "R4"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R4",
  "skill_name": "fault_reversed_led",

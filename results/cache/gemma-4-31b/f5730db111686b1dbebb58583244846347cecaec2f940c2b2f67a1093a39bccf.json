@@ -1,0 +1,10 @@
+{
+ "raw": "*   V1: battery (9V)\n    *   R1: resistor (68 Ω)\n    *\n*   V1: battery (9V)\n    *   R1: resistor (68 Ω)\n    *   R2: resistor (33 Ω)\n    *   R3: resistor (150 Ω)\n    *   S1: switch (CLOSED)\n    *   D1: LED\n    *   S2: switch (OPEN)\n    *   R4: resistor (120 Ω)\n    *   D2: LED\n    *   S3: switch (CLOSED)\n    *   R5: resistor (4.7 kΩ)\n\n    *   S1\n    *   S2\n    *   S3\n\n    *   S1, S2, S3 = 3 switches.\nThe netlist lists the following switches:\n1. S1: switch, CLOSED, between node 4 and node 5\n2. S2: switch, OPEN, between node 4 and node 6\n3. S3: switch, CLOSED, between node 1 and node 0\n\nThere are 3 switches in total.\n\n3",
+ "error": null,
+ "latency_s": 42.94,
+ "attempts": 1,
+ "model_id": "gemma-4-31b-it",
+ "task_id": "c0075-L0-P1",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,194 @@
+{
+ "answer": 6800,
+ "answer_display": "6800",
+ "answer_type": "float",
+ "category": "perception",
+ "choices": null,
+ "circuit_id": "c0039",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 1,
+  "min_font_px": 14.444444444444445,
+  "problems": [],
+  "visible": true
+ },
+ "family": "npn_led",
+ "image": "image.png",
+ "image_sha256": "60bc93d623dc092b06d35a762024de392db058b7fcd8313a0c04f8b886952b21",
+ "image_size": [
+  1024,
+  728
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 2,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 3,
+   "name": "R1",
+   "value": 6800.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 1000.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "NPN",
+   "n1": 5,
+   "n2": 0,
+   "n3": 3,
+   "name": "Q1",
+   "value": 100.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "What is the resistance of R1, in ohms? Answer with only a number in ohms (for example 4700), no units.",
+ "question_key": {
+  "skill": "P2",
+  "target": "R1"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "P2",
+ "skill_name": "value_reading",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {
+   "Q1": "sat"
+  },
+  "active_part_states_B": {
+   "Q1": "sat"
+  },
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 2.8
+  },
+  "named_node_voltage_V": {},
+  "resistor_power_W": {
+   "R1": 0.002719117647,
+   "R2": 0.00784
+  },
+  "supply_current_A": 0.003432352941,
+  "supply_current_B": 0.003432352941,
+  "supply_current_B_exact": "1167/340000"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "led": "D1",
+    "q": "Q1",
+    "rail": "VIN",
+    "rb": "R1",
+    "rc": "R2",
+    "sw_name": "S1",
+    "type": "npn_sw"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0039",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "Q1": {
+    "kind": "NPN"
+   },
+   "R1": {
+    "kind": "R",
+    "label": "6k8",
+    "label_style": "rkm",
+    "value": 6800
+   },
+   "R2": {
+    "kind": "R",
+    "label": "1k",
+    "label_style": "rkm",
+    "value": 1000
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "dots": [],
+  "family": "npn_led",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 5,
+  "profile": "module",
+  "rails_as_labels": true,
+  "testpoints": [],
+  "tier": "L2",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Sans",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": true,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0039-L0-P2",
+ "tier": "L2",
+ "tolerance": {
+  "abs": 1e-06,
+  "rel": 0.0
+ },
+ "twin_group": "c0039-P2",
+ "unit": "ohm",
+ "valid_labels": null,
+ "variant": "L0"
+}

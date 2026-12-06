@@ -28,6 +28,7 @@ from collections import Counter, defaultdict
 from . import config as C
 from . import design as D
 from . import layouts as LY
+from . import modules as M
 from . import netlist as NL
 from . import questions as Q
 from . import solver_mna
@@ -35,7 +36,12 @@ from .evidence import all_labels_ok, check_visibility, ocr_available, ocr_check
 from .render import render
 from .solve import solve_checked
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
+
+# Circuit schedule (repeats): tree circuits L1-L4 and block-built circuits (active parts, GPIO, boards).
+# Gives L3-L5 > 50 % of circuits and one L5 board in every eight.
+SCHEDULE = [("L1", "tree"), ("L2", "tree"), ("L3", "tree"), ("L4", "tree"),
+            ("L3", "module"), ("L4", "module"), ("L5", "module"), ("L2", "module")]
 
 
 def r10(x):
@@ -57,7 +63,7 @@ def analyse(spec, net=None):
     """Solve a circuit, or - if a closed-switch path shorts the battery, where no finite solution
     exists - prove the short three ways (wiring graph, structure tree, 1 mOhm solve) instead."""
     net = net if net is not None else NL.to_netlist(spec)
-    if D.source_shorted_graph(net):
+    if not spec.get("module") and D.source_shorted_graph(net):
         try:
             cur = D.short_check_current(net)
         except Exception:  # noqa: BLE001
@@ -67,6 +73,15 @@ def analyse(spec, net=None):
     res = solve_checked(net)
     res["shorted"] = False
     return res
+
+
+ALL_OPEN_CAP = 0.07  # at most 7 % of circuits may have every switch open (nothing-happens circuits)
+P4_PAIR_RATE = 0.8  # share of "not connected" P4 questions that get a one-dot minimal pair
+
+
+def all_switches_open(net):
+    sw = [e for e in net if e["kind"] == "SW"]
+    return bool(sw) and not any(e["closed"] for e in sw)
 
 
 def circuit_ok(spec, res):
@@ -92,6 +107,33 @@ def circuit_ok(spec, res):
                 return False, "orientation_inconsistent"
     if sol["supply_current"] > 0.5:
         return False, "unrealistic_current"
+    if spec.get("module"):
+        return module_ok(spec, res)
+    return True, ""
+
+
+def module_ok(spec, res):
+    """Ambiguity guards for active parts: only clearly-off or clearly-saturated transistors, op-amps well
+    inside the rails (or clipped), regulators away from the 7 V threshold."""
+    sol = res["B"]
+    nv = sol["node_v"]
+    for e in NL.to_netlist(spec):
+        n, k = e["name"], e["kind"]
+        st = sol.get("device_state", {}).get(n)
+        if k == "NPN":
+            ib, ic = sol["device_current"][n]["ib"], sol["device_current"][n]["ic"]
+            if st == "sat" and C.NPN_BETA * ib < C.NPN_SAT_MARGIN * ic:
+                return False, "npn_near_active"
+            if st == "act" and ib > C.I_SNAP:
+                return False, "npn_active_region"
+            if st == "off" and nv[str(e["n3"])] - nv[str(e["n2"])] > C.NPN_OFF_MAX_VBE:
+                return False, "npn_near_threshold"
+        if k == "OPAMP" and st == "lin" and abs(nv[str(e["n1"])]) > C.OPAMP_MARGIN * e["value"]:
+            return False, "opamp_near_rail"
+        if k == "REG":
+            vin = nv[str(e["n1"])] - nv[str(e["n3"])]
+            if abs(vin - C.REG_MIN_IN) < C.REG_GUARD:
+                return False, "regulator_near_threshold"
     return True, ""
 
 
@@ -188,8 +230,8 @@ class Balancer:
     def allowed(self, tmpl, answer):
         cnt = self.answers[tmpl]
         n = sum(cnt.values())
-        if tmpl in Q.D_SKILLS:
-            # design review: keep 'no fault' (NONE / NO) between ~40 % and ~60 % of each D template
+        if tmpl in Q.D_SKILLS or tmpl in ("P4", "R6"):
+            # design review (and yes/no templates): keep each answer between ~40 % and ~60 %
             b = "none" if Q.is_no_fault(answer) else "fault"
             return n < CAP_MIN_N or cnt[b] + 1 <= D_SHARE_CAP * (n + 1) + 0.5
         a = json.dumps(answer)
@@ -197,7 +239,7 @@ class Balancer:
         return n < CAP_MIN_N or cnt[a] + 1 <= ANSWER_SHARE_CAP * (n + 1) + 1
 
     def record(self, tmpl, answer):
-        if tmpl in Q.D_SKILLS:
+        if tmpl in Q.D_SKILLS or tmpl in ("P4", "R6"):
             self.answers[tmpl]["none" if Q.is_no_fault(answer) else "fault"] += 1
             return
         self.answers[tmpl][json.dumps(answer)] += 1
@@ -207,7 +249,7 @@ def _tmpl(key):
     s = key["skill"]
     if s == "P1":
         return f"P1:{key['kind']}"
-    return s if s in ("P3", "R3", "R4") + Q.D_SKILLS else None
+    return s if s in ("P3", "P4", "R3", "R4", "R6") + Q.D_SKILLS else None
 
 
 def d_derivations_agree(k, spec, net, res):
@@ -228,8 +270,8 @@ def choose_keys(rng, cands, spec, net, res, bal: Balancer, stats=None):
         return tp is None or bal.allowed(tp, Q.answer_for(k, spec, net, sol))
 
     cands = {s: [k for k in ks if ok(k)] for s, ks in cands.items()}
-    p_skills = [s for s in ("P1", "P2", "P3") if cands[s]]
-    r_skills = [s for s in ("R1", "R2", "R3", "R4") if cands[s]]
+    p_skills = [s for s in ("P1", "P2", "P3", "P4") if cands[s]]
+    r_skills = [s for s in ("R1", "R2", "R3", "R4", "R5", "R6") if cands[s]]
     d_skills = [s for s in Q.D_SKILLS if cands[s]]
     keys = []
     ps = bal.pick(rng, p_skills, "skill:")
@@ -265,6 +307,16 @@ def choose_keys(rng, cands, spec, net, res, bal: Balancer, stats=None):
 def mp_candidates(spec, key, rng, net=None):
     s = key["skill"]
     muts = []
+    if spec.get("module"):
+        if s == "P4":
+            return [{"type": "add_dot", "target": "tp_crossing"}]
+        for n, c in spec["components"].items():
+            if c["kind"] == "SW":
+                muts.append({"type": "flip_switch", "target": n})
+            elif c["kind"] == "R" and s in ("R2", "R5", "R6", "D2", "D3", "D5"):
+                muts.append({"type": "change_value", "target": n})
+        rng.shuffle(muts)
+        return muts
     if s == "D1":
         # give one unprotected LED its own resistor: the verdict for that LED flips
         return [{"type": "add_resistor", "target": n} for n in D.unprotected_leds_graph(net)]
@@ -301,6 +353,12 @@ def _insert_after(tree, target, new_leaf):
 
 
 def apply_mutation(spec, mut, rng):
+    if mut["type"] == "add_dot":
+        from .modules import add_dot_mutation
+        r = add_dot_mutation(spec)
+        if r is None:
+            raise ValueError("no crossing")
+        return r
     s2 = copy.deepcopy(spec)
     if mut["type"] == "add_resistor":
         nums = [int(n[1:]) for n, c in s2["components"].items() if c["kind"] == "R"]
@@ -321,7 +379,8 @@ def apply_mutation(spec, mut, rng):
         c["rev"] = not c.get("rev", False)
         mut = {**mut, "to_reversed": c["rev"]}
     else:
-        lo, hi = NL.LED_R_RANGE if spec["profile"] == "led" else ((22, 1000) if spec.get("low_ohm") else (100, 47000))
+        lo, hi = NL.LED_R_RANGE if spec["profile"] in ("led",) else (
+            (22, 1000) if spec.get("low_ohm") else ((150, 47000) if spec.get("module") else (100, 47000)))
         old = c["value"]
         choices = [v for v in NL.e12_values(lo, hi) if v > old * 1.8 or v < old / 1.8]
         new = rng.choice(choices)
@@ -334,7 +393,10 @@ def apply_mutation(spec, mut, rng):
 def make_pair(seed, spec, net, layout, style, png, rk, base_ans, mut, rng):
     """Apply one mutation; keep it only if the circuit stays valid, the question stays askable and
     unambiguous, and the reference answer changes."""
-    spec2, mut_info = apply_mutation(spec, mut, rng)
+    try:
+        spec2, mut_info = apply_mutation(spec, mut, rng)
+    except ValueError:
+        return None
     net2 = NL.to_netlist(spec2)
     res2 = analyse(spec2, net2)
     ok, _why = circuit_ok(spec2, res2)
@@ -352,7 +414,7 @@ def make_pair(seed, spec, net, layout, style, png, rk, base_ans, mut, rng):
     if not answers_differ(base_ans, new_ans, rk):
         return None
     png2, meta2 = render(spec2, layout, style)
-    if not all_labels_ok(meta2)["visible"] or png2 == png:
+    if not all_labels_ok(meta2)["visible"] or png2 == png or             not check_visibility(meta2, Q.depends_on(rk, spec2))["visible"]:
         return None
     t2 = make_task(seed, spec2, layout, style, "M1", rk, net2, res2, png2, meta2,
                    {"minimal_pair_group": f"{spec['circuit_id']}-mp", "minimal_pair_role": "variant",
@@ -382,6 +444,11 @@ def solver_evidence(spec, net, res):
     if any(c["kind"] == "LED" for c in spec["components"].values()):
         ev["led_current_mA"] = {k: r10(v) for k, v in D.led_currents_ma(spec, res["B"]).items()}
     ev["resistor_power_W"] = {k: r10(v) for k, v in D.resistor_powers(spec, res["B"]).items()}
+    if spec.get("module"):
+        from .modules import named_nodes
+        ev["active_part_states_A"] = res["A"].get("device_state", {})
+        ev["active_part_states_B"] = res["B"].get("device_state", {})
+        ev["named_node_voltage_V"] = {k: r10(res["B"]["node_v"][str(n)]) for k, n in named_nodes(spec).items()}
     return ev
 
 
@@ -452,14 +519,22 @@ def generate(n: int, seed: int, out_dir: str = "tasks", twin_rate=0.2, mp_rate=0
     rejections = []
     ocr_rows = []
     do_ocr = ocr_available()
-    tiers = list(C.TIERS)
+    tier_seen = Counter()
     for idx in range(n):
         cid = f"c{idx:04d}"
-        tier = tiers[idx % len(tiers)]
+        tier, kind = SCHEDULE[idx % len(SCHEDULE)]
         rng = random.Random(f"circuitsight|{seed}|{idx}")
+        # the first four circuits of every tier cycle through all four drawing styles
+        force = LY.STYLE_KINDS[tier_seen[tier]] if tier_seen[tier] < len(LY.STYLE_KINDS) else None
         chosen = None
-        for attempt in range(60):
-            spec = NL.generate_spec(rng, tier, cid)
+        for attempt in range(80):
+            if kind == "module":
+                spec = M.generate_module_spec(rng, tier, cid)
+                if spec is None:
+                    stats["reject_module_size"] += 1
+                    continue
+            else:
+                spec = NL.generate_spec(rng, tier, cid)
             net = NL.to_netlist(spec)
             res = analyse(spec, net)
             stats["circuits_attempted"] += 1
@@ -470,12 +545,17 @@ def generate(n: int, seed: int, out_dir: str = "tasks", twin_rate=0.2, mp_rate=0
                 if res["ok"]:
                     stats["solver_agree"] += 1
             ok, why = circuit_ok(spec, res)
+            if ok and all_switches_open(net) and stats["circuits_all_open"] + 1 > ALL_OPEN_CAP * n:
+                ok, why = False, "all_switches_open_cap"
             if not ok:
                 stats["reject_" + why] += 1
                 rejections.append({"circuit_id": cid, "attempt": attempt, "reason": why,
                                    "diffs": res["diffs"][:3]})
                 continue
-            style = LY.pick_style(rng, tier)
+            style = LY.pick_style(rng, tier, force)
+            if spec.get("module"):
+                style["netlabels"] = bool(spec["rails_as_labels"])
+                style["net_split"] = False
             layout = LY.base_layout()
             png, meta = render(spec, layout, style)
             vis = all_labels_ok(meta)
@@ -492,7 +572,10 @@ def generate(n: int, seed: int, out_dir: str = "tasks", twin_rate=0.2, mp_rate=0
             stats["circuit_gave_up"] += 1
             continue
         spec, net, res, style, layout, png, meta = chosen
+        tier_seen[spec["tier"]] += 1
         stats["circuits_accepted"] += 1
+        stats["circuits_module"] += bool(spec.get("module"))
+        stats["circuits_all_open"] += all_switches_open(net)
         stats["circuits_shorted"] += res["shorted"]
         stats["circuits_bypass_switch"] += bool(spec.get("bypass"))
         stats["circuits_bare_led"] += bool(D.unprotected_leds_graph(net))
@@ -509,15 +592,21 @@ def generate(n: int, seed: int, out_dir: str = "tasks", twin_rate=0.2, mp_rate=0
         # ---- layout twins
         if rng.random() < twin_rate:
             twins_ok = []
-            for lay in LY.twin_layouts(spec["tree"], cid, 2):
-                tree2 = LY.apply_layout(spec["tree"], lay)
-                net2 = NL.to_netlist({**spec, "tree": tree2})
+            lays = LY.module_twin_layouts(spec, cid, 2) if spec.get("module") else LY.twin_layouts(spec["tree"], cid, 2)
+            for lay in lays:
+                if spec.get("module"):
+                    net2 = net
+                else:
+                    tree2 = LY.apply_layout(spec["tree"], lay)
+                    net2 = NL.to_netlist({**spec, "tree": tree2})
                 res2 = analyse(spec, net2)
                 if not res2["ok"] or res2["shorted"] != res["shorted"]:
                     stats["twin_rejected_solver"] += 1
                     continue
                 png2, meta2 = render(spec, lay, style)
-                if not all_labels_ok(meta2)["visible"]:
+                # every label a question depends on (e.g. TP1 / TP2) must be drawn in the twin too
+                if not all_labels_ok(meta2)["visible"] or not all(
+                        check_visibility(meta2, Q.depends_on(k, spec))["visible"] for k in keys):
                     stats["twin_rejected_evidence"] += 1
                     continue
                 same = all(answers_equal(_round_answer(Q.answer_for(k, spec, net, res["B"])),
@@ -559,6 +648,23 @@ def generate(n: int, seed: int, out_dir: str = "tasks", twin_rate=0.2, mp_rate=0
             else:
                 stats["minimal_pair_not_found"] += 1
 
+        # ---- P4 minimal pair: add ONE junction dot where the wires cross -> "not connected" becomes "connected"
+        p4 = next((k for k in keys if k["skill"] == "P4"), None)
+        if p4 and Q.answer_for(p4, spec, net, res["B"]) == "NO" and rng.random() < P4_PAIR_RATE:
+            made = make_pair(seed, spec, net, layout, style, png, p4, "NO", {"type": "add_dot", "target": "tp_crossing"},
+                             rng)
+            if made:
+                t2, mut_info = made
+                base_t = next(t for t in base_tasks if t["skill"] == "P4")
+                base_t.update({"minimal_pair_group": f"{cid}-dot", "minimal_pair_role": "base"})
+                t2["minimal_pair_group"] = f"{cid}-dot"
+                group_tasks.append(t2)
+                stats["minimal_pairs"] += 1
+                stats["mp_add_dot"] += 1
+                stats["mp_skill_P4"] += 1
+            else:
+                stats["minimal_pair_not_found"] += 1
+
         # perception partner links (same image)
         by_variant = {}
         for t in group_tasks:
@@ -576,7 +682,7 @@ def generate(n: int, seed: int, out_dir: str = "tasks", twin_rate=0.2, mp_rate=0
     # images are re-rendered when writing so each task folder holds its own copy
     img_cache = {}
     for t in tasks:
-        k = (t["circuit_id"], t["variant"])
+        k = (t["circuit_id"], t["variant"], t["minimal_pair_group"] if t["variant"] == "M1" else "")
         if k not in img_cache:
             img_cache[k] = render(t["spec"], t["layout"], t["style"])[0]
         png = img_cache[k]
@@ -629,6 +735,17 @@ def summarize(tasks, stats, n, seed, secs, ocr_rows, do_ocr):
         "design_balance": {sk: {"no_fault": sum(1 for t in tasks if t["skill"] == sk and Q.is_no_fault(t["answer"])),
                                 "fault": sum(1 for t in tasks if t["skill"] == sk and not Q.is_no_fault(t["answer"]))}
                            for sk in Q.D_SKILLS},
+        "balance": {
+            "L3_L5_task_share": round(sum(t["tier"] in ("L3", "L4", "L5") for t in tasks) / max(1, len(tasks)), 4),
+            "all_switches_open_task_share": round(sum(all_switches_open(t["netlist"]) for t in tasks)
+                                                  / max(1, len(tasks)), 4),
+            "design_no_fault_share": round(sum(Q.is_no_fault(t["answer"]) for t in tasks if t["skill"] in Q.D_SKILLS)
+                                           / max(1, sum(t["skill"] in Q.D_SKILLS for t in tasks)), 4),
+            "yes_share": {sk: round(sum(t["answer"] == "YES" for t in tasks if t["skill"] == sk)
+                                    / max(1, sum(t["skill"] == sk for t in tasks)), 4) for sk in Q.YN_SKILLS},
+            "tier_x_style": {tr: dict(sorted(Counter(LY.style_name(t["style"]) for t in tasks if t["tier"] == tr).items()))
+                             for tr in sorted({t["tier"] for t in tasks})},
+        },
         "stats": dict(sorted(stats.items())),
         "solver_agreement_rate": stats["solver_agree"] / max(1, stats["solver_pairs_checked"]),
         "solver_drop_rate": 1 - stats["solver_agree"] / max(1, stats["solver_pairs_checked"]),
@@ -669,6 +786,22 @@ def write_generation_md(s, path):
         f"| Net-label check (every net label visible and paired) | part of the evidence gate above; "
         f"{st.get('circuits_netlabels', 0)} circuits drawn with net labels |",
         f"| OCR re-read of component names | {s['ocr'] if isinstance(s['ocr'], str) else str(s['ocr']['rate'] * 100) + '% of ' + str(s['ocr']['labels_total']) + ' labels'} |",
+        f"| Rejected: transistor active / near active / base near 0.7 V (ambiguous) | "
+        f"{st.get('reject_npn_active_region', 0)} / {st.get('reject_npn_near_active', 0)} / "
+        f"{st.get('reject_npn_near_threshold', 0)} |",
+        f"| Rejected: op-amp output near a rail / regulator input near 7 V | "
+        f"{st.get('reject_opamp_near_rail', 0)} / {st.get('reject_regulator_near_threshold', 0)} |",
+        f"| Rejected: all switches open (cap {ALL_OPEN_CAP:.0%} of circuits) | {st.get('reject_all_switches_open_cap', 0)} |",
+        "", "## Balance targets", "",
+        "| Target | Value |", "|---|---|",
+        f"| L3-L5 share of tasks (target >= 50 %) | {s['balance']['L3_L5_task_share']:.1%} |",
+        f"| Tasks on circuits with every switch open (target <= 10 %) | {s['balance']['all_switches_open_task_share']:.1%} |",
+        f"| Design-review answers NONE / NO, pooled (target 40-60 %) | {s['balance']['design_no_fault_share']:.1%} |",
+        "| YES share of yes/no skills | " + ", ".join(f"{k} {v:.0%}" for k, v in s["balance"]["yes_share"].items()) + " |",
+        "", "Every tier in every drawing style:", "",
+        "| Tier | " + " | ".join(LY.STYLE_KINDS) + " |", "|---|" + "---|" * len(LY.STYLE_KINDS),
+    ] + [f"| {tr} | " + " | ".join(str(c.get(k, 0)) for k in LY.STYLE_KINDS) + " |"
+         for tr, c in s["balance"]["tier_x_style"].items()] + [
         "", "## Task mix", "",
         "| Skill | Tasks |", "|---|---|",
     ]

@@ -1,0 +1,10 @@
+{
+ "raw": "To find which resistors dissipate more than 0.25 W ($P > 0.25$ W), we analyze each branch:\n\n1. **Branch with S2 and R4 ($1\\text{ k}\\Omega$):** Switch S2 is open, so current is 0 A, and $P_{\\text{R4}} = 0\\text{ W}$.\n2. **Branch with R3 ($150\\ \\Omega$) and D2:** \n   - Voltage across resistor $V_{\\text{R3}} = 12\\text{ V} - 2\\text{ V} = 10\\text{ V}$.\n   - Current $I = 10\\text{ V} / 150\\ \\Omega \\approx 66.67\\text{ mA}$.\n   - Power $P_{\\text{R3}} = I^2 R = (0.06667)^2 \\times 150 \\approx 0.667\\text{ W}$. Since $0.667 > 0.25\\text{ W}$, **R3 exceeds the rating**.\n3. **Branch with S1, R1 ($1.8\\text{ k}\\Omega$), and Q1:** Switch S1 is open, so current is 0 A, and $P_{\\text{R1}} = 0\\text{ W}$.\n4. **Branch with R2 ($330\\ \\Omega$), D1, and Q1:** Transistor Q1 is off because S1 is open (base current is zero). Thus, current is 0 A, and $P_{\\text{R2}} = 0\\text{ W}$.\n\nR33\n\nR3",
+ "error": null,
+ "latency_s": 3.45,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0093-L2-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

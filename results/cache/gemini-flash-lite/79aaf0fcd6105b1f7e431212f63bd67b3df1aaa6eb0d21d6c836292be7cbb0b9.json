@@ -1,0 +1,10 @@
+{
+ "raw": "Looking at the schematic, the resistor labels are:\n- R1: 1.8kΩ\n- R2: 2k7 (2.7kΩ)\n- R3: 4k7 (4.7kΩ)\n- R4: 2.2kΩ\n- R5: 1.2kΩ\n\nConverting 1.2 kΩ to ohms gives 1200 ohms.\n\n1200",
+ "error": null,
+ "latency_s": 2.1,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0082-L0-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

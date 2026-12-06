@@ -1,0 +1,10 @@
+{
+ "raw": "To find the resistance of resistor R7, we look at the label next to it in the schematic: \"R7 1000 Ω\".\n\n1000\n\n1000",
+ "error": null,
+ "latency_s": 2.42,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0003-L0-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

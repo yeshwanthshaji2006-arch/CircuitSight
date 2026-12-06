@@ -1,0 +1,10 @@
+{
+ "raw": "Looking at the schematic, resistor R1 is explicitly labeled with its value next to the component symbol: \"560Ω\".\n\n560",
+ "error": null,
+ "latency_s": 1.71,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0055-L0-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

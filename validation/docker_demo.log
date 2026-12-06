@@ -1,0 +1,124 @@
+sha256:16ce08980ff4d0f342429c5beee2d98c0fd91820d74cd717937f9db37f90bc4a
+== docker run --rm --network none circuitsight make demo   (2026-12-06 14:14 IST)
+python -m circuitsight generate --n 160 --seed 42
+  25/160 circuits, 96 tasks, 86s
+  50/160 circuits, 203 tasks, 176s
+  75/160 circuits, 294 tasks, 208s
+  100/160 circuits, 399 tasks, 251s
+  125/160 circuits, 493 tasks, 292s
+  150/160 circuits, 600 tasks, 336s
+{
+ "tasks": 636,
+ "by_skill": {
+  "D1": 20,
+  "D2": 41,
+  "D3": 43,
+  "D4": 20,
+  "D5": 38,
+  "P1": 59,
+  "P2": 57,
+  "P3": 58,
+  "P4": 59,
+  "R1": 41,
+  "R2": 47,
+  "R3": 41,
+  "R4": 28,
+  "R5": 42,
+  "R6": 42
+ },
+ "by_tier": {
+  "L1": 86,
+  "L2": 150,
+  "L3": 142,
+  "L4": 165,
+  "L5": 93
+ },
+ "twin_groups": 90,
+ "minimal_pair_groups": 58,
+ "solver_agreement_rate": 1.0,
+ "evidence_pass_rate": 1.0
+}
+python -m circuitsight validate --solver-study 500
+[1] schema: 636/636 valid
+[2] image hashes: 636/636 match
+[3] image consistency (re-render == stored): 278/278
+[3b] every label visible + net labels paired: 278/278 images (98 with net labels)
+[4] answers re-derived from netlist two independent ways: 636/636; A/B disagreements: 0; shorted-source tasks (graph + tree): 26
+[5] twin groups with identical answers + distinct images: 90/90; minimal pairs with different answers: 58/58
+[6] determinism: regenerated seed 42 -> IDENTICAL (1273 files, digest cc4ae120f3766092...)
+[7] ngspice cross-check: 227/227 unique netlists agree with Solver A
+[8] solver study: 432/432 solvable random circuits A=B; 37/37 shorted sources confirmed
+ALL CHECKS PASSED: True  (620.3 s)
+python -m circuitsight mutate
+mutation testing on 636 tasks
+[A] answer mutations caught: 1875/1875; positive controls accepted: 1459/1459
+[B] image mutations caught: 250/250 on 60 images
+[C] parallel_pair_treated_as_series: caught 29/29 affected (applicable 29, no effect 0)
+[C] switch_states_inverted: caught 143/143 affected (applicable 143, no effect 0)
+[C] resistor_stamp_doubled_conductance: caught 200/200 affected (applicable 227, no effect 27)
+[C] led_forward_drop_1p8V_instead_of_2V: caught 127/127 affected (applicable 135, no effect 8)
+[D] answer tampering caught 636/636; netlist tampering caught 636/636; clean tasks passing 636/636
+[E] D1:any_resistor_counts_as_limiting: caught 10/10 affected (applicable 20, no effect 10)
+[E] D1:series_test_merges_3way_nodes: caught 6/6 affected (applicable 20, no effect 14)
+[E] D2:reverse_current_counted: caught 0/0 affected (applicable 41, no effect 41)
+[E] D2:threshold_compared_in_amps: caught 17/17 affected (applicable 41, no effect 24)
+[E] D3:power_as_I_times_R: caught 34/34 affected (applicable 43, no effect 9)
+[E] D3:unit_slip_mA_and_10x_rating: caught 24/24 affected (applicable 43, no effect 19)
+[E] D4:direct_switch_only: caught 0/0 affected (applicable 20, no effect 20)
+[E] D4:ignores_switch_positions: caught 5/5 affected (applicable 20, no effect 15)
+[E] D5:divider_ratio_upside_down: caught 31/31 affected (applicable 38, no effect 7)
+[E] D5:ignores_regulator_rail: caught 2/2 affected (applicable 38, no effect 36)
+ALL MUTATIONS CAUGHT: True
+python -m circuitsight evaluate --models all --offline
+evaluating 636 tasks (with images, offline/cache only)
+  gemini-flash: seeded stratified sample of 20 tasks (free-tier quota)
+  gemma-4-31b: seeded stratified sample of 150 tasks (free-tier quota)
+  groq-qwen3.8-27b: seeded stratified sample of 150 tasks (free-tier quota)
+  github-gpt-4.1: seeded stratified sample of 50 tasks (free-tier quota)
+  github-gpt-4o: seeded stratified sample of 50 tasks (free-tier quota)
+  github-gpt-4.1-mini: seeded stratified sample of 150 tasks (free-tier quota)
+  github-gpt-4.1: 0/50 rows ({'skipped_no_cache': 50})
+  github-gpt-4o: 0/50 rows ({'skipped_no_cache': 50})
+  gemini-flash: 20/20 rows ({'cache_hit': 20})
+  github-gpt-4.1-mini: 0/150 rows ({'skipped_no_cache': 150})
+  groq-qwen3.8-27b: 20/150 rows ({'cache_hit': 20, 'skipped_no_cache': 130})
+  gemma-4-31b: 31/150 rows ({'cache_hit': 31, 'skipped_no_cache': 119})
+  mistral-small: 0/636 rows ({'skipped_no_cache': 636})
+  qwen3-vl-235b: 0/636 rows ({'skipped_no_cache': 636})
+  claude-opus-5-5: 0/636 rows ({'skipped_no_cache': 636})
+  gpt-6.2-astra: 0/636 rows ({'skipped_no_cache': 636})
+  gemini-flash-lite: 636/636 rows ({'cache_hit': 636})
+python -m circuitsight evaluate --models all --offline --netlist
+evaluating 150 tasks (NETLIST AS TEXT instead of the image (control), offline/cache only)
+  mistral-small__netlist: 0/150 rows ({'skipped_no_cache': 150})
+  groq-qwen3.8-27b__netlist: 12/150 rows ({'cache_hit': 12, 'skipped_no_cache': 138})
+  gemma-4-31b__netlist: 26/150 rows ({'cache_hit': 26, 'skipped_no_cache': 124})
+  gemini-flash-lite__netlist: 150/150 rows ({'cache_hit': 150})
+python -m circuitsight evaluate --models all --offline --text-only
+evaluating 100 tasks (TEXT ONLY, seeded sample of base drawings, offline/cache only)
+  gemini-flash__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  mistral-small__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  github-gpt-4o__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  groq-qwen3.8-27b__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  github-gpt-4.1-mini__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  github-gpt-4.1__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  gemma-4-31b__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  qwen3-vl-235b__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  gpt-6.2-astra__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  claude-opus-5-5__textonly: 0/100 rows ({'skipped_no_cache': 100})
+  gemini-flash-lite__textonly: 100/100 rows ({'cache_hit': 100})
+python -m circuitsight report
+  gemini-flash                 acc  90.0% CI [75.0%, 100.0%]  n=20
+  gemini-flash-lite            acc  72.6% CI [69.2%, 76.1%]  n=636
+  gemini-flash-lite__netlist   acc  88.7% CI [83.3%, 93.3%]  n=150
+  gemini-flash-lite__textonly  acc  32.0% CI [23.0%, 41.0%]  n=100
+  gemma-4-31b                  acc  67.7% CI [51.6%, 83.9%]  n=31
+  gemma-4-31b__netlist         acc  92.3% CI [80.8%, 100.0%]  n=26
+  groq-qwen3.8-27b             acc  55.0% CI [35.0%, 75.0%]  n=20
+  groq-qwen3.8-27b__netlist    acc  91.7% CI [75.0%, 100.0%]  n=12
+  baseline-random              acc  25.9% CI [22.5%, 29.4%]  n=636
+  baseline-prior               acc  37.6% CI [34.0%, 41.3%]  n=636
+  leaky templates: ['P1:SW_CLOSED']
+python -m circuitsight site
+site: 636 tasks, 278 images, 8 figures, 4 models -> /app/site/index.html
+exit 0

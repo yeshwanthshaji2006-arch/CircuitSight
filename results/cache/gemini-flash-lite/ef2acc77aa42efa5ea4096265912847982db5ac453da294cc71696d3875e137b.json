@@ -1,0 +1,10 @@
+{
+ "raw": "To find the total equivalent resistance seen by the battery:\n- Switch S1 is open, so the top branch containing R1 (47 $\\Omega$) and R2 (100 $\\Omega$) is broken and carries no current.\n- Switch S2 is also open, so the bottom branch carries no current.\n- The middle branch contains resistor R3 ($270\\ \\Omega$), which remains connected in parallel across the battery terminals.\n\nThus, the only active path is through R3.\n\n270",
+ "error": null,
+ "latency_s": 1.75,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0009-L0-R1",
+ "mode": "image",
+ "prompt_version": "v3"
+}

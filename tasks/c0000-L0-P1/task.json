@@ -8,16 +8,16 @@
  "counterfactuals": {},
  "evidence": {
   "checked": 2,
-  "min_font_px": 12.222222222222221,
+  "min_font_px": 14.444444444444445,
   "problems": [],
   "visible": true
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "9767d8781a9114c9175d27a5d417f5d0a1bfa5a670a762cd754fef927beaf44e",
+ "image_sha256": "bfc8aaeb7d2f4f167277d95e9f2c10cbc80ee15597c1f8b00a063e42b254d129",
  "image_size": [
   1024,
-  306
+  310
  ],
  "layout": {
   "mirror": false,
@@ -60,7 +60,7 @@
   "kind": "R",
   "skill": "P1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P1",
  "skill_name": "component_count",
@@ -118,11 +118,11 @@
   }
  },
  "style": {
-  "elem_len": 3.5,
+  "elem_len": 3.0,
   "font": "DejaVu Sans",
-  "fontsize": 11,
-  "kicad": true,
-  "lw": 1.0,
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.5,
   "net_split": false,
   "netlabels": false,
   "scan": false,
@@ -134,7 +134,7 @@
   "abs": 0.0,
   "rel": 0.0
  },
- "twin_group": null,
+ "twin_group": "c0000-P1",
  "unit": null,
  "valid_labels": null,
  "variant": "L0"

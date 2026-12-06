@@ -1,0 +1,10 @@
+{
+ "raw": "To find the number of resistors in the schematic, we can locate the resistor symbols (zig-zag lines). There are two resistors labeled:\n1. R1 (150 Ω)\n2. R2 (100 Ω)\n\n2",
+ "error": null,
+ "latency_s": 2.1,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0000-L0-P1",
+ "mode": "image",
+ "prompt_version": "v3"
+}

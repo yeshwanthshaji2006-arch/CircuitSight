@@ -1,0 +1,10 @@
+{
+ "raw": "*   V1: battery 9 V (node 1 to node 0)\n    *   R1: resistor 150 Ω (node 1 to node 2)\n    *   R2: resistor 100 Ω (node 2 to node 0)\n\n    *   R1 is a resistor.\n    *   R2 is a resistor.\n\n    *   R1 and R2 are the only resistors listed.\n    *   Total count = 2.\nThe netlist lists two resistors: R1 and R2.\n\n2",
+ "error": null,
+ "latency_s": 43.58,
+ "attempts": 1,
+ "model_id": "gemma-4-31b-it",
+ "task_id": "c0000-L0-P1",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

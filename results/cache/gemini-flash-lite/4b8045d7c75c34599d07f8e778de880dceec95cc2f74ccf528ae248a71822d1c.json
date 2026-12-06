@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R1 and R2 are wired, we trace the path of current through them. The current leaving the positive terminal of the 9V battery flows directly through R1, and then continues without any branching or node connections directly into R2. Since the exact same current flows sequentially through both components with no other paths connected between them, they are in a series connection.\n\nseries",
+ "error": null,
+ "latency_s": 4.79,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0147-L0-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,262 @@
+{
+ "answer": "series",
+ "answer_display": "series",
+ "answer_type": "enum",
+ "category": "perception",
+ "choices": [
+  "series",
+  "parallel",
+  "neither"
+ ],
+ "circuit_id": "c0042",
+ "counterfactuals": {},
+ "evidence": {
+  "checked": 2,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "bridge",
+ "image": "image.png",
+ "image_sha256": "4d33cad9611dd45f2fc99d59d81acffb230504b4e746693224941924807d6153",
+ "image_size": [
+  1102,
+  393
+ ],
+ "layout": {
+  "mirror": false,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 0
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 3,
+   "name": "R1",
+   "value": 33.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 4,
+   "name": "R2",
+   "value": 56.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 2,
+   "name": "R3",
+   "value": 560.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 4,
+   "n2": 2,
+   "name": "R4",
+   "value": 22.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R5",
+   "value": 150.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 5,
+   "name": "R6",
+   "value": 68.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 6,
+   "name": "R7",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 0,
+   "name": "R8",
+   "value": 1000.0
+  }
+ ],
+ "perception_partner": null,
+ "question": "Look at how R6 and R8 are wired, regardless of switch positions. Are they connected in series, in parallel, or neither? Answer with exactly one word: series, parallel, or neither.",
+ "question_key": {
+  "a": "R6",
+  "b": "R8",
+  "skill": "P3"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "P3",
+ "skill_name": "topology",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {},
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.0002053142323,
+   "R2": 0.002077513212,
+   "R3": 0.000331296446,
+   "R4": 0.001343982351,
+   "R5": 0.0004464298323,
+   "R6": 0.005011952059,
+   "R7": 0.01990039788,
+   "R8": 0.07370517733
+  },
+  "supply_current_A": 0.008585171946,
+  "supply_current_B": 0.008585171946,
+  "supply_current_B_exact": "457344/53271385"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "bypass": null,
+  "circuit_id": "c0042",
+  "components": {
+   "R1": {
+    "kind": "R",
+    "label": "33R",
+    "label_style": "rkm",
+    "value": 33
+   },
+   "R2": {
+    "kind": "R",
+    "label": "56 Ω",
+    "label_style": "plain",
+    "value": 56
+   },
+   "R3": {
+    "kind": "R",
+    "label": "560Ω",
+    "label_style": "kohm",
+    "value": 560
+   },
+   "R4": {
+    "kind": "R",
+    "label": "22R",
+    "label_style": "rkm",
+    "value": 22
+   },
+   "R5": {
+    "kind": "R",
+    "label": "150Ω",
+    "label_style": "kohm",
+    "value": 150
+   },
+   "R6": {
+    "kind": "R",
+    "label": "68R",
+    "label_style": "rkm",
+    "value": 68
+   },
+   "R7": {
+    "kind": "R",
+    "label": "270Ω",
+    "label_style": "kohm",
+    "value": 270
+   },
+   "R8": {
+    "kind": "R",
+    "label": "1k",
+    "label_style": "rkm",
+    "value": 1000
+   }
+  },
+  "family": "bridge",
+  "has_distractor": false,
+  "low_ohm": true,
+  "n_components": 8,
+  "profile": "resistive",
+  "tier": "L3",
+  "tree": {
+   "c": [
+    {
+     "c": [
+      {
+       "n": "R1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      },
+      {
+       "n": "R3",
+       "t": "L"
+      },
+      {
+       "n": "R4",
+       "t": "L"
+      },
+      {
+       "n": "R5",
+       "t": "L"
+      }
+     ],
+     "t": "B"
+    },
+    {
+     "n": "R6",
+     "t": "L"
+    },
+    {
+     "n": "R7",
+     "t": "L"
+    },
+    {
+     "n": "R8",
+     "t": "L"
+    }
+   ],
+   "t": "S"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans",
+  "fontsize": 13,
+  "kicad": false,
+  "lw": 2.5,
+  "net_split": false,
+  "netlabels": true,
+  "scan": true,
+  "sketch": false
+ },
+ "task_id": "c0042-L0-P3",
+ "tier": "L3",
+ "tolerance": null,
+ "twin_group": null,
+ "unit": null,
+ "valid_labels": null,
+ "variant": "L0"
+}

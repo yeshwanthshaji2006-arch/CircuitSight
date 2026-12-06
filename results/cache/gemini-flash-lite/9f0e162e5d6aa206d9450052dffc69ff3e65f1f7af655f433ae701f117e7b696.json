@@ -1,0 +1,10 @@
+{
+ "raw": "To find the total equivalent resistance seen by the battery:\n- $R_1 = 100\\,\\Omega$ and $R_2 = 1\\text{ k}\\Omega = 1000\\,\\Omega$ are connected in parallel.\n- The equivalent resistance $R_{eq}$ of two resistors in parallel is given by $(R_1 \\times R_2) / (R_1 + R_2)$.\n- $R_{eq} = (100 \\times 1000) / (100 + 1000) = 100000 / 1100 \\approx 90.91\\,\\Omega$.\n\n91",
+ "error": null,
+ "latency_s": 2.39,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0088-L1-R1",
+ "mode": "image",
+ "prompt_version": "v3"
+}

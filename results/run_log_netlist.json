@@ -1,0 +1,54 @@
+{
+ "time": "2026-12-06 16:30:28",
+ "tasks": 150,
+ "text_only": false,
+ "mode": "netlist",
+ "offline": true,
+ "selection": "netlist-as-text control: seeded stratified sample of 150 tasks, equal per skill",
+ "models": [
+  {
+   "model": "gemini-flash-lite__netlist",
+   "rows": 150,
+   "accuracy": 0.8867,
+   "file": "results\\raw\\gemini-flash-lite__netlist.jsonl",
+   "stats": {
+    "api_call": 150
+   },
+   "status": "complete",
+   "stop_reason": null,
+   "selection": "netlist-as-text control: seeded stratified sample of 150 tasks, equal per skill",
+   "planned": 150,
+   "time": "2026-12-06 13:54:38"
+  },
+  {
+   "model": "gemma-4-31b__netlist",
+   "rows": 77,
+   "accuracy": 0.9221,
+   "file": "results\\raw\\gemma-4-31b__netlist.jsonl",
+   "stats": {
+    "cache_hit": 77,
+    "skipped_no_cache": 73
+   },
+   "status": "partial",
+   "stop_reason": null,
+   "selection": "netlist-as-text control: seeded stratified sample of 150 tasks, equal per skill",
+   "planned": 150,
+   "time": "2026-12-06 16:30:28"
+  },
+  {
+   "model": "groq-qwen3.8-27b__netlist",
+   "rows": 21,
+   "accuracy": 0.9524,
+   "file": "results\\raw\\groq-qwen3.8-27b__netlist.jsonl",
+   "stats": {
+    "cache_hit": 21,
+    "skipped_no_cache": 129
+   },
+   "status": "partial",
+   "stop_reason": null,
+   "selection": "netlist-as-text control: seeded stratified sample of 150 tasks, equal per skill",
+   "planned": 150,
+   "time": "2026-12-06 16:30:28"
+  }
+ ]
+}

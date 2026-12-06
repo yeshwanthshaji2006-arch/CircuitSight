@@ -1,0 +1,10 @@
+{
+ "raw": "The resistance of R7 is explicitly labeled in the schematic as 1000 Ω.\n\n1000",
+ "error": null,
+ "latency_s": 1.72,
+ "attempts": 3,
+ "model_id": "qwen/qwen3.8-27b",
+ "task_id": "c0003-L0-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

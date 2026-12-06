@@ -1,0 +1,10 @@
+{
+ "raw": "To find which LEDs do not have their own exclusive current-limiting resistor in series:\n\n- **D1** is in series with resistor **R1**.\n- **D2** is in series with resistors **R2** and **R3** (forming a single series branch sharing the same current).\n- **D3** is a regular diode (not an LED).\n- **D4** is in series with resistor **R4**.\n\nSince every LED (D1, D2, D4) shares a series path with at least one dedicated resistor carrying the exact same branch current:\n\nNONE",
+ "error": null,
+ "latency_s": 4.12,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0011-L0-D1",
+ "mode": "image",
+ "prompt_version": "v3"
+}

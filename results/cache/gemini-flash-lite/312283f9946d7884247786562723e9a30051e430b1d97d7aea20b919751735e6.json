@@ -1,0 +1,10 @@
+{
+ "raw": "To find the voltage across R2 ($12\\text{ k}\\Omega$):\n- SW1 is open, so no current flows through the top branch with R1.\n- SW2 is open, so the current flowing through the middle branch (R2, R3, R4) goes entirely through R4.\n- Total resistance of the active branch: $R_{\\text{total}} = R_2 + R_3 + R_4 = 12000 + 330 + 5600 = 17930\\ \\Omega$.\n- The voltage of BT1 is $12\\text{ V}$.\n- Using the voltage divider formula for R2:\n  $V_{R2} = 12 \\times \\left(\\frac{12000}{17930}\\right) \\approx 8.03\\text{ V}$.\n\n8.03",
+ "error": null,
+ "latency_s": 1.95,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0098-L0-R2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

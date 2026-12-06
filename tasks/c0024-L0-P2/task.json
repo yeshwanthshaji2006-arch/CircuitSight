@@ -14,7 +14,7 @@
  },
  "family": "series",
  "image": "image.png",
- "image_sha256": "3b607ede7ab4defce59d622df1b9f5f08b5a87ec99b6cb1300d58c1c7b866d6e",
+ "image_sha256": "39ba00c02a8477c972fff4f7d52eddf640ced78b8052c414f20de0eaf6ed0509",
  "image_size": [
   1024,
   313
@@ -60,7 +60,7 @@
   "skill": "P2",
   "target": "R1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P2",
  "skill_name": "value_reading",
@@ -122,8 +122,8 @@
   "lw": 2.0,
   "net_split": false,
   "netlabels": false,
-  "scan": false,
-  "sketch": true
+  "scan": true,
+  "sketch": false
  },
  "task_id": "c0024-L0-P2",
  "tier": "L1",

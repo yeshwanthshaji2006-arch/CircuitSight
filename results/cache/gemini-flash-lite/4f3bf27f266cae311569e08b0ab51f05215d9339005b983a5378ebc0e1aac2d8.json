@@ -1,0 +1,10 @@
+{
+ "raw": "To find the power dissipated by each resistor, we use $P = \\frac{V^2}{R}$, where $V = 9\\text{ V}$.\n\n- **Branch 1 (R1 and R2 in series):**\n  $R_{\\text{total1}} = 120\\,\\Omega + 1000\\,\\Omega = 1120\\,\\Omega$\n  $P_{\\text{branch1}} = \\frac{9^2}{1120} \\approx 0.0723\\text{ W}$ (distributed between R1 and R2, both well under 0.25 W).\n\n- **Branch 2 (R3 and R4 in series):**\n  $R_{\\text{total2}} = 33\\,\\Omega + 1000\\,\\Omega = 1033\\,\\Omega$\n  $P_{\\text{branch2}} = \\frac{9^2}{1033} \\approx 0.0784\\text{ W}$ (both well under 0.25 W).\n\nNone of the resistors dissipate more than 0.25 W.\n\nNONE",
+ "error": null,
+ "latency_s": 2.82,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0065-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

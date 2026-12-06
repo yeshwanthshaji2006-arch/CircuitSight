@@ -8,7 +8,9 @@
     python -m circuitsight report                           # metrics, CIs, figures, FINDINGS numbers
     python -m circuitsight samples                          # write 20 sample images to validation/samples/
     python -m circuitsight solver-study --n 500             # Solver A vs B (vs ngspice) agreement study
-    python -m circuitsight viewer                           # viewer.html: browse tasks + model answers offline
+    python -m circuitsight site                             # static web app -> site/index.html
+    python -m circuitsight human-set                        # seeded 40-task human-baseline set
+    python -m circuitsight viewer                           # tools/viewer.html: quick offline task browser
 """
 import os
 import sys
@@ -37,6 +39,10 @@ def main():
         from .validate import samples_main as m
     elif cmd == "solver-study":
         from .validate_solvers import main as m
+    elif cmd == "site":
+        from .site import main as m
+    elif cmd == "human-set":
+        from .human import main as m
     elif cmd == "viewer":
         from .viewer import main as m
     else:

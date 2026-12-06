@@ -22,6 +22,12 @@ def compare(ra: dict, rb: dict, rel=C.AGREE_REL, abs_=C.AGREE_ABS, keys=None) ->
         diffs.append(f"I(supply): {ra['supply_current']:.9g} vs {rb['supply_current']:.9g}")
     if "diode_on" in rb and "diode_on" in ra and ra["diode_on"] != rb["diode_on"]:
         diffs.append(f"diode states: {ra['diode_on']} vs {rb['diode_on']}")
+    if "device_state" in rb and "device_state" in ra and ra["device_state"] != rb["device_state"]:
+        diffs.append(f"active-part states: {ra['device_state']} vs {rb['device_state']}")
+    if "node_v" in rb and "node_v" in ra:
+        for n, v in rb["node_v"].items():
+            if n in ra["node_v"] and not _close(ra["node_v"][n], v, rel, max(abs_, 1e-7)):
+                diffs.append(f"V({n}): {ra['node_v'][n]:.9g} vs {v:.9g}")
     return diffs
 
 

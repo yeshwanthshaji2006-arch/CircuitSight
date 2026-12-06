@@ -104,12 +104,12 @@
    "value": 47.0
   }
  ],
- "perception_partner": "c0114-L0-P1",
+ "perception_partner": "c0114-L0-P3",
  "question": "Which LEDs are connected backwards, that is, with the anode facing the battery's negative side so the battery can never push forward current through them? Plain diodes are not LEDs. Answer with only the labels separated by commas (for example: D1, D3), or NONE if there are none.",
  "question_key": {
   "skill": "R4"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "R4",
  "skill_name": "fault_reversed_led",

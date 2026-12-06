@@ -1,0 +1,193 @@
+{
+ "answer": 44.44444444,
+ "answer_display": "44.44",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0089",
+ "counterfactuals": {
+  "misread_value": [
+   44.44444444,
+   4.444444444,
+   444.4444444
+  ]
+ },
+ "evidence": {
+  "checked": 5,
+  "min_font_px": 13.333333333333334,
+  "problems": [],
+  "visible": true
+ },
+ "family": "parallel",
+ "image": "image.png",
+ "image_sha256": "3e7ede2027daffef974e0e37465ce8fdd0fd6316184d40befa22c1e1b7a961ba",
+ "image_size": [
+  1024,
+  440
+ ],
+ "layout": {
+  "mirror": true,
+  "parallel": true,
+  "perm_seed": "c0089-v1-0",
+  "series": false,
+  "spacing": 1.0,
+  "variant": 1
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 12.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R3",
+   "value": 270.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 0,
+   "name": "R1",
+   "value": 680.0
+  },
+  {
+   "closed": null,
+   "kind": "DIODE",
+   "n1": 1,
+   "n2": 2,
+   "name": "D1",
+   "value": 0.7
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 68.0
+  }
+ ],
+ "perception_partner": "c0089-L1-P3",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R3, in milliamperes? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only a number in milliamperes (mA), no units.",
+ "question_key": {
+  "quantity": "current",
+  "skill": "R2",
+  "target": "R3"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R2",
+ "skill_name": "current_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "resistor_power_W": {
+   "R1": 0.2117647059,
+   "R2": 1.877794118,
+   "R3": 0.5333333333
+  },
+  "supply_current_A": 0.2282679739,
+  "supply_current_B": 0.2282679739,
+  "supply_current_B_exact": "1397/6120"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 12.0
+  },
+  "bypass": null,
+  "circuit_id": "c0089",
+  "components": {
+   "D1": {
+    "kind": "DIODE",
+    "rev": false,
+    "vf": 0.7
+   },
+   "R1": {
+    "kind": "R",
+    "label": "680R",
+    "label_style": "rkm",
+    "value": 680
+   },
+   "R2": {
+    "kind": "R",
+    "label": "68R",
+    "label_style": "rkm",
+    "value": 68
+   },
+   "R3": {
+    "kind": "R",
+    "label": "270R",
+    "label_style": "rkm",
+    "value": 270
+   }
+  },
+  "family": "parallel",
+  "has_distractor": false,
+  "low_ohm": false,
+  "n_components": 4,
+  "profile": "led",
+  "tier": "L2",
+  "tree": {
+   "c": [
+    {
+     "n": "R1",
+     "t": "L"
+    },
+    {
+     "c": [
+      {
+       "n": "D1",
+       "t": "L"
+      },
+      {
+       "n": "R2",
+       "t": "L"
+      }
+     ],
+     "t": "S"
+    },
+    {
+     "n": "R3",
+     "t": "L"
+    }
+   ],
+   "t": "P"
+  }
+ },
+ "style": {
+  "elem_len": 3.0,
+  "font": "DejaVu Sans Mono",
+  "fontsize": 12,
+  "kicad": false,
+  "lw": 2.0,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0089-L1-R2",
+ "tier": "L2",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": "c0089-R2",
+ "unit": "mA",
+ "valid_labels": null,
+ "variant": "L1"
+}

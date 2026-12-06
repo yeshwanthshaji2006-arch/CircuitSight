@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R1 and R2 are wired, we trace the path of current through them. Resistor R1 and switch S1 are connected in series in the upper branch. Resistor R2 is connected in that same upper branch, separated only by switch S1. There is no other path or node between R1 and R2; the current that flows through R1 must also flow through R2 when the upper path is active. Therefore, R1 and R2 are connected sequentially along the same single path in this branch.\n\nseries",
+ "error": null,
+ "latency_s": 2.01,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0153-L0-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

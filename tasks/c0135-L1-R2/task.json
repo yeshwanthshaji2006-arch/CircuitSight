@@ -1,0 +1,239 @@
+{
+ "answer": 3.658536585,
+ "answer_display": "3.659",
+ "answer_type": "float",
+ "category": "reasoning",
+ "choices": null,
+ "circuit_id": "c0135",
+ "counterfactuals": {
+  "ignored_switch": [
+   3.658536585,
+   0.0
+  ],
+  "misread_value": [
+   3.658536585,
+   0.3658536585,
+   36.58536585
+  ]
+ },
+ "evidence": {
+  "checked": 6,
+  "min_font_px": 12.222222222222221,
+  "problems": [],
+  "visible": true
+ },
+ "family": "gpio",
+ "image": "image.png",
+ "image_sha256": "2d2a5944f0c616b4265efaa211990d259fe1b9bf4e89a40f23e5dd173c73e32f",
+ "image_size": [
+  1024,
+  631
+ ],
+ "layout": {
+  "mirror": true,
+  "perm_seed": null,
+  "spacing": 1.0,
+  "variant": 1
+ },
+ "minimal_pair_group": null,
+ "minimal_pair_role": null,
+ "mutation": null,
+ "netlist": [
+  {
+   "closed": null,
+   "kind": "V",
+   "n1": 1,
+   "n2": 0,
+   "name": "V1",
+   "value": 5.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 1,
+   "n2": 2,
+   "name": "R1",
+   "value": 22000.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 2,
+   "n2": 0,
+   "name": "R2",
+   "value": 10000.0
+  },
+  {
+   "closed": true,
+   "kind": "SW",
+   "n1": 1,
+   "n2": 3,
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 3,
+   "n2": 4,
+   "name": "R3",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 0,
+   "name": "D1",
+   "value": 2.0
+  }
+ ],
+ "perception_partner": "c0135-L1-P4",
+ "question": "With the switches exactly as drawn, what is the magnitude of the current through R3, in milliamperes? Assume ideal parts: wires have zero resistance, a closed switch is a perfect wire and an open switch is a break. A conducting LED drops exactly 2.0 V and is lit only if its forward current exceeds 1 mA; a conducting plain diode drops exactly 0.7 V; neither conducts in reverse. Answer with only a number in milliamperes (mA), no units.",
+ "question_key": {
+  "quantity": "current",
+  "skill": "R2",
+  "target": "R3"
+ },
+ "schema_version": "1.1",
+ "seed": 42,
+ "skill": "R2",
+ "skill_name": "current_voltage",
+ "solver_evidence": {
+  "A_vs_B": "agree",
+  "active_part_states_A": {},
+  "active_part_states_B": {},
+  "diode_on": {
+   "D1": true
+  },
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 3.658536585
+  },
+  "named_node_voltage_V": {
+   "GPIO": 1.5625
+  },
+  "resistor_power_W": {
+   "R1": 0.000537109375,
+   "R2": 0.000244140625,
+   "R3": 0.01097560976
+  },
+  "supply_current_A": 0.003814786585,
+  "supply_current_B": 0.003814786585,
+  "supply_current_B_exact": "1001/262400"
+ },
+ "spec": {
+  "battery": {
+   "name": "V1",
+   "volts": 5.0
+  },
+  "blocks": [
+   {
+    "id": "b1",
+    "ra": "R1",
+    "rail": "VIN",
+    "rb": "R2",
+    "target": "b2",
+    "type": "div"
+   },
+   {
+    "id": "b2",
+    "rail": "VIN",
+    "type": "mcu"
+   },
+   {
+    "id": "b3",
+    "led": "D1",
+    "r": "R3",
+    "rail": "VIN",
+    "sw": true,
+    "sw_name": "S1",
+    "type": "ledcol"
+   }
+  ],
+  "bypass": null,
+  "circuit_id": "c0135",
+  "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "R1": {
+    "kind": "R",
+    "label": "22000 Ω",
+    "label_style": "plain",
+    "value": 22000
+   },
+   "R2": {
+    "kind": "R",
+    "label": "10000 Ω",
+    "label_style": "plain",
+    "value": 10000
+   },
+   "R3": {
+    "kind": "R",
+    "label": "820 Ω",
+    "label_style": "plain",
+    "value": 820
+   },
+   "S1": {
+    "closed": true,
+    "kind": "SW"
+   }
+  },
+  "dots": [],
+  "family": "gpio",
+  "has_distractor": false,
+  "low_ohm": false,
+  "module": true,
+  "n_components": 5,
+  "profile": "module",
+  "rails_as_labels": false,
+  "testpoints": [
+   {
+    "name": "TP1",
+    "side": "up",
+    "where": {
+     "frac": 0.5,
+     "net": "b1:g",
+     "on": "signal"
+    }
+   },
+   {
+    "name": "TP2",
+    "side": "left",
+    "where": {
+     "anchor": "b1:g",
+     "on": "anchor"
+    }
+   },
+   {
+    "crossing": "b1xb3@VIN"
+   }
+  ],
+  "tier": "L2",
+  "tree": null
+ },
+ "style": {
+  "elem_len": 3.5,
+  "font": "DejaVu Serif",
+  "fontsize": 14,
+  "kicad": false,
+  "lw": 1.5,
+  "net_split": false,
+  "netlabels": false,
+  "scan": false,
+  "sketch": false
+ },
+ "task_id": "c0135-L1-R2",
+ "tier": "L2",
+ "tolerance": {
+  "abs": 0.01,
+  "rel": 0.02
+ },
+ "twin_group": "c0135-R2",
+ "unit": "mA",
+ "valid_labels": null,
+ "variant": "L1"
+}

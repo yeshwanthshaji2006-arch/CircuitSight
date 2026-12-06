@@ -1,0 +1,10 @@
+{
+ "raw": "To find the resistance of R2, we look at the schematic diagram where each component is labeled with its value. Next to resistor R2, the label clearly indicates a value of $220\\Omega$.\n\n220",
+ "error": null,
+ "latency_s": 2.1,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0079-L0-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

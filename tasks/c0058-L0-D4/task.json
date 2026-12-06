@@ -14,17 +14,17 @@
   ]
  },
  "evidence": {
-  "checked": 7,
-  "min_font_px": 14.444444444444445,
+  "checked": 9,
+  "min_font_px": 12.222222222222221,
   "problems": [],
   "visible": true
  },
- "family": "bridge",
+ "family": "switch_led",
  "image": "image.png",
- "image_sha256": "d443571511da694226e1155f2bf62314bd6bcef850fffe137e613ffe8a297857",
+ "image_sha256": "4a6c8fd6558b3b8f9bb1dce0fd3d8b34a7da291d6067ff75477f61e60f7efe26",
  "image_size": [
   1024,
-  431
+  362
  ],
  "layout": {
   "mirror": false,
@@ -42,55 +42,71 @@
    "n1": 1,
    "n2": 0,
    "name": "V1",
-   "value": 5.0
+   "value": 12.0
   },
   {
    "closed": null,
    "kind": "R",
    "n1": 1,
-   "n2": 3,
+   "n2": 2,
    "name": "R1",
-   "value": 39000.0
+   "value": 820.0
   },
   {
    "closed": null,
    "kind": "R",
-   "n1": 1,
-   "n2": 4,
+   "n1": 2,
+   "n2": 3,
    "name": "R2",
-   "value": 47000.0
+   "value": 680.0
   },
   {
-   "closed": null,
-   "kind": "R",
-   "n1": 3,
-   "n2": 2,
-   "name": "R3",
-   "value": 47000.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
-   "n1": 4,
-   "n2": 2,
-   "name": "R4",
-   "value": 33000.0
-  },
-  {
-   "closed": null,
-   "kind": "R",
+   "closed": true,
+   "kind": "SW",
    "n1": 3,
    "n2": 4,
-   "name": "R5",
-   "value": 3900.0
+   "name": "S1",
+   "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 4,
+   "n2": 5,
+   "name": "D1",
+   "value": 2.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 5,
+   "n2": 0,
+   "name": "R3",
+   "value": 470.0
   },
   {
    "closed": false,
    "kind": "SW",
-   "n1": 2,
-   "n2": 0,
-   "name": "S1",
+   "n1": 3,
+   "n2": 6,
+   "name": "S2",
    "value": 0.0
+  },
+  {
+   "closed": null,
+   "kind": "R",
+   "n1": 6,
+   "n2": 7,
+   "name": "R4",
+   "value": 820.0
+  },
+  {
+   "closed": null,
+   "kind": "LED",
+   "n1": 7,
+   "n2": 0,
+   "name": "D2",
+   "value": 2.0
   }
  ],
  "perception_partner": "c0058-L0-P2",
@@ -98,104 +114,136 @@
  "question_key": {
   "skill": "D4"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "D4",
  "skill_name": "source_short",
  "solver_evidence": {
   "A_vs_B": "agree",
-  "diode_on": {},
-  "diode_state_method_A": "iterative",
-  "resistor_power_W": {
-   "R1": 2.852953921e-13,
-   "R2": 2.475763337e-13,
-   "R3": 2.057470311e-13,
-   "R4": 2.789722586e-13,
-   "R5": 1.462652173e-15
+  "diode_on": {
+   "D1": true,
+   "D2": true
   },
-  "supply_current_A": 4.999796181e-09,
-  "supply_current_B": 4.999796181e-09,
-  "supply_current_B_exact": "37637/7527706858000"
+  "diode_state_method_A": "iterative",
+  "led_current_mA": {
+   "D1": 5.076140315,
+   "D2": 2.385783992e-06
+  },
+  "resistor_power_W": {
+   "R1": 0.02112912427,
+   "R2": 0.01752171281,
+   "R3": 0.01211058424,
+   "R4": 4.66741151e-15
+  },
+  "supply_current_A": 0.005076142701,
+  "supply_current_B": 0.005076142701,
+  "supply_current_B_exact": "100000129/19700023204"
  },
  "spec": {
   "battery": {
    "name": "V1",
-   "volts": 5.0
+   "volts": 12.0
   },
   "bypass": null,
   "circuit_id": "c0058",
   "components": {
+   "D1": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
+   "D2": {
+    "kind": "LED",
+    "rev": false,
+    "vf": 2.0
+   },
    "R1": {
     "kind": "R",
-    "label": "39k",
+    "label": "820R",
     "label_style": "rkm",
-    "value": 39000
+    "value": 820
    },
    "R2": {
     "kind": "R",
-    "label": "47kΩ",
-    "label_style": "kohm",
-    "value": 47000
+    "label": "680 Ω",
+    "label_style": "plain",
+    "value": 680
    },
    "R3": {
     "kind": "R",
-    "label": "47k",
-    "label_style": "rkm",
-    "value": 47000
+    "label": "470Ω",
+    "label_style": "kohm",
+    "value": 470
    },
    "R4": {
     "kind": "R",
-    "label": "33kΩ",
-    "label_style": "kohm",
-    "value": 33000
-   },
-   "R5": {
-    "kind": "R",
-    "label": "3900 Ω",
+    "label": "820 Ω",
     "label_style": "plain",
-    "value": 3900
+    "value": 820
    },
    "S1": {
+    "closed": true,
+    "kind": "SW"
+   },
+   "S2": {
     "closed": false,
     "kind": "SW"
    }
   },
-  "family": "bridge",
+  "family": "switch_led",
   "has_distractor": false,
   "low_ohm": false,
-  "n_components": 6,
-  "profile": "resistive",
+  "n_components": 8,
+  "profile": "led",
   "tier": "L3",
   "tree": {
    "c": [
     {
-     "c": [
-      {
-       "n": "R1",
-       "t": "L"
-      },
-      {
-       "n": "R2",
-       "t": "L"
-      },
-      {
-       "n": "R3",
-       "t": "L"
-      },
-      {
-       "n": "R4",
-       "t": "L"
-      },
-      {
-       "n": "R5",
-       "t": "L"
-      }
-     ],
-     "t": "B"
+     "n": "R1",
+     "t": "L"
     },
     {
-     "n": "S1",
+     "n": "R2",
      "t": "L"
+    },
+    {
+     "c": [
+      {
+       "c": [
+        {
+         "n": "S1",
+         "t": "L"
+        },
+        {
+         "n": "D1",
+         "t": "L"
+        },
+        {
+         "n": "R3",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      },
+      {
+       "c": [
+        {
+         "n": "S2",
+         "t": "L"
+        },
+        {
+         "n": "R4",
+         "t": "L"
+        },
+        {
+         "n": "D2",
+         "t": "L"
+        }
+       ],
+       "t": "S"
+      }
+     ],
+     "t": "P"
     }
    ],
    "t": "S"
@@ -203,10 +251,10 @@
  },
  "style": {
   "elem_len": 3.0,
-  "font": "DejaVu Sans Mono",
-  "fontsize": 13,
-  "kicad": false,
-  "lw": 2.0,
+  "font": "DejaVu Sans",
+  "fontsize": 11,
+  "kicad": true,
+  "lw": 1.0,
   "net_split": false,
   "netlabels": false,
   "scan": false,
@@ -215,7 +263,7 @@
  "task_id": "c0058-L0-D4",
  "tier": "L3",
  "tolerance": null,
- "twin_group": "c0058-D4",
+ "twin_group": null,
  "unit": null,
  "valid_labels": null,
  "variant": "L0"

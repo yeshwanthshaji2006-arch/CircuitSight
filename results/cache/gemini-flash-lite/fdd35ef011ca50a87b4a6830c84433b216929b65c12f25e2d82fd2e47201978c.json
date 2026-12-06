@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than 0.25 W, we calculate the power $P = \\frac{V^2}{R}$ for each resistor connected across the 9V supply ($V = 9\\text{ V}$).\n\n- **SW1** is open, so no current flows through **R3** ($P_{\\text{R3}} = 0\\text{ W}$).\n- **R2 ($100\\,\\Omega$)**: $P_{\\text{R2}} = \\frac{9^2}{100} = \\frac{81}{100} = 0.81\\text{ W}$. Since $0.81\\text{ W} > 0.25\\text{ W}$, R2 exceeds the rating.\n- **R1 ($120\\,\\Omega$)**: $P_{\\text{R1}} = \\frac{9^2}{120} = \\frac{81}{120} = 0.675\\text{ W}$. Since $0.675\\text{ W} > 0.25\\text{ W}$, R1 exceeds the rating.\n\nR1, R2\n\nR1, R2",
+ "error": null,
+ "latency_s": 4.04,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0097-L2-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

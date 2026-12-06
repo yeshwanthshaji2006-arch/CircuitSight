@@ -1,0 +1,10 @@
+{
+ "raw": "Looking at the schematic, the resistor labeled R2 is located below R1 in the first voltage divider branch connected between the 12 V supply and ground. The text next to R2 clearly indicates its value as \"1000 $\\Omega$\".\n\n1000",
+ "error": null,
+ "latency_s": 1.99,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0076-L0-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

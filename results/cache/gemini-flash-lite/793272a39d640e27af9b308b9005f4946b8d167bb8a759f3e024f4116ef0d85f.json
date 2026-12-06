@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than $0.25\\text{ W}$, we calculate the power $P = \\frac{V^2}{R}$ for each resistor connected across the $9\\text{ V}$ battery (BT1):\n\n- **SW1 is open**, so R3 is disconnected and dissipates $0\\text{ W}$.\n- **R1 ($120\\,\\Omega$)**: $P_1 = \\frac{9^2}{120} = \\frac{81}{120} = 0.675\\text{ W}$ ($> 0.25\\text{ W}$)\n- **R2 ($100\\,\\Omega$)**: $P_2 = \\frac{9^2}{100} = \\frac{81}{100} = 0.81\\text{ W}$ ($> 0.25\\text{ W}$)\n\nR1 and R2 both exceed the $0.25\\text{ W}$ power rating.\n\nR1, R2",
+ "error": null,
+ "latency_s": 3.09,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0097-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

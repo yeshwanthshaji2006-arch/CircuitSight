@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R1 and R2 are wired, we examine their nodes. Both left terminals of R1 and R2 are connected directly to the same common vertical wire (connected to the positive side of the voltage source BT1). Similarly, both right terminals of R1 and R2 are connected together to the same common vertical wire on the right side. Since both ends of R1 are directly connected to the corresponding ends of R2, they share the same two nodes.\n\nparallel",
+ "error": null,
+ "latency_s": 2.31,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0113-L0-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

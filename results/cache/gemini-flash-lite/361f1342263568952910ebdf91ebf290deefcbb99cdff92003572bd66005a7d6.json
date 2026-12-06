@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than $0.25\\text{ W}$, we calculate the power $P = \\frac{V^2}{R}$ for each resistor connected across the $12\\text{ V}$ source:\n\n- **R1 ($68\\ \\Omega$):** $P_1 = \\frac{12^2}{68} = \\frac{144}{68} \\approx 2.12\\text{ W} > 0.25\\text{ W}$\n- **R2 ($470\\ \\Omega$):** $P_2 = \\frac{12^2}{470} = \\frac{144}{470} \\approx 0.306\\text{ W} > 0.25\\text{ W}$\n- **R3 ($56\\ \\Omega$):** $P_3 = \\frac{12^2}{56} = \\frac{144}{56} \\approx 2.57\\text{ W} > 0.25\\text{ W}$\n\nAll three resistors exceed the $0.25\\text{ W}$ rating.\n\nR1, R2, R3",
+ "error": null,
+ "latency_s": 2.9,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0112-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

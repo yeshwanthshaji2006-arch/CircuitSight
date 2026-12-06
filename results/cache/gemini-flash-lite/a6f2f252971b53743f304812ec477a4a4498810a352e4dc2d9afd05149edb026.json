@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than $0.25\\text{ W}$, we calculate the power dissipation for each resistor using the formula $P = \\frac{V^2}{R}$ or $P = I^2R$.\n\n- **Branch 1 (R1 and R2 in series across V1):**\n  Total resistance $R_{12} = R_1 + R_2 = 120\\,\\Omega + 1000\\,\\Omega = 1120\\,\\Omega$.\n  Current $I_1 = \\frac{9\\text{ V}}{1120\\,\\Omega} \\approx 0.008036\\text{ A}$.\n  - $P_{R1} = I_1^2 \\times R_1 = (0.008036)^2 \\times 120 \\approx 0.0077\\text{ W}$ (< $0.25\\text{ W}$)\n  - $P_{R2} = I_1^2 \\times R_2 = (0.008036)^2 \\times 1000 \\approx 0.0646\\text{ W}$ (< $0.25\\text{ W}$)\n\n- **Branch 2 (R3 and R4 in series across V1):**\n  Total resistance $R_{34} = R_3 + R_4 = 33\\,\\Omega + 1000\\,\\Omega = 1033\\,\\Omega$.\n  Current $I_2 = \\frac{9\\text{ V}}{1033\\,\\Omega} \\approx 0.008712\\text{ A}$.\n  - $P_{R3} = I_2^2 \\times R_3 = (0.008712)^2 \\times 33 \\approx 0.0025\\text{ W}$ (< $0.25\\text{ W}$)\n  - $P_{R4} = I_2^2 \\times R_4 = (0.008712)^2 \\times 1000 \\approx 0.0759\\text{ W}$ (< $0.25\\text{ W}$)\n\nAll resistors dissipate well below the $0.25\\text{ W}$ rating.\n\nNONE",
+ "error": null,
+ "latency_s": 2.24,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0065-L0-D3",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

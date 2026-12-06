@@ -23,7 +23,11 @@ REPLIES = {
     "generativelanguage.googleapis.com": {"candidates": [{"content": {"parts": [{"text": "42"}]}}]},
     "openrouter.ai": {"choices": [{"message": {"content": "42"}}]},
     "api.groq.com": {"choices": [{"message": {"content": "42"}}]},
+    "api.mistral.ai": {"choices": [{"message": {"content": "42"}}]},
+    "models.github.ai": {"choices": [{"message": {"content": "42"}}]},
+    "integrate.api.nvidia.com": {"choices": [{"message": {"content": "42"}}]},
 }
+ALL = ["openai", "anthropic", "gemini", "openrouter", "groq", "mistral", "github", "nvidia"]
 
 
 @pytest.fixture
@@ -39,7 +43,7 @@ def fake_post(monkeypatch):
     return calls
 
 
-@pytest.mark.parametrize("prov", ["openai", "anthropic", "gemini", "openrouter", "groq"])
+@pytest.mark.parametrize("prov", ALL)
 def test_provider_sends_image_and_parses(fake_post, prov):
     out = providers.call(prov, "some-model", "KEY", "How many resistors?", b"\x89PNG fake")
     assert out["raw"] == "42" and out["error"] is None
@@ -48,7 +52,7 @@ def test_provider_sends_image_and_parses(fake_post, prov):
     assert "How many resistors?" in body
 
 
-@pytest.mark.parametrize("prov", ["openai", "anthropic", "gemini", "openrouter", "groq"])
+@pytest.mark.parametrize("prov", ALL)
 def test_text_only_sends_no_image(fake_post, prov):
     providers.call(prov, "m", "KEY", "Q?", None)
     body = json.dumps(fake_post[-1]["body"])
@@ -209,3 +213,22 @@ def test_rate_limiter_waits_when_token_window_is_nearly_used():
     lim.observe({"x-ratelimit-remaining-tokens": "900", "x-ratelimit-reset-tokens": "20s"})
     lim.acquire()
     assert fc.t >= 21
+
+
+def test_mistral_image_is_a_plain_data_url_and_github_uses_url_object(fake_post):
+    providers.call("mistral", "m", "KEY", "Q?", b"png")
+    img = fake_post[-1]["body"]["messages"][1]["content"][1]["image_url"]
+    assert isinstance(img, str) and img.startswith("data:image/png;base64,")
+    providers.call("github", "openai/gpt-4.1", "KEY", "Q?", b"png")
+    img = fake_post[-1]["body"]["messages"][1]["content"][1]["image_url"]
+    assert img["url"].startswith("data:image/png;base64,")
+    assert fake_post[-1]["body"]["temperature"] == 0
+
+
+def test_missing_key_skips_model_and_logs(tmp_path, monkeypatch):
+    factory.generate(4, 3, str(tmp_path / "tasks"), report_dir=str(tmp_path / "rep"), verbose=False)
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    monkeypatch.chdir(tmp_path)  # no .env here
+    log = evaluate.run(str(tmp_path / "tasks"), str(tmp_path / "res"), models="mistral-small", log=lambda *a: None)
+    assert log["models"][0]["status"] == "no key (MISTRAL_API_KEY)"
+    assert not (tmp_path / "res" / "raw" / "mistral-small.jsonl").exists()

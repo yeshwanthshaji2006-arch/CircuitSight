@@ -1,20 +1,30 @@
 [
  {
   "name": "groq-llama-4-scout",
+  "provider": "groq",
   "id": "meta-llama/llama-4-scout-17b-16e-instruct",
   "status": "not_listed",
   "detail": "not in /models",
   "rate_limit_headers": {}
  },
  {
-  "name": "groq-qwen3.6-27b",
-  "id": "qwen/qwen3.6-27b",
-  "status": "not_listed",
-  "detail": "not in /models",
-  "rate_limit_headers": {}
+  "name": "groq-qwen3.8-27b",
+  "provider": "groq",
+  "id": "qwen/qwen3.8-27b",
+  "status": "ok_vision",
+  "detail": "The image displays a solid, uniform color. This color is cle",
+  "rate_limit_headers": {
+   "x-ratelimit-limit-requests": "1000",
+   "x-ratelimit-remaining-requests": "999",
+   "x-ratelimit-reset-requests": "1m26.4s",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-tokens": "5691",
+   "x-ratelimit-reset-tokens": "17.317s"
+  }
  },
  {
   "name": "groq-llama-4-maverick",
+  "provider": "groq",
   "id": "meta-llama/llama-4-maverick-17b-128e-instruct",
   "status": "not_listed",
   "detail": "not in /models",
@@ -22,9 +32,98 @@
  },
  {
   "name": "gemini-flash",
+  "provider": "gemini",
   "id": "gemini-3.8-flash",
   "status": "ok_vision",
   "detail": "Red",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "mistral-small",
+  "provider": "mistral",
+  "id": "mistral-small-latest",
+  "status": "error",
+  "detail": "HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_st",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "mistral-small",
+  "provider": "mistral",
+  "id": "mistral-medium-latest",
+  "status": "error",
+  "detail": "HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_st",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "mistral-small",
+  "provider": "mistral",
+  "id": "pixtral-12b-latest",
+  "status": "error",
+  "detail": "HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_st",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "mistral-small",
+  "provider": "mistral",
+  "id": "pixtral-large-latest",
+  "status": "error",
+  "detail": "HTTP 400: {\"object\":\"error\",\"message\":\"Invalid model: pixtral-large-latest\",\"type\":\"invalid_model\",\"param\":null,\"code\":\"1500\",\"raw_status_code\":400}",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "github-gpt-4.1",
+  "provider": "github",
+  "id": "openai/gpt-4.1",
+  "status": "error",
+  "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "github-gpt-4o",
+  "provider": "github",
+  "id": "openai/gpt-4o",
+  "status": "error",
+  "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "github-gpt-4.1-mini",
+  "provider": "github",
+  "id": "openai/gpt-4.1-mini",
+  "status": "error",
+  "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "nvidia-vision",
+  "provider": "nvidia",
+  "id": "meta/llama-4-maverick-17b-128e-instruct",
+  "status": "skipped_no_key",
+  "detail": "NVIDIA_API_KEY not set",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "gpt-6.2-astra",
+  "provider": "openai",
+  "id": "gpt-6.2-astra",
+  "status": "skipped",
+  "detail": "OPENAI_API_KEY not set",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "claude-opus-5-5",
+  "provider": "anthropic",
+  "id": "claude-opus-5-5",
+  "status": "skipped",
+  "detail": "ANTHROPIC_API_KEY not set",
+  "rate_limit_headers": {}
+ },
+ {
+  "name": "qwen3-vl-235b",
+  "provider": "openrouter",
+  "id": "qwen/qwen3-vl-235b-a22b-instruct",
+  "status": "skipped",
+  "detail": "OPENROUTER_API_KEY not set",
   "rate_limit_headers": {}
  }
 ]

@@ -92,7 +92,7 @@
   "kind": "R",
   "skill": "P1"
  },
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "seed": 42,
  "skill": "P1",
  "skill_name": "component_count",
