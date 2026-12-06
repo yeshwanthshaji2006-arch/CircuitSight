@@ -1,0 +1,184 @@
+1
+00:00:00,700 --> 00:00:01,838
+This is CircuitSight,
+
+2
+00:00:01,858 --> 00:00:05,850
+a factory of circuit-schematic tests with physics-proven answers.
+
+3
+00:00:07,166 --> 00:00:11,895
+AI assistants already grade electronics homework and review circuit designs.
+
+4
+00:00:12,650 --> 00:00:15,471
+But a schematic is one of the hardest images to read.
+
+5
+00:00:16,238 --> 00:00:21,635
+If a model misses a reversed LED, a missing resistor, or a short across the battery,
+
+6
+00:00:21,655 --> 00:00:23,099
+real parts burn.
+
+7
+00:00:23,858 --> 00:00:26,307
+So before you build a circuit an AI reviewed,
+
+8
+00:00:26,327 --> 00:00:29,363
+you need to know whether it can actually read the schematic.
+
+9
+00:00:30,134 --> 00:00:33,797
+CircuitSight measures exactly that, with answers you can check.
+
+10
+00:00:35,112 --> 00:00:38,775
+From a single seed, CircuitSight generates random circuits,
+
+11
+00:00:39,804 --> 00:00:45,545
+from a two-resistor loop to thirty-part boards with transistors, an op-amp,
+
+12
+00:00:45,565 --> 00:00:48,099
+a 7805 regulator and an ESP32.
+
+13
+00:00:48,864 --> 00:00:54,309
+It draws each one in four styles: clean, KiCad, hand-drawn and scanned,
+
+14
+00:00:54,329 --> 00:00:56,685
+with net labels and crossing wires.
+
+15
+00:00:57,444 --> 00:01:00,331
+Same seed, same bytes, every time.
+
+16
+00:01:01,104 --> 00:01:08,307
+This is the real run: 160 circuits, 636 tasks, 278 unique images.
+
+17
+00:01:09,610 --> 00:01:14,063
+Every answer is computed from the circuit's netlist by three independent solvers:
+
+18
+00:01:15,046 --> 00:01:19,972
+a nodal analysis solver, an exact symbolic solver, and ngspice.
+
+19
+00:01:20,746 --> 00:01:23,133
+If they disagree, the task is dropped.
+
+20
+00:01:23,902 --> 00:01:27,887
+Here, ngspice agrees on 227 of 227 netlists,
+
+21
+00:01:27,907 --> 00:01:32,894
+and every stored answer is re-derived two independent ways.
+
+22
+00:01:33,658 --> 00:01:36,988
+We also broke everything on purpose, with wrong answers,
+
+23
+00:01:37,008 --> 00:01:39,308
+edited images and buggy solvers,
+
+24
+00:01:40,342 --> 00:01:42,637
+and the pipeline caught 100% of them.
+
+25
+00:01:43,402 --> 00:01:46,302
+636 tasks, all verified.
+
+26
+00:01:47,612 --> 00:01:49,709
+There are fifteen kinds of questions:
+
+27
+00:01:50,888 --> 00:01:54,235
+reading the drawing, computing from it, and design review:
+
+28
+00:01:55,316 --> 00:01:57,992
+is there a short, is an LED over-current,
+
+29
+00:01:59,096 --> 00:02:02,614
+does this ESP32 pin exceed 3.3 volts?
+
+30
+00:02:03,380 --> 00:02:08,221
+Every task records its skill, tier, drawing style and the exact prompt,
+
+31
+00:02:08,259 --> 00:02:11,267
+so you can sort by difficulty and open any board.
+
+32
+00:02:12,582 --> 00:02:18,877
+Reversed LEDs are spotted only 18.8% of the time, worse than a blind guess.
+
+33
+00:02:19,650 --> 00:02:23,380
+Here, the LED points away from the battery's positive side,
+
+34
+00:02:23,400 --> 00:02:25,958
+and the model still called it forward-biased.
+
+35
+00:02:26,718 --> 00:02:31,947
+Accuracy falls from 91% on small circuits to 60% on full boards.
+
+36
+00:02:32,706 --> 00:02:36,698
+Here, two wires cross without a dot, so they are not connected.
+
+37
+00:02:37,470 --> 00:02:40,620
+The model followed the wire straight through and answered yes.
+
+38
+00:02:41,394 --> 00:02:45,347
+In design review, it misses 12.9% of real faults.
+
+39
+00:02:46,110 --> 00:02:50,273
+When switches looked like the problem, we redrew every switch and asked again.
+
+40
+00:02:51,042 --> 00:02:54,892
+Nothing changed. The errors are the model's, not the drawing's.
+
+41
+00:02:56,212 --> 00:03:00,862
+Everything runs in Docker with one command, offline, with no API keys,
+
+42
+00:03:01,888 --> 00:03:06,249
+and rebuilds the benchmark, the validation and this web app exactly.
+
+43
+00:03:07,012 --> 00:03:12,201
+The same container passes every validation check and all 183 tests.
+
+44
+00:03:12,976 --> 00:03:16,310
+Total cost: zero rupees, on free tiers.
+
+45
+00:03:17,618 --> 00:03:22,097
+CircuitSight: before you trust an AI with your circuit, check if it can read it.
+
+46
+00:03:22,862 --> 00:03:23,565
+Thank you.
+

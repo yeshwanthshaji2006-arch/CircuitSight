@@ -1,0 +1,273 @@
+{
+ "zoom_targets": [
+  {
+   "shot": "home",
+   "sel": "h1",
+   "frac": null,
+   "rect_ref": [
+    398,
+    90.0,
+    1124,
+    39.1
+   ],
+   "mode": "doc",
+   "scale": 1.7,
+   "at": 7.67
+  },
+  {
+   "shot": "home",
+   "sel": ".tiles .tile >> nth=0",
+   "frac": null,
+   "rect_ref": [
+    398,
+    950.2,
+    270.5,
+    306.7
+   ],
+   "mode": "doc",
+   "scale": 1.8,
+   "at": 16.47
+  },
+  {
+   "shot": "gen",
+   "sel": "table tbody tr >> nth=-1",
+   "frac": null,
+   "rect_ref": [
+    399,
+    1251.3,
+    1122,
+    89.9
+   ],
+   "mode": "doc",
+   "scale": 1.6,
+   "at": 41.11
+  },
+  {
+   "shot": "gen",
+   "sel": "table tbody tr >> nth=1",
+   "frac": null,
+   "rect_ref": [
+    399,
+    712.0,
+    1122,
+    179.7
+   ],
+   "mode": "doc",
+   "scale": 1.6,
+   "at": 49.28
+  },
+  {
+   "shot": "task50",
+   "sel": ".card:has-text('Verified answer')",
+   "frac": null,
+   "rect_ref": [
+    1052.2,
+    370.8,
+    469.8,
+    132.5
+   ],
+   "mode": "doc",
+   "scale": 1.9,
+   "at": 70.21
+  },
+  {
+   "shot": "task50",
+   "sel": ".card:has-text('Verified answer')",
+   "frac": null,
+   "rect_ref": [
+    1052.2,
+    370.8,
+    469.8,
+    132.5
+   ],
+   "mode": "doc",
+   "scale": 1.6,
+   "at": 80.38
+  },
+  {
+   "shot": "explore",
+   "sel": ".lb-scroll img",
+   "frac": [
+    0.955,
+    0.52,
+    0.09,
+    0.2
+   ],
+   "rect_ref": [
+    1730.8,
+    498.2,
+    169.2,
+    101.8
+   ],
+   "mode": "fixed",
+   "scale": 2.1,
+   "at": 119.41
+  },
+  {
+   "shot": "explore",
+   "sel": ".card:has-text('Question')",
+   "frac": null,
+   "rect_ref": [
+    1052.2,
+    218.6,
+    469.8,
+    405.9
+   ],
+   "mode": "doc",
+   "scale": 1.6,
+   "at": 125.31
+  },
+  {
+   "shot": "led",
+   "sel": ".lb-scroll img",
+   "frac": [
+    0.37,
+    0.33,
+    0.2,
+    0.36
+   ],
+   "rect_ref": [
+    724.5,
+    431.8,
+    204.8,
+    110.2
+   ],
+   "mode": "fixed",
+   "scale": 2.0,
+   "at": 136.58
+  },
+  {
+   "shot": "cross",
+   "sel": ".lb-scroll img",
+   "frac": [
+    0.257,
+    0.2,
+    0.12,
+    0.3
+   ],
+   "rect_ref": [
+    390.4,
+    326.0,
+    225.6,
+    141.9
+   ],
+   "mode": "fixed",
+   "scale": 2.2,
+   "at": 153.41
+  },
+  {
+   "shot": "cross",
+   "sel": ".card:has-text('Model answers')",
+   "frac": null,
+   "rect_ref": [
+    1052.2,
+    517.3,
+    469.8,
+    242.9
+   ],
+   "mode": "doc",
+   "scale": 1.6,
+   "at": 157.57
+  },
+  {
+   "shot": "miss",
+   "sel": ".hcard >> nth=1",
+   "frac": null,
+   "rect_ref": [
+    968,
+    141.1,
+    554,
+    182.6
+   ],
+   "mode": "doc",
+   "scale": 1.7,
+   "at": 161.69
+  },
+  {
+   "shot": "genterm",
+   "needle": "solver_agreement_rate",
+   "fy": 0.743,
+   "scale": 1.7,
+   "at": 66.61
+  },
+  {
+   "shot": "valterm",
+   "needle": "ngspice",
+   "fy": 0.457,
+   "scale": 1.7,
+   "at": 90.56
+  },
+  {
+   "shot": "demoterm",
+   "needle": "site:",
+   "fy": 0.824,
+   "scale": 1.7,
+   "at": 183.91
+  },
+  {
+   "shot": "testterm",
+   "needle": "passed in",
+   "fy": 0.376,
+   "scale": 1.8,
+   "at": 189.88
+  }
+ ],
+ "notes": [],
+ "total_s": 205.6,
+ "loudnorm_pass1": {
+  "input_i": "-20.45",
+  "input_tp": "-2.97",
+  "input_lra": "3.20",
+  "input_thresh": "-31.51",
+  "output_i": "-14.80",
+  "output_tp": "-1.50",
+  "output_lra": "3.20",
+  "output_thresh": "-25.81",
+  "normalization_type": "dynamic",
+  "target_offset": "0.80"
+ },
+ "pad_level_db_relative_to_voice_rms": -21.4,
+ "cues": 46,
+ "scenes": [
+  {
+   "scene": "intro",
+   "start": 0.6,
+   "end": 7.07
+  },
+  {
+   "scene": "problem",
+   "start": 7.07,
+   "end": 35.01
+  },
+  {
+   "scene": "generate",
+   "start": 35.01,
+   "end": 69.51
+  },
+  {
+   "scene": "proof",
+   "start": 69.51,
+   "end": 107.51
+  },
+  {
+   "scene": "explore",
+   "start": 107.51,
+   "end": 132.48
+  },
+  {
+   "scene": "findings",
+   "start": 132.48,
+   "end": 176.11
+  },
+  {
+   "scene": "repro",
+   "start": 176.11,
+   "end": 197.52
+  },
+  {
+   "scene": "close",
+   "start": 197.52,
+   "end": 205.6
+  }
+ ]
+}
