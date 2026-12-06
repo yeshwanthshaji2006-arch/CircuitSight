@@ -54,8 +54,7 @@
 ## Push to a new public GitHub repo
 ```bash
 cd circuitsight
-git checkout master
-git merge --no-ff final-upgrade -m "Final upgrade"
+git checkout master   # all work is already merged into master
 # create an empty PUBLIC repo named circuitsight on github.com (no README), then:
 git remote add origin https://github.com/<your-user>/circuitsight.git
 git push -u origin master
