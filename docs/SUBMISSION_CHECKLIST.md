@@ -38,7 +38,7 @@
 
 ## Phase 7 - Docker
 - ✅ `validate` inside Docker (`--network none`): all checks pass, same digest as Windows, **ngspice 227/227 and 432/432** (`validation/docker_run.log`); pytest in Docker 172 passed.
-- DOCKER_DEMO_LINE
+- ✅ `make demo` inside Docker with `--network none` and no keys: regenerates the benchmark (same digest), validates (ngspice 227/227), runs every mutation test, rebuilds the report and the web app from cached answers with the same numbers (`validation/docker_demo.log`).
 - ⚠️ `make all` (live API calls) needs keys in `.env`; it is the same pipeline as `make demo` without `--offline`.
 
 ## Phase 8 - presentation

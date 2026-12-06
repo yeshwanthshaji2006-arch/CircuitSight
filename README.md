@@ -65,7 +65,7 @@ Keys go in `.env`, which is gitignored; [`.env.example`](.env.example) lists the
 | Solver A (numpy MNA) vs Solver B (sympy exact) on every accepted solvable circuit | 241/241 agree, drop rate 0 % |
 | Solver agreement study, 500 fresh random circuits incl. transistor / op-amp / 7805 blocks | 432/432 solvable agree; 37/37 shorted sources confirmed |
 | Solver C (ngspice 44.2, in Docker) vs Solver A | 227/227 benchmark netlists; 432/432 random circuits (135 with active parts) |
-| Same checks inside Docker (Linux) on the Windows-built tasks | all pass; regeneration digest identical on both platforms (`validation/docker_run.log`) |
+| Same checks inside Docker (Linux), no network, no keys | all pass; regeneration digest identical on both platforms; `make demo` reproduces every result (`validation/docker_run.log`, `validation/docker_demo.log`) |
 | Stored answers re-derived offline two independent ways | 636/636 |
 | Schema-valid tasks / image hashes | 636/636 / 636/636 |
 | Images re-rendered from the netlist, byte-identical; every label visible, net labels paired | 278/278; 278/278 |
