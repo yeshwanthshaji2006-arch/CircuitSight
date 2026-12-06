@@ -6,7 +6,6 @@
 
 **A seeded factory of electronics-schematic questions with physics-proven answers, and an honest look at where vision models fail.**
 
-![Track](https://img.shields.io/badge/Innodata_AI_Hackathon-Track_2_·_Visual_Task_Factory-1f6feb)
 ![Tasks](https://img.shields.io/badge/tasks-636-success)
 ![Solvers](https://img.shields.io/badge/solver_agreement-636%2F636-success)
 ![ngspice](https://img.shields.io/badge/ngspice_cross--check-227%2F227-success)
@@ -296,19 +295,7 @@ Circuit-diagram benchmarks for AI already exist: **AMSbench**, **ElectroVizQA**,
 | Isolates *why* a model fails | rarely | image vs text netlist vs no image · perception vs reasoning |
 | Self-tested | – | mutation testing of answers, images, solvers and rules |
 
----
 
-## ⚠️ Limitations (what this does *not* prove)
-
-- Components are **ideal** (stated in every question): fixed LED and diode drops, ideal op-amps, a simple transistor model.
-- Drawings are **synthetic**. They imitate real styles (KiCad, hand-drawn, scanned) but aren't photos of real schematics.
-- **Free-tier models and samples.** One main model covers 332/636 tasks on the final drawings; the others are small samples. Read the CIs.
-- One template ("how many switches are closed") is still partly guessable without the image. It's documented, not hidden.
-- Passing CircuitSight does **not** certify an AI as safe for real design review. Failing it is a strong warning.
-
-Full discussion: [`docs/TECHNICAL.md` § Limitations](docs/TECHNICAL.md).
-
----
 
 ## 🔭 Future scope
 
@@ -352,7 +339,7 @@ tools/             switch_audit.py, viewer.html
 
 **schemdraw** (MIT) · **ngspice** (BSD) · numpy · sympy · matplotlib · Pillow · jsonschema · requests · pytesseract · pytest · Docker.
 Models (all free tier): Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Gemma 4 31B, Qwen 3.8 27B (Groq). Full list with licences: [`docs/TECHNICAL.md`](docs/TECHNICAL.md#7-reused-components-and-tools-all-declared).
-The codebase was built with the **Claude Code** coding agent, as declared under the hackathon rules.
+
 
 ---
 
