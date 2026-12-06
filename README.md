@@ -80,15 +80,16 @@ Keys go in `.env`, which is gitignored; [`.env.example`](.env.example) lists the
 Details are in [`validation/`](validation/) and [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md), which records every manual fix.
 
 ## Model results
-Gemini 3.5 Flash-Lite (free tier) answered all 636 tasks, plus both controls; three other free models answered samples. Headlines (95 % CIs; details and example images in [`docs/FINDINGS.md`](docs/FINDINGS.md)):
+Main model: Gemini 3.5 Flash-Lite (free tier). After the switch legibility audit every drawing with a switch was redrawn and re-asked; only answers on the final drawings count. Its daily quota covered **332 of 636 tasks** (all 221 without a switch, a seeded random 111 of the 415 with one); the rest resume from the cache when the quota resets. Both controls are complete. Three other free models answered small samples. Headlines (95 % CIs; details and example images in [`docs/FINDINGS.md`](docs/FINDINGS.md)):
 
-- **Reading the drawing costs about 20 points.** On the same 150 tasks: 68.0 % from the image, 88.7 % from a text netlist of the same circuit (paired gap +20.7 pts [12.7, 28.7]). The partly-run Gemma 4 31B (+25.0 pts, n=36) and Qwen 3.8 27B (+42.9 pts, n=21) show the same gap.
-- **Closed switches are read as open.** This is the largest error class (60 of 174 wrong answers). Only 14.3 % of real battery shorts are reported (n = 7).
-- **Crossings without a dot are read as connections.** "Not connected" test points: 35.0 % [15.0, 60.0] (n = 20), against 82.0 % for connected ones.
-- **Boards break it.** 88.4 % on 2-3-part circuits, 49.5 % [38.7, 60.2] on 20-30-part boards.
-- **Not guessable.** Without the image: 32.0 %; with it: 76.0 % on the same 100 questions.
+- **Switch errors are the model's, not the drawing's.** On 111 switch tasks asked on both the old and the audited symbol: 67.6 % vs 66.7 %, paired change -0.9 pts [-7.2, 5.4]. "Ignored switch" is still the largest error tag.
+- **Reversed LEDs are almost never spotted:** 18.8 % [0.0, 37.5] (n = 16), below the 42.9 % of a blind guess.
+- **Boards break it.** 91.4 % on 2-3-part circuits, 60.0 % [43.3, 76.7] on 20-30-part boards.
+- **Crossings without a dot are read as connections.** "Not connected" test points: 50.0 % [20.0, 80.0] (n = 10), against 85.7 % for connected ones.
+- **Reasoning, not only reading.** Perception 89.3 %, reasoning 67.7 % (gap +21.7 pts [12.3, 31.1]); a text netlist instead of the image adds only +5.8 pts [-2.9, 14.5] (n = 69) on the tasks answered so far.
+- **Not guessable.** Without the image: 32.0 %; with it: 82.8 % (n = 58 of the same 100 questions).
 
-![Same tasks from the image vs from a text netlist](results/figures/text_vs_image.png)
+![Accuracy by difficulty tier](results/figures/accuracy_by_tier.png)
 
 All models run on free tiers (**cost: ₹0**); the plan and its limits are in [`models.json`](models.json) and [`docs/TECHNICAL.md`](docs/TECHNICAL.md#6-evaluation-design). Findings, each with a number, a CI, n and an example image: [`docs/FINDINGS.md`](docs/FINDINGS.md). Every table: [`docs/FINDINGS_NUMBERS.md`](docs/FINDINGS_NUMBERS.md). Every answer: `results/per_task.csv` and the web app.
 

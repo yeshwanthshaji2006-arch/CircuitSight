@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which LEDs carry more than 20 mA:\n1. **LED D2:** Switch SW2 is open (break), so no current flows through D2. Thus, $I_{D2} = 0\\text{ mA}$.\n2. **LED D1:** Switch SW1 is open, so no base current is supplied to NPN transistor Q1 via R1 ($I_B = 0$). Since Q1 is off, its collector current is zero. Thus, no current flows through D1 and resistor R2 ($I_{D1} = 0\\text{ mA}$).\n\nNeither LED carries any current, let alone more than 20 mA.\n\nNONE",
+ "error": null,
+ "latency_s": 3.2,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0004-L1-D2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

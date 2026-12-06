@@ -22,7 +22,7 @@
  },
  "family": "series_parallel",
  "image": "image.png",
- "image_sha256": "51a60dd25b3d6f9708590396fc450fa406c5026f8180a023d73fd701887185b8",
+ "image_sha256": "c26d7ea352736041e548a432a71670bdaeb33b3fee497146f159590b861a30c8",
  "image_size": [
   1024,
   501

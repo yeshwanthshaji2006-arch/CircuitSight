@@ -35,7 +35,7 @@
  },
  "family": "npn_led",
  "image": "image.png",
- "image_sha256": "b654ca8894c9f14cfd6e1b9b1cd6327032493624a07e7c119263a8164fd23786",
+ "image_sha256": "3f9dc217602059959c1be57f3c89edc8988715d180729207b96b9e19033a82b1",
  "image_size": [
   1024,
   631

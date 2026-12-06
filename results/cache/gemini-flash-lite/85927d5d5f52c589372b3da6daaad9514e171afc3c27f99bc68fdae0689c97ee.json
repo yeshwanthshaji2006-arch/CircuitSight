@@ -1,0 +1,10 @@
+{
+ "raw": "To determine if TP1 and TP2 are on the same net (connected by wires alone):\n- TP1 is located on a horizontal net connected to the ESP32 GPIO, resistor R6, switch S1, resistor R3, and a wire leading left.\n- Following the wire leading left from TP1, it goes to the node between resistor R1 and resistor R2, which is labeled as TP2.\n- Since there are no components (like resistors) between TP1 and TP2—only a continuous wire—they are directly connected on the same net.\n\nYES",
+ "error": null,
+ "latency_s": 2.15,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0101-L0-P4",
+ "mode": "image",
+ "prompt_version": "v3"
+}

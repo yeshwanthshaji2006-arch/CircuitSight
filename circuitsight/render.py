@@ -25,6 +25,33 @@ DPI = 80               # 0.5 in per unit  ->  40 px per drawing unit
 MIN_WIDTH = 1024
 PAD_PX = 24
 
+# Bumped whenever the switch symbol changes, so cached model answers for switch drawings are not reused
+# for a different picture (see evaluate.render_key). v2: ClearSwitch (switch legibility audit).
+SWITCH_SYMBOL_VERSION = 2
+
+from schemdraw.elements.switches import gap as _GAP, sw_dot_r as _SW_R  # noqa: E402
+from schemdraw.elements.twoterm import Element2Term  # noqa: E402
+from schemdraw.segments import Segment, SegmentCircle  # noqa: E402
+
+
+class ClearSwitch(Element2Term):
+    """SPST switch whose two states cannot be confused (tools/switch_audit.py checks every style):
+    closed = the blade lies flat on the wire axis, from the pivot contact onto the far contact;
+    open = the blade is lifted about 40 degrees and ends well clear of the far contact.
+
+    (schemdraw's Switch(nc=True) is the normally-closed *contact* symbol: a slightly tilted blade that
+    only grazes the top of the far contact, which reads as open at benchmark resolution.)"""
+
+    def __init__(self, closed: bool, **kwargs):
+        super().__init__(**kwargs)
+        r = _SW_R
+        if closed:
+            self.segments.append(Segment([(0, 0), _GAP, (r, 0), (1 - r, 0), _GAP, (1, 0)]))
+        else:
+            self.segments.append(Segment([(0, 0), _GAP, (r, 0), (0.72, 0.56), _GAP, (1, 0)]))
+        self.segments.append(SegmentCircle((r, 0), r, fill="bg", zorder=3))
+        self.segments.append(SegmentCircle((1 - r, 0), r, fill="bg", zorder=3))
+
 # extents (units) above / below the wire axis for each leaf kind: room for symbol + label
 EXT = {"R": (1.55, 0.45), "LED": (1.05, 1.0), "DIODE": (0.5, 1.0), "SW": (1.15, 0.35)}
 
@@ -302,7 +329,7 @@ def _draw_element(d, spec, p, style=None):
         if not vertical and side == "top":
             loc = "bottom"  # keep LED / diode names clear of the light arrows
     elif k == "SW":
-        e = elm.Switch(nc=bool(spec["components"][p["name"]]["closed"]))
+        e = ClearSwitch(closed=bool(spec["components"][p["name"]]["closed"]))
     elif k == "battery":
         e = elm.Battery()
         if flip:

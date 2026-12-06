@@ -23,7 +23,7 @@
  },
  "family": "gpio",
  "image": "image.png",
- "image_sha256": "7abe41a09d3bb601447d20653d0333c8288b538b817563e67f94584aa0e3e15a",
+ "image_sha256": "d45197a5af8027c7e00542206a73264b8d255f2ddb36efa90c8b1d27001652fc",
  "image_size": [
   1064,
   731

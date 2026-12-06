@@ -1,9 +1,9 @@
 {
- "time": "2026-12-06 16:30:25",
+ "time": "2026-12-06 18:58:02",
  "tasks": 636,
  "text_only": false,
  "mode": "image",
- "offline": true,
+ "offline": false,
  "selection": "full benchmark",
  "models": [
   {
@@ -26,61 +26,64 @@
   },
   {
    "model": "gemini-flash",
-   "rows": 20,
-   "accuracy": 0.9,
+   "rows": 5,
+   "accuracy": 1.0,
    "file": "results\\raw\\gemini-flash.jsonl",
    "stats": {
-    "api_call": 20
+    "cache_hit": 5,
+    "skipped_no_cache": 15
    },
-   "status": "complete",
+   "status": "partial",
    "stop_reason": null,
    "selection": "seeded stratified sample of 20 tasks",
    "planned": 20,
-   "time": "2026-12-06 13:32:33"
+   "time": "2026-12-06 18:57:44"
   },
   {
    "model": "gemini-flash-lite",
-   "rows": 636,
-   "accuracy": 0.7264,
+   "rows": 332,
+   "accuracy": 0.7982,
    "file": "results\\raw\\gemini-flash-lite.jsonl",
    "stats": {
-    "api_call": 636
+    "cache_hit": 332,
+    "skipped_no_cache": 304
    },
-   "status": "complete",
+   "status": "partial",
    "stop_reason": null,
    "selection": "full benchmark",
    "planned": 636,
-   "time": "2026-12-06 12:46:32"
+   "time": "2026-12-06 18:57:44"
   },
   {
    "model": "gemma-4-31b",
-   "rows": 67,
-   "accuracy": 0.6418,
+   "rows": 27,
+   "accuracy": 0.8519,
    "file": "results\\raw\\gemma-4-31b.jsonl",
    "stats": {
-    "cache_hit": 67,
-    "skipped_no_cache": 83
+    "cache_hit": 27,
+    "skipped_no_cache": 123
    },
    "status": "partial",
    "stop_reason": null,
    "selection": "seeded stratified sample of 150 tasks",
    "planned": 150,
-   "time": "2026-12-06 16:30:25"
+   "time": "2026-12-06 18:57:44"
   },
   {
    "model": "groq-qwen3.8-27b",
-   "rows": 23,
-   "accuracy": 0.5217,
+   "rows": 8,
+   "accuracy": 0.625,
    "file": "results\\raw\\groq-qwen3.8-27b.jsonl",
    "stats": {
-    "cache_hit": 23,
-    "skipped_no_cache": 127
+    "cache_hit": 7,
+    "api_call": 1,
+    "not_run_quota": 142
    },
-   "status": "partial",
-   "stop_reason": null,
+   "status": "quota_exhausted",
+   "stop_reason": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8gt6kyveebrhpg5pc2k68b9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199997, Requested 2307. Please try again in 16m35.328s. Need more tokens? Upgrade to Dev Tier today at ",
    "selection": "seeded stratified sample of 150 tasks",
    "planned": 150,
-   "time": "2026-12-06 16:30:25"
+   "time": "2026-12-06 18:58:02"
   }
  ]
 }

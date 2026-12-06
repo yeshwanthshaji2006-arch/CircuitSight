@@ -146,7 +146,7 @@ The model under evaluation never sees or influences the reference answers:
 
   | Model | Provider (free tier) | Tasks | Text-netlist control |
   |---|---|---|---|
-  | Gemini 3.5 Flash-Lite | Google AI Studio | full benchmark | 150 |
+  | Gemini 3.5 Flash-Lite | Google AI Studio | full benchmark (332 of 636 answered on the final drawings before the daily quota ran out) | 150 |
   | Qwen 3.8 27B (open weights) | Groq | 150-task stratified sample (200K tokens/day) | 150 |
   | Gemma 4 31B (open weights) | Google AI Studio | 150-task stratified sample (slow) | 150 |
   | Gemini 3.8 Flash | Google AI Studio | 20-task sample (20 requests/day) | - |
@@ -225,6 +225,6 @@ The same recipe (a seeded spec, an independent solver for the ground truth, a re
 - **Large boards are wide images** (L5 drawings are about 2,400-2,900 px wide). Models that downscale images see smaller text; this is part of what L5 measures, and the label-visibility gate guarantees every label is legible at full resolution.
 - **Human baseline** depends on volunteers answering the 40-task set; until answer files exist the report shows it as pending.
 - **One prompt** (v3) for every model; prompt sensitivity is not studied.
-- **One model ran the full benchmark.** Mistral (no free API budget without activating its Experiment plan) and GitHub Models (blocked on this network) could not be run, and Groq's 200K tokens/day stopped Qwen early. The findings therefore describe one free assistant in depth (Gemini 3.5 Flash-Lite, with the netlist and no-image controls) plus small samples of three others, not a model ranking.
-- **One switch symbol.** A closed switch is drawn as schemdraw's blade resting on the contact; an open one has the blade lifted well clear. The difference is clear at full resolution, and the model's most common error is reading the closed symbol as open. A flat-blade closed symbol would be a natural extra variation axis.
+- **One main model, partly re-run.** After the switch redraw, Gemini 3.5 Flash-Lite's daily quota covered 332 of 636 tasks (all without a switch, a seeded random 111 of 415 with one); switch tasks are under-represented in its overall score, so findings compare like with like. The other 304 resume from the cache after the quota resets. Mistral (no free API budget without activating its Experiment plan) and GitHub Models (blocked on this network) could not be run, and Groq's 200K tokens/day stopped Qwen early. The findings therefore describe one free assistant in depth (Gemini 3.5 Flash-Lite, with the netlist and no-image controls) plus small samples of three others, not a model ranking.
+- **One switch symbol.** A closed switch is drawn with its blade flat from contact to contact; an open one has the blade lifted about 40 degrees. The switch legibility audit (`tools/switch_audit.py`, Method page) checks both states in all four styles on the pixels and by eye; the first symbol (schemdraw's tilted normally-closed contact) was replaced after it failed the visual check. Other conventions (toggle, push-button, slide switch) are not covered.
 - **One guessable template.** "How many switches are closed" (P1, n = 10 base questions) can be answered "1" without the image half the time, because most circuits have one or two switches. It is flagged in the leak check and should be read against that 50 % blind guess.

@@ -14,7 +14,7 @@
  },
  "family": "regulator",
  "image": "image.png",
- "image_sha256": "d63afd3beb6fc94de7a72f40bd5da8bb0995c95f13bdc93309cbb835f0b818bf",
+ "image_sha256": "97fa2346a34dd801a92708d8ba1744927a8464f13acc1602762b4e6293945e2e",
  "image_size": [
   1024,
   631

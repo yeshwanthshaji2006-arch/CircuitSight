@@ -17,15 +17,11 @@
  "pair_bad": [],
  "determinism": {
   "identical": true,
-  "digest": "cc4ae120f376609251a2593ecf31e49af6d57a3e6b906087170f81a539983c97",
+  "digest": "61f45bfc3c43b4d3562b8a1c3f2c0095ec8146f4beb29ec54ad5da72f42038c0",
   "files": 1273,
   "differing_files": []
  },
- "ngspice": {
-  "netlists": 227,
-  "agree": 227,
-  "examples": []
- },
+ "ngspice": "ngspice not installed here (it is installed in the Docker image)",
  "solver_study": {
   "n": 500,
   "seed": 42,
@@ -35,13 +31,10 @@
   "shorted": 37,
   "shorted_confirmed": 37,
   "agreement_rate": 1.0,
-  "seconds": 26.7,
+  "seconds": 28.4,
   "module_circuits": 135,
   "module_rejected_by_guard": 31,
-  "ngspice": {
-   "checked": 432,
-   "agree": 432
-  },
+  "ngspice": "not installed",
   "by_family": {
    "board": {
     "n": 25,
@@ -89,6 +82,6 @@
    }
   }
  },
- "seconds": 663.7,
+ "seconds": 719.0,
  "all_passed": true
 }

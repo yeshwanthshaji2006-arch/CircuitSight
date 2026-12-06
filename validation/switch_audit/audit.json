@@ -1,0 +1,310 @@
+{
+ "pass": true,
+ "renderings": 28,
+ "failed": [],
+ "open_gap_px_min": 12.7,
+ "open_gap_px_max": 15.6,
+ "rule": "closed: blade and contact are one unbroken ink stroke; open: they are separate and at least 8 px apart (at the benchmark's own 80 dpi)",
+ "results": [
+  {
+   "style": "clean",
+   "lw": 1.5,
+   "orientation": "horizontal",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 14.9,
+   "pass": true
+  },
+  {
+   "style": "clean",
+   "lw": 1.5,
+   "orientation": "horizontal",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "clean",
+   "lw": 1.5,
+   "orientation": "vertical",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 14.4,
+   "pass": true
+  },
+  {
+   "style": "clean",
+   "lw": 1.5,
+   "orientation": "vertical",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "clean",
+   "lw": 2.5,
+   "orientation": "horizontal",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 13.5,
+   "pass": true
+  },
+  {
+   "style": "clean",
+   "lw": 2.5,
+   "orientation": "horizontal",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "clean",
+   "lw": 2.5,
+   "orientation": "vertical",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 14.1,
+   "pass": true
+  },
+  {
+   "style": "clean",
+   "lw": 2.5,
+   "orientation": "vertical",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "kicad",
+   "lw": 1.0,
+   "orientation": "horizontal",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 15.0,
+   "pass": true
+  },
+  {
+   "style": "kicad",
+   "lw": 1.0,
+   "orientation": "horizontal",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "kicad",
+   "lw": 1.0,
+   "orientation": "vertical",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 15.6,
+   "pass": true
+  },
+  {
+   "style": "kicad",
+   "lw": 1.0,
+   "orientation": "vertical",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "sketch",
+   "lw": 1.5,
+   "orientation": "horizontal",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 13.5,
+   "pass": true
+  },
+  {
+   "style": "sketch",
+   "lw": 1.5,
+   "orientation": "horizontal",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "sketch",
+   "lw": 1.5,
+   "orientation": "vertical",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 14.1,
+   "pass": true
+  },
+  {
+   "style": "sketch",
+   "lw": 1.5,
+   "orientation": "vertical",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "sketch",
+   "lw": 2.5,
+   "orientation": "horizontal",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 12.7,
+   "pass": true
+  },
+  {
+   "style": "sketch",
+   "lw": 2.5,
+   "orientation": "horizontal",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "sketch",
+   "lw": 2.5,
+   "orientation": "vertical",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 12.7,
+   "pass": true
+  },
+  {
+   "style": "sketch",
+   "lw": 2.5,
+   "orientation": "vertical",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "scan",
+   "lw": 1.5,
+   "orientation": "horizontal",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 14.9,
+   "pass": true
+  },
+  {
+   "style": "scan",
+   "lw": 1.5,
+   "orientation": "horizontal",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "scan",
+   "lw": 1.5,
+   "orientation": "vertical",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 14.1,
+   "pass": true
+  },
+  {
+   "style": "scan",
+   "lw": 1.5,
+   "orientation": "vertical",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "scan",
+   "lw": 2.5,
+   "orientation": "horizontal",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 13.5,
+   "pass": true
+  },
+  {
+   "style": "scan",
+   "lw": 2.5,
+   "orientation": "horizontal",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  },
+  {
+   "style": "scan",
+   "lw": 2.5,
+   "orientation": "vertical",
+   "state": "open",
+   "blade_touches_contact": false,
+   "gap_px": 13.6,
+   "pass": true
+  },
+  {
+   "style": "scan",
+   "lw": 2.5,
+   "orientation": "vertical",
+   "state": "closed",
+   "blade_touches_contact": true,
+   "gap_px": 0.0,
+   "pass": true
+  }
+ ],
+ "context_examples": [
+  {
+   "style": "clean",
+   "task_id": "c0001-L0-D4",
+   "switches_in_benchmark": {
+    "S1": "closed",
+    "S2": "closed"
+   }
+  },
+  {
+   "style": "kicad",
+   "task_id": "c0004-L0-D2",
+   "switches_in_benchmark": {
+    "S1": "open",
+    "S2": "open"
+   }
+  },
+  {
+   "style": "sketch",
+   "task_id": "c0009-L0-D4",
+   "switches_in_benchmark": {
+    "S1": "closed",
+    "S2": "open"
+   }
+  },
+  {
+   "style": "scan",
+   "task_id": "c0013-L0-D3",
+   "switches_in_benchmark": {
+    "S1": "closed"
+   }
+  }
+ ],
+ "before": {
+  "symbol": "schemdraw Switch(nc=True): tilted blade that only grazes the top of the far contact; passed the pixel test but read as open by eye, so it was replaced",
+  "results": [
+   {
+    "state": "open",
+    "blade_touches_contact": false,
+    "gap_px": 10.8
+   },
+   {
+    "state": "closed",
+    "blade_touches_contact": true,
+    "gap_px": 0.0
+   }
+  ]
+ }
+}

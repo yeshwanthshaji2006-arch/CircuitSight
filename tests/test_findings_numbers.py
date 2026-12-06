@@ -42,7 +42,7 @@ def allowed_strings(summary):
 
 def quoted(text):
     body = re.sub(r"<!--.*?-->", "", text, flags=re.S)
-    pcts = set(re.findall(r"(?<![\w.])(\d{1,3}(?:\.\d)?%)", body))
+    pcts = set(re.findall(r"(?<![\w.])(-?\d{1,3}(?:\.\d)?%)", body))  # keeps the sign of a negative CI bound
     gaps = set(re.findall(r"([+-]\d{1,3}\.\d pts)", body))
     ns = set(re.findall(r"\bn\s?=\s?(\d+)", body))
     return pcts, gaps, ns
@@ -66,7 +66,10 @@ def test_every_findings_number_is_in_summary():
 
 
 def test_checker_catches_a_made_up_number():
-    summary = {"m": {"accuracy": 0.4213, "n": 150, "gap": 0.123}}
+    summary = {"m": {"accuracy": 0.4213, "n": 150, "gap": 0.123, "lo": -0.155}}
     ok_p, ok_g, ok_i = allowed_strings(summary)
     p, g, n = quoted("Accuracy 42.1% (n=150), gap +12.3 pts; invented 57.3% and n=999.")
     assert p - ok_p == {"57.3%"} and not (g - ok_g) and n - ok_i == {"999"}
+    # a negative bound must match with its sign: -15.5% is in the summary, 15.5% (made up) is not
+    p, _, _ = quoted("CI [-15.5%, 42.1%] and a made-up 15.5%")
+    assert p - ok_p == {"15.5%"}
