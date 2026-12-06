@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than 0.25 W, we calculate the power $P = \\frac{V^2}{R}$ for each resistor connected across the 5 V source ($V = 5\\text{ V}$):\n\n- **R1 (220 $\\Omega$):** $P = \\frac{5^2}{220} \\approx 0.114\\text{ W}$ (< 0.25 W)\n- **R2 (180 $\\Omega$):** $P = \\frac{5^2}{180} \\approx 0.139\\text{ W}$ (< 0.25 W)\n- **R3 (56 $\\Omega$):** $P = \\frac{5^2}{56} \\approx 0.446\\text{ W}$ (> 0.25 W)\n- **R4 (470 $\\Omega$):** Switch SW1 is open, so no current flows through R4 ($P = 0\\text{ W}$).\n\nThus, only R3 exceeds the 0.25 W rating.\n\nR3",
+ "error": null,
+ "latency_s": 2.79,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0113-M1-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

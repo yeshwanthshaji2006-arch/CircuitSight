@@ -1,0 +1,10 @@
+{
+ "raw": "To find the resistance of R1, we look at the schematic label next to resistor R1. The label reads \"10 k$\\Omega$\", which converts to ohms by multiplying by 1000.\n\n10000\n\n10000",
+ "error": null,
+ "latency_s": 2.33,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0063-L1-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,10 @@
+{
+ "raw": "To determine if TP1 and TP2 are on the same electrical net, trace the continuous wire connecting them. TP1 is located on a horizontal wire near the top right, and TP2 is located on the same horizontal wire further to the left. Since there are no intervening components, switches, or breaks between TP1 and TP2, they are directly connected by wires alone.\n\nYES",
+ "error": null,
+ "latency_s": 2.68,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0142-L0-P4",
+ "mode": "image",
+ "prompt_version": "v3"
+}

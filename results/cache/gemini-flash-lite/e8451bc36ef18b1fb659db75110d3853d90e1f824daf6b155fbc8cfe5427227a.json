@@ -1,0 +1,10 @@
+{
+ "raw": "To find the voltage across resistor R3, we first calculate the total resistance ($R_{total}$) of the series circuit:\n$R_{total} = R_2 + R_1 + R_3 = 22000\\,\\Omega + 10000\\,\\Omega + 22000\\,\\Omega = 54000\\,\\Omega$.\n\nThe total voltage source is $V = 5\\,\\text{V}$. \n\nUsing the voltage divider rule, the voltage across R3 is:\n$V_{R3} = V \\times \\frac{R_3}{R_{total}} = 5 \\times \\frac{22000}{54000} = 5 \\times \\frac{22}{54} \\approx 2.037\\,\\text{V}$.\n\n2.037",
+ "error": null,
+ "latency_s": 1.71,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0048-L2-R2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

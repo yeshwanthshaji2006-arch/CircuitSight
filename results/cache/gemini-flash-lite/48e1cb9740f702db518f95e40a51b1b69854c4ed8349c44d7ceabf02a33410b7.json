@@ -1,0 +1,10 @@
+{
+ "raw": "To determine the number of resistors drawn in the schematic, we simply count the resistor components listed in the netlist (R1, R2, and R3). There are three resistors in total.\n\n3",
+ "error": null,
+ "latency_s": 1.51,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0056-L0-P1",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

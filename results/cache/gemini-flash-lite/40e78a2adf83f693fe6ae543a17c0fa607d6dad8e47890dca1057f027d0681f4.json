@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how R1 and R2 are wired, we examine their terminal connections. Both terminals of resistor R1 are directly connected to the same common nodes as the corresponding terminals of resistor R2 (the left terminals share a common node, and the right terminals share a common node). Since both components share the same two nodes across them, they are connected in parallel.\n\nparallel",
+ "error": null,
+ "latency_s": 2.2,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0097-L2-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

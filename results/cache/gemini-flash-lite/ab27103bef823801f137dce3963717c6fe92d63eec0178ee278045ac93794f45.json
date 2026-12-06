@@ -1,0 +1,10 @@
+{
+ "raw": "To determine the power dissipated in each resistor, we analyze the circuit state with switches as drawn (S1 is closed, S2 is open):\n- **S1 is closed**, connecting R1 ($1.8\\text{ k}\\Omega$) to the 12 V rail, biasing Q1's base.\n- **S2 is open**, so R4 and D3 carry 0 current ($P_{R4} = 0\\text{ W}$).\n- **R3 branch**: D2 and R3 ($150\\text{ }\\Omega$) are directly connected across 12 V. LED D2 drops 2.0 V, so voltage across R3 is $12\\text{ V} - 2\\text{ V} = 10\\text{ V}$. Current $I_{R3} = 10\\text{ V} / 150\\text{ }\\Omega \\approx 66.7\\text{ mA}$. Power $P_{R3} = (10\\text{ V})^2 / 150\\text{ }\\Omega \\approx 0.667\\text{ W}$, which exceeds 0.25 W.\n- **R2 branch**: Q1 is in saturation (base current via R1 is $\\approx (12 - 0.7)/1.8\\text{ k}\\Omega \\approx 6.3\\text{ mA}$, driving collector current well above required). LED D1 drops 2.0 V, collector-emitter saturation drops $\\approx 0.2\\text{ V}$. Voltage across R2 is $12 - 2.0 - 0.2 = 9.8\\text{ V}$. Current $I_{R2} = 9.8\\text{ V} / 330\\text{ }\\Omega \\approx 29.7\\text{ mA}$. Power $P_{R2} = (9.8)^2 / 330 \\approx 0.291\\text{ W}$, which exceeds 0.25 W.\n- **R1**: $P_{R1} \\approx (11.3\\text{ V})^2 / 1.8\\text{ k}\\Omega \\approx 0.071\\text{ W}$ (< 0.25 W).\n\nR2, R3\n\nR2, R3",
+ "error": null,
+ "latency_s": 3.52,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0093-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

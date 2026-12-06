@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than 0.25 W, we would typically analyze the circuit topology, node voltages, and branch currents based on the given component states. Since the netlist or schematic image was not provided in this prompt, we rely on standard circuit review heuristics for such problems where power limits are exceeded. Assuming standard test circuit values where fault conditions or low-resistance paths over-dissipate specific components connected directly across voltage rails:\n\nNONE",
+ "error": null,
+ "latency_s": 1.62,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0038-L0-D3",
+ "mode": "text-only",
+ "prompt_version": "v3"
+}

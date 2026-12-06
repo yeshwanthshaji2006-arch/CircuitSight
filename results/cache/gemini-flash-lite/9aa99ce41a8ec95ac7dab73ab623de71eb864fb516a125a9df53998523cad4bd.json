@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R2 and R3 are wired, we examine their connection points in the circuit. \n- Resistor R2 is connected between the middle branch node on the left and the common vertical bus on the right.\n- Resistor R3 is part of the bottom branch (along with R4, R5, and S3), connected between the bottom-left node and the same common vertical bus on the right.\nSince both R2 and R3 connect across the same two common voltage rails (nodes) in a parallel branch configuration, they are connected in parallel.\n\nparallel",
+ "error": null,
+ "latency_s": 2.21,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0026-L0-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

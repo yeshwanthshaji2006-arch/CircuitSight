@@ -1,0 +1,10 @@
+{
+ "raw": "Looking at the schematic, the resistor labeled R1 has its value explicitly written above it as \"100 $\\Omega$\".\n\n100",
+ "error": null,
+ "latency_s": 2.01,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0104-L1-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

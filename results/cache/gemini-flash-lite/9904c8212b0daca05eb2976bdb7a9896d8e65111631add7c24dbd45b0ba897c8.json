@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R1 and R2 are connected, we examine their nodes. Both terminals of R1 are connected to the same two nodes as both terminals of R2 (one node on the left connected to the positive supply, and one node on the right connected to the negative return/ground path). Because their corresponding terminals are connected together, they share the same voltage across them. Therefore, they are connected in parallel.\n\nparallel",
+ "error": null,
+ "latency_s": 2.14,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0088-L2-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

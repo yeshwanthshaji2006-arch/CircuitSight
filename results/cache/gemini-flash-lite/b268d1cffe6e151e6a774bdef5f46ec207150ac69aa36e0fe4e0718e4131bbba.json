@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R1 and R2 are wired, we look at their terminal connections. Both terminals of resistor R1 are connected directly to the same two common nodes as the two terminals of resistor R2. This means both components share the same pair of electrical nodes, satisfying the definition of a parallel connection.\n\nparallel",
+ "error": null,
+ "latency_s": 2.51,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0088-L1-P3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

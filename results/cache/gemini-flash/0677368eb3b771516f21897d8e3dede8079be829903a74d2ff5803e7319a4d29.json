@@ -1,0 +1,10 @@
+{
+ "raw": "To find which resistors exceed their 0.25 W power rating:\n\n1. **SW1** is open, so no current flows through **R1** ($P_{\\text{R1}} = 0\\text{ W}$).\n2. **SW2** is also open, placing **R2** ($12\\text{ k}\\Omega$), **R3** ($330\\ \\Omega$), and **R4** ($5600\\ \\Omega$) in series across the 12 V source.\n3. Total resistance of the active circuit:\n   $$R_{\\text{total}} = 12000 + 330 + 5600 = 17930\\ \\Omega$$\n4. Total current:\n   $$I = \\frac{12\\text{ V}}{17930\\ \\Omega} \\approx 0.67\\text{ mA}$$\n5. Total power delivered to all resistors combined is only:\n   $$P_{\\text{total}} = 12\\text{ V} \\times 0.67\\text{ mA} \\approx 8\\text{ mW} = 0.008\\text{ W} \\ll 0.25\\text{ W}$$\n\nNo resistor dissipates more than 0.25 W.\n\nNONE",
+ "error": null,
+ "latency_s": 13.63,
+ "attempts": 1,
+ "model_id": "gemini-3.8-flash",
+ "task_id": "c0098-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

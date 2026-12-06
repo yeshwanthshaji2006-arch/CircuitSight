@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than $0.25\\text{ W}$, let's analyze each branch with the switches in the drawn positions:\n\n- **Switch S1** is open, so no current flows through $R1$ and LED $D1$. $P_{R1} = 0\\text{ W}$.\n- **Resistors R2 and R3** are in series connected across a $12\\text{ V}$ supply and ground. Total resistance $R = 470\\,\\Omega + 1000\\,\\Omega = 1470\\,\\Omega$. Current $I = 12\\text{ V} / 1470\\,\\Omega \\approx 8.16\\text{ mA}$.\n  - $P_{R2} = I^2 R_2 = (0.00816)^2 \\times 470 \\approx 0.031\\text{ W}$ ($< 0.25\\text{ W}$).\n  - $P_{R3} = I^2 R_3 = (0.00816)^2 \\times 1000 \\approx 0.067\\text{ W}$ ($< 0.25\\text{ W}$).\n- **Switch S2** is closed, connecting $+5\\text{ V}$ through $R4$ ($390\\,\\Omega$) and LED $D2$ to ground. LED $D2$ drops $2.0\\text{ V}$. Current $I = (5\\text{ V} - 2\\text{ V}) / 390\\,\\Omega = 3\\text{ mA} / 390\\,\\Omega \\approx 7.69\\text{ mA}$.\n  - $P_{R4} = I^2 R_4 = (0.00769)^2 \\times 390 \\approx 0.023\\text{ W}$ ($< 0.25\\text{ W}$).\n\nAll resistors dissipate well under $0.25\\text{ W}$.\n\nNONE",
+ "error": null,
+ "latency_s": 3.48,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0061-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

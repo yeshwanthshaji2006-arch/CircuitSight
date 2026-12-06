@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which LED carries more than 20 mA, let's analyze each branch:\n1. **D1 branch**: Switch SW1 is **open**, so no current flows through R3 and D1 ($I_{D1} = 0\\text{ mA}$).\n2. **D2 branch**: Connected in series with resistor R6 ($220\\,\\Omega$) across the $9\\text{ V}$ supply. The LED drops $2.0\\text{ V}$. \n   $$I_{D2} = \\frac{9\\text{ V} - 2.0\\text{ V}}{220\\,\\Omega} = \\frac{7\\text{ V}}{220\\,\\Omega} \\approx 31.8\\text{ mA}$$\nSince $31.8\\text{ mA} > 20\\text{ mA}$, D2 exceeds its maximum rating.\n\nNONE",
+ "error": null,
+ "latency_s": 2.72,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0125-L0-D2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,10 @@
+{
+ "raw": "To find the number of resistors drawn in the schematic, we simply count the resistors listed in the netlist. The netlist contains two resistors: R1 (between node 1 and node 2) and R2 (between node 2 and node 0). \n\nTherefore, there are 2 resistors drawn in total.\n\n2",
+ "error": null,
+ "latency_s": 1.54,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0000-L0-P1",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

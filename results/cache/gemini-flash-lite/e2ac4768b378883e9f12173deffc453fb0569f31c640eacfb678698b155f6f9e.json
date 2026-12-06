@@ -1,0 +1,10 @@
+{
+ "raw": "To determine how resistors R1 and R2 are wired, we look at their connections to the nodes. \n- Resistor R1 is connected between node 1 and node 0.\n- Resistor R2 is connected between node 1 and node 0.\n\nSince both resistors share the exact same two common nodes (node 1 and node 0), they are connected across the same potential difference. Therefore, they are in parallel.\n\nparallel",
+ "error": null,
+ "latency_s": 1.65,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0088-L0-P3",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

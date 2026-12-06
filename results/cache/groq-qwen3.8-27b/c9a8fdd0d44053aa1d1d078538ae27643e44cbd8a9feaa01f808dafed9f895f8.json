@@ -1,0 +1,10 @@
+{
+ "raw": "The netlist explicitly lists two resistors:\n1.  **R1**: A 150 Ω resistor connected between node 1 and node 2.\n2.  **R2**: A 100 Ω resistor connected between node 2 and node 0.\n\nThere are no other components listed in the netlist. Therefore, the total count of resistors is 2.\n\n2",
+ "error": null,
+ "latency_s": 1.22,
+ "attempts": 1,
+ "model_id": "qwen/qwen3.8-27b",
+ "task_id": "c0000-L0-P1",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

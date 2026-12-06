@@ -1,0 +1,10 @@
+{
+ "raw": "To find which LED carries more than 20 mA, we calculate the current through each LED branch:\n\n1. **LED D1:** Connected to a +5V rail through resistor R1 ($820\\,\\Omega$) and LED D1 (2.0 V drop).\n   $$I_{D1} = \\frac{5\\,\\text{V} - 2.0\\,\\text{V}}{820\\,\\Omega} = \\frac{3\\,\\text{V}}{820\\,\\Omega} \\approx 3.66\\,\\text{mA}$$\n   This is well below 20 mA.\n\n2. **LED D2:** Connected to a 6V rail through resistor R2 ($150\\,\\Omega$) and LED D2 (2.0 V drop).\n   $$I_{D2} = \\frac{6\\,\\text{V} - 2.0\\,\\text{V}}{150\\,\\Omega} = \\frac{4\\,\\text{V}}{150\\,\\Omega} \\approx 26.67\\,\\text{mA}$$\n   This exceeds the 20 mA limit.\n\nThus, D2 carries more than 20 mA.\n\nD2",
+ "error": null,
+ "latency_s": 3.55,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0047-L2-D2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,57 @@
+{
+ "time": "2026-12-06 14:12:01",
+ "tasks": 636,
+ "text_only": false,
+ "mode": "image",
+ "offline": false,
+ "selection": "full benchmark",
+ "models": [
+  {
+   "model": "baseline-prior",
+   "rows": 636,
+   "accuracy": 0.3899,
+   "file": "results\\raw\\baseline-prior.jsonl",
+   "selection": "full benchmark",
+   "planned": 636,
+   "time": "2026-12-06 13:00:18"
+  },
+  {
+   "model": "baseline-random",
+   "rows": 636,
+   "accuracy": 0.2594,
+   "file": "results\\raw\\baseline-random.jsonl",
+   "selection": "full benchmark",
+   "planned": 636,
+   "time": "2026-12-06 13:00:18"
+  },
+  {
+   "model": "gemini-flash",
+   "rows": 20,
+   "accuracy": 0.9,
+   "file": "results\\raw\\gemini-flash.jsonl",
+   "stats": {
+    "api_call": 20
+   },
+   "status": "complete",
+   "stop_reason": null,
+   "selection": "seeded stratified sample of 20 tasks",
+   "planned": 20,
+   "time": "2026-12-06 13:32:33"
+  },
+  {
+   "model": "groq-qwen3.8-27b",
+   "rows": 20,
+   "accuracy": 0.55,
+   "file": "results\\raw\\groq-qwen3.8-27b.jsonl",
+   "stats": {
+    "cache_hit": 20,
+    "not_run_quota": 130
+   },
+   "status": "quota_exhausted",
+   "stop_reason": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8gt6kyveebrhpg5pc2k68b9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197831, Requested 2340. Please try again in 1m13.872s. Need more tokens? Upgrade to Dev Tier today at h",
+   "selection": "seeded stratified sample of 150 tasks",
+   "planned": 150,
+   "time": "2026-12-06 14:12:01"
+  }
+ ]
+}

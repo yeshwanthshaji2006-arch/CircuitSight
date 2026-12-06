@@ -1,0 +1,10 @@
+{
+ "raw": "To determine the number of resistors in the schematic, we can locate the components labeled with designators and standard zigzag resistor symbols. Looking at the top branch of the circuit, we find two resistors:\n1. Resistor $R_2$ ($100\\ \\Omega$)\n2. Resistor $R_1$ ($150\\ \\Omega$)\n\nThere are no other resistor symbols present in the rest of the schematic (which contains only a DC voltage source and a ground connection).\n\n2",
+ "error": null,
+ "latency_s": 1.73,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0000-L2-P1",
+ "mode": "image",
+ "prompt_version": "v3"
+}

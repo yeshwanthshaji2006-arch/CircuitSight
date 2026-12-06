@@ -1,0 +1,10 @@
+{
+ "raw": "The schematic shows two resistors labeled R1 and R2.\n\n1.  **R1**: Labeled \"150 $\\Omega$\".\n2.  **R2**: Labeled \"100 $\\Omega$\".\n\nThere are no other resistor symbols in the diagram.\n\n2",
+ "error": null,
+ "latency_s": 2.95,
+ "attempts": 1,
+ "model_id": "qwen/qwen3.8-27b",
+ "task_id": "c0000-L0-P1",
+ "mode": "image",
+ "prompt_version": "v2"
+}

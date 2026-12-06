@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than $0.25\\text{ W}$, we calculate the power dissipated by each resistor using the formula $P = \\frac{V^2}{R}$, where the voltage $V = 9\\text{ V}$ is applied across each resistor connected in parallel between node 1 and node 0:\n\n- **R1 ($100\\ \\Omega$):** $P_1 = \\frac{9^2}{100} = \\frac{81}{100} = 0.81\\text{ W}$ ($> 0.25\\text{ W}$)\n- **R2 ($560\\ \\Omega$):** $P_2 = \\frac{9^2}{560} = \\frac{81}{560} \\approx 0.145\\text{ W}$ ($\\le 0.25\\text{ W}$)\n- **R3 ($27\\ \\Omega$):** $P_3 = \\frac{9^2}{27} = \\frac{81}{27} = 3.0\\text{ W}$ ($> 0.25\\text{ W}$)\n\nResistors R1 and R3 both exceed the $0.25\\text{ W}$ power rating.\n\nR1, R3",
+ "error": null,
+ "latency_s": 2.05,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0096-L0-D3",
+ "mode": "netlist",
+ "prompt_version": "v3"
+}

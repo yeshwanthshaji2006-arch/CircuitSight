@@ -1,0 +1,10 @@
+{
+ "raw": "To find the number of LEDs in the schematic, we inspect the diode symbols with outward-pointing arrows indicating light emission. There are two such components: D1 (in series with resistor R1) and D2 (in series with resistor R2). \n\n2",
+ "error": null,
+ "latency_s": 2.99,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0047-L2-P1",
+ "mode": "image",
+ "prompt_version": "v3"
+}

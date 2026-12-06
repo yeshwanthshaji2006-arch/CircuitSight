@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which LEDs are lit with the switches in the positions shown:\n\n- **Switch S2** is **open**, so the branch with D3 and R4 is disconnected. D3 is **off**.\n- **D2** is in series with resistor R3 ($150\\ \\Omega$) directly connected across the $12\\text{ V}$ supply. The current is $I_{D2} = (12\\text{ V} - 2\\text{ V}) / 150\\ \\Omega = 10\\text{ V} / 150\\ \\Omega \\approx 66.7\\text{ mA}$, which is well above $1\\text{ mA}$. Thus, **D2 is lit**.\n- **Switch S1** is **open**, so no base current flows into transistor Q1 ($I_B = 0$). Therefore, Q1 is cut off, no collector current flows through D1, and **D1 is off**.\n\nD2",
+ "error": null,
+ "latency_s": 2.1,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0093-L2-R3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

@@ -1,0 +1,10 @@
+{
+ "raw": "33000",
+ "error": null,
+ "latency_s": 5.31,
+ "attempts": 1,
+ "model_id": "gemini-3.8-flash",
+ "task_id": "c0050-L0-P2",
+ "mode": "image",
+ "prompt_version": "v3"
+}

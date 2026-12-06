@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than $0.25\\text{ W}$, we calculate the power $P = \\frac{V^2}{R}$ for each resistor connected across the $9\\text{ V}$ supply:\n\n- **R1 ($1.5\\text{ k}\\Omega$):** $P = \\frac{9^2}{1500} = 0.054\\text{ W}$\n- **R2 ($5.6\\text{ k}\\Omega$):** $P = \\frac{9^2}{5600} = 0.014\\text{ W}$\n- **R3 ($820\\,\\Omega$):** $P = \\frac{9^2}{820} = 0.099\\text{ W}$\n- **R4 ($1\\text{ k}\\Omega$):** $P = \\frac{9^2}{1000} = 0.081\\text{ W}$\n- **R5 ($220\\,\\Omega$):** $P = \\frac{9^2}{220} = 0.368\\text{ W}$ ($> 0.25\\text{ W}$)\n- **R6 ($2.2\\text{ k}\\Omega$):** $P = \\frac{9^2}{2200} = 0.037\\text{ W}$\n\nOnly resistor R5 dissipates more than $0.25\\text{ W}$.\n\nR5",
+ "error": null,
+ "latency_s": 3.09,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0060-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

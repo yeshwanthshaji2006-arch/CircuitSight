@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than 0.25 W:\n\n1. **R1 branch:** Switch SW1 is open, so no current flows ($P_{\\text{R1}} = 0\\text{ W}$).\n2. **R2 branch:** Connected directly between 12 V and GND via LED D2. \n   - $V_{\\text{D2}} = 2.0\\text{ V}$, so the voltage drop across R2 is $V_{\\text{R2}} = 12\\text{ V} - 2.0\\text{ V} = 10\\text{ V}$.\n   - Current $I = \\frac{10\\text{ V}}{330\\ \\Omega} \\approx 30.3\\text{ mA} > 1\\text{ mA}$.\n   - Power dissipated: $P_{\\text{R2}} = \\frac{V^2}{R} = \\frac{10^2}{330} \\approx 0.303\\text{ W} > 0.25\\text{ W}$.\n3. **R3 and R4 branch:** Connected in series across 12 V ($R_{\\text{total}} = 5.6\\text{ k}\\Omega + 1\\text{ k}\\Omega = 6.6\\text{ k}\\Omega$).\n   - Current $I \\approx 1.82\\text{ mA}$.\n   - $P_{\\text{R3}} \\approx 18.5\\text{ mW}$ and $P_{\\text{R4}} \\approx 3.3\\text{ mW}$, both well under 0.25 W.\n4. **R5 branch:** Switch SW2 is open, so no current flows ($P_{\\text{R5}} = 0\\text{ W}$).\n\nR2",
+ "error": null,
+ "latency_s": 14.13,
+ "attempts": 1,
+ "model_id": "gemini-3.8-flash",
+ "task_id": "c0053-L0-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

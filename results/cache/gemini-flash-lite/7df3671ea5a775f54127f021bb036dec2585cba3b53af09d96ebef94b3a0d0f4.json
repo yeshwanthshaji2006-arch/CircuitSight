@@ -1,0 +1,10 @@
+{
+ "raw": "To determine which resistors dissipate more than 0.25 W, let's analyze the circuit states:\n- **SW1** is open, so no current flows through resistor R1 ($P_1 = 0\\text{ W}$).\n- **SW2** is open, so current from the 12V supply flows through the upper branch containing R4 ($5600\\,\\Omega$), R3 ($330\\,\\Omega$), and R2 ($12\\,\\text{k}\\Omega$).\n- Total resistance $R_{\\text{total}} = 5600 + 330 + 12000 = 17930\\,\\Omega$.\n- Total current $I = \\frac{12\\text{ V}}{17930\\,\\Omega} \\approx 0.67\\text{ mA}$.\n- Power in each resistor $P = I^2 R$:\n  - $R_4$: $(0.67\\text{ mA})^2 \\times 5600 \\approx 2.5\\text{ mW} < 0.25\\text{ W}$\n  - $R_3$: $(0.67\\text{ mA})^2 \\times 330 \\approx 0.15\\text{ mW} < 0.25\\text{ W}$\n  - $R_2$: $(0.67\\text{ mA})^2 \\times 12000 \\approx 5.4\\text{ mW} < 0.25\\text{ W}$\n\nAll resistors dissipate well below their 0.25 W rating.\n\nNONE",
+ "error": null,
+ "latency_s": 2.89,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0098-L1-D3",
+ "mode": "image",
+ "prompt_version": "v3"
+}

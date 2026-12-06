@@ -1,0 +1,10 @@
+{
+ "raw": "To find the number of resistors in the schematic, we inspect the diagram for zigzag resistor symbols. We find two labeled resistors: R1 ($150\\ \\Omega$) and R2 ($100\\ \\Omega$). There are no other resistor symbols present.\n\n2",
+ "error": null,
+ "latency_s": 1.83,
+ "attempts": 1,
+ "model_id": "gemini-3.5-flash-lite",
+ "task_id": "c0000-L1-P1",
+ "mode": "image",
+ "prompt_version": "v3"
+}
