@@ -14,7 +14,7 @@
 ![Cost](https://img.shields.io/badge/model_cost-₹0_(free_tiers)-orange)
 ![Docker](https://img.shields.io/badge/reproducible-Docker_·_byte--identical-2496ED)
 
-[**Quick start**](#-quick-start) · [**Findings**](#-what-we-found) · [**How it works**](#-how-it-works) · [**Validation**](#-why-you-can-trust-every-answer) · [**Web app**](#-the-web-app) · [**Docs**](#-documentation)
+[**Quick start**](#-quick-start) · [**Findings**](#-what-we-found) · [**How it works**](#-how-it-works) · [**Validation**](#-why-you-can-trust-every-answer) · [**Web app**](#-https://yeshwanthshaji2006-arch.github.io/CircuitSight/) · [**Docs**](#-documentation) 
 
 <img src="validation/samples/c0014-L0-D5.png" alt="An L5 board with a 7805 regulator, transistor LED switches, an op-amp and an ESP32 GPIO divider" width="100%">
 
