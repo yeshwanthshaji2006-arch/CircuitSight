@@ -63,3 +63,10 @@ def test_labelset_none():
 def test_unparseable_is_format_failure():
     g = grade(T(["D1"], "labelset", valid=["D1"]), "I am not sure.")
     assert not g["parse_ok"] and not g["correct"]
+
+
+def test_labelset_nonexistent_label_is_wrong():
+    # a one-LED circuit: naming a D2 that does not exist must not be forgiven (no-image "list every LED" guess)
+    t = T(["D1"], "labelset", valid=["D1"])
+    assert not grade(t, "D1, D2")["correct"]
+    assert grade(t, "D1 (R1 limits the current)")["correct"]   # other part types are still ignored

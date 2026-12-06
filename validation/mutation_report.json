@@ -30,6 +30,10 @@
     "caught": 99,
     "total": 99
    },
+   "nonexistent_label": {
+    "caught": 173,
+    "total": 173
+   },
    "plus_10pct": {
     "caught": 187,
     "total": 187
@@ -67,8 +71,8 @@
     "total": 187
    }
   },
-  "caught": 1702,
-  "total": 1702,
+  "caught": 1875,
+  "total": 1875,
   "misses": [],
   "positive_controls": {
    "accepted": 1459,

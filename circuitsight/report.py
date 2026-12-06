@@ -27,6 +27,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from . import layouts as LY  # noqa: E402
 from . import questions as Q  # noqa: E402
+from .checker import grade  # noqa: E402
 from .evaluate import load_models, template_id  # noqa: E402
 from .human import human_rows  # noqa: E402
 from .validate import load_tasks  # noqa: E402
@@ -190,6 +191,18 @@ def load_rows(results_dir):
                     r = json.loads(line)
                     rows[fn[:-6]].append(r)
     return rows
+
+
+def regrade(all_rows, tmap):
+    """Grade every stored answer again with the current checker, so a checker fix applies to every row the
+    same way (rows keep the raw text; grading is cheap and deterministic)."""
+    for rows in all_rows.values():
+        for r in rows:
+            t = tmap.get(r["task_id"])
+            if t is not None and r.get("raw") is not None:
+                g = grade(t, r["raw"])
+                r.update(parsed=g["parsed"], parse_ok=g["parse_ok"], correct=g["correct"], note=g["note"])
+    return all_rows
 
 
 # ------------------------------------------------------------------ metrics
@@ -746,7 +759,7 @@ def write_numbers_md(summary, path):
 def run(tasks_dir="tasks", results_dir="results", docs_dir="docs", log=print):
     tasks = load_tasks(tasks_dir)
     tmap = {t["task_id"]: t for t in tasks}
-    all_rows = load_rows(results_dir)
+    all_rows = regrade(load_rows(results_dir), tmap)
     hrows = human_rows(tmap, results_dir)
     if hrows:
         all_rows["human"] = hrows

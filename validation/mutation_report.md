@@ -15,6 +15,7 @@ Mutation testing deliberately breaks items and checks that the pipeline notices.
 | minus_10pct | 187/187 (100%) |
 | minus_one | 59/59 (100%) |
 | none_instead | 99/99 (100%) |
+| nonexistent_label | 173/173 (100%) |
 | plus_10pct | 187/187 (100%) |
 | plus_one | 59/59 (100%) |
 | swap_label | 51/51 (100%) |
@@ -24,7 +25,7 @@ Mutation testing deliberately breaks items and checks that the pipeline notices.
 | wrong_enum_parallel | 34/34 (100%) |
 | wrong_enum_series | 41/41 (100%) |
 | x10_decade | 187/187 (100%) |
-| **all** | **1702/1702 (100%)** |
+| **all** | **1875/1875 (100%)** |
 
 Positive controls (true answer in other formats such as `4.7k`, `4.5 mA`, `The answer is ...`) graded correct: **1459/1459 (100%)**.
 

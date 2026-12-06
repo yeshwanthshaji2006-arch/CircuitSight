@@ -18,7 +18,7 @@ import shutil
 from . import questions as Q
 from .human import human_set
 from .layouts import style_name
-from .report import error_tag, is_image_model, load_rows
+from .report import error_tag, is_image_model, load_rows, regrade
 from .validate import load_tasks
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_assets")
@@ -57,7 +57,7 @@ def build(tasks_dir="tasks", results_dir="results", validation_dir="validation",
     os.makedirs(os.path.join(out, "fig"))
 
     # ---- model answers per task
-    rows = load_rows(results_dir)
+    rows = regrade(load_rows(results_dir), tmap)
     answers, model_names = {}, []
     for name in sorted(rows):
         if name.startswith("baseline") or not is_image_model(name):

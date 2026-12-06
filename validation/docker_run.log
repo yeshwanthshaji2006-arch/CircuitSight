@@ -9,3 +9,6 @@ sha256:dea973dd2b53ba79c85b819f99603e72834c4769c0b596cbfa12267626680402
 [7] ngspice cross-check: 227/227 unique netlists agree with Solver A
 [8] solver study: 432/432 solvable random circuits A=B; 37/37 shorted sources confirmed
 ALL CHECKS PASSED: True  (663.7 s)
+.................s...................................................... [ 83%]
+.............................                                            [100%]
+172 passed, 1 skipped in 516.78s (0:08:36)

@@ -65,5 +65,5 @@ Python 3.12, schemdraw, matplotlib, numpy, sympy, Pillow, jsonschema, requests, 
 5. Technical explanation `docs/TECHNICAL.md`; walkthrough video (script `docs/VIDEO_SCRIPT.md`)
 
 ## 11. Key results
-- **Validation:** 636/636 answers re-derived two ways; 432/432 random circuits A = B; byte-identical regeneration; 1702/1702 corrupted answers and 250/250 doctored images caught.
+- **Validation:** 636/636 answers re-derived two ways; 432/432 random circuits A = B; byte-identical regeneration; 1875/1875 corrupted answers and 250/250 doctored images caught.
 - **Findings:** [top 3 from FINDINGS.md, each with its number, CI and n]

@@ -79,8 +79,12 @@ def parse_enum(text: str, choices=ENUMS):
 def parse_labelset(text: str, valid: list[str] | None = None):
     t, note = _focus(text)
     labels = [f"{a.upper()}{b}" for a, b in re.findall(r"\b([A-Za-z]{1,2})\s?(\d{1,2})\b", t)]
-    if valid is not None:
-        labels = [x for x in labels if x in valid]
+    if valid:
+        # Ignore other part types (R1, V1, 5V ...) but keep every label of the asked type, including ones the
+        # circuit does not have: "D1, D2" for a one-LED circuit names a part that does not exist and is wrong.
+        # (Filtering those out made "list every LED" a no-image guess that is right whenever all LEDs are lit.)
+        prefixes = {v.rstrip("0123456789") for v in valid}
+        labels = [x for x in labels if x.rstrip("0123456789") in prefixes]
     if labels:
         return sorted(set(labels), key=lambda s: (s[0], int(s[1:]))), note
     if re.search(r"\b(none|no leds?|nothing|empty)\b", t, re.I) or t.strip() in ("[]", "{}", "-"):

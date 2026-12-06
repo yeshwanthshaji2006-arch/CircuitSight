@@ -69,6 +69,9 @@ def answer_mutations(task):
             muts.append(("swap_label", ", ".join(sorted(a[1:] + [extra[0]]))))
         if a:
             muts.append(("none_instead", "NONE"))
+        pre = valid[-1].rstrip("0123456789")
+        ghost = f"{pre}{int(valid[-1][len(pre):]) + 1}"      # a label of the asked type the circuit lacks
+        muts.append(("nonexistent_label", ", ".join(a + [ghost])))
     return muts
 
 
