@@ -328,14 +328,18 @@ def leak_check(all_rows, tmap):
                  if r["task_id"] in tmap and template_id(tmap[r["task_id"]]) == tp]
             if v:
                 entry[k] = _mean(v)
-                worst = max(worst, entry[k])
+                if len(v) >= 10:          # an answerer only counts towards 'leaky' with >= 10 answers here
+                    worst = max(worst, entry[k])
+                else:
+                    entry.setdefault("small_n", {})[k] = len(v)
         entry["n"] = sum(1 for t in tmap.values() if template_id(t) == tp)
         entry["judged"] = entry["n"] >= 10
         if tp in Q.D_SKILLS:
             # balanced fault / no-fault verdict by design (40-60 %): 'always no fault' is the trivial guess.
             # Leaky if that share leaves the band, or a real no-image model beats it by >= 20 points.
             prior = entry.get("baseline-prior") or 0
-            real = max([entry[k] for k in text_models if k != "baseline-prior" and k in entry] or [0])
+            real = max([entry[k] for k in text_models if k != "baseline-prior" and k in entry
+                        and k not in entry.get("small_n", {})] or [0])
             entry["trivial_guess"] = prior
             entry["leaky"] = bool(entry["judged"] and (prior > 0.65 or real >= prior + 0.2))
         else:
@@ -358,10 +362,10 @@ def _ax_style(ax, title, ylabel="Accuracy"):
 
 
 def grouped_bars(path, title, cats, labels, series, colors, err=None, ylabel="Accuracy", ns=None, hlines=None,
-                 note=None):
+                 note=None, width=11, label_size=None):
     """Grouped bars with 95% CI whiskers; `ns` = {series: [n per bar]} printed above each bar;
     `hlines` = [(y, label, color)] reference lines (human baseline, chance)."""
-    fig, ax = plt.subplots(figsize=(11, 4.9), dpi=120)
+    fig, ax = plt.subplots(figsize=(width, 4.9), dpi=120)
     k = len(series)
     w = 0.8 / max(1, k)
     for i, (name, vals) in enumerate(series.items()):
@@ -384,17 +388,19 @@ def grouped_bars(path, title, cats, labels, series, colors, err=None, ylabel="Ac
             ax.axhline(y, color=col, linestyle="--", linewidth=1)
             ax.text(len(cats) - 0.5, y + 0.01, lab, ha="right", va="bottom", fontsize=8, color=col)
     ax.set_xticks(range(len(cats)))
-    ax.set_xticklabels(labels, color=TEXT)
+    ax.set_xticklabels(labels, color=TEXT, fontsize=label_size)
     _ax_style(ax, title, ylabel)
     ax.set_ylim(0, 1.12)
     ax.legend(frameon=False, fontsize=9, ncol=min(4, k), loc="upper right", bbox_to_anchor=(1, 1.18))
-    if note:
-        fig.text(0.01, 0.01, note, fontsize=7.5, color=TEXT2)
-    fig.tight_layout(rect=(0, 0.03 if note else 0, 1, 1))
+    lines = textwrap.wrap(note, int(width * 17)) if note else []
+    if lines:
+        fig.text(0.01, 0.01, "\n".join(lines), fontsize=7.5, color=TEXT2)
+    fig.tight_layout(rect=(0, 0.03 * len(lines), 1, 1))
     fig.savefig(path, metadata={"Software": None})
     plt.close(fig)
 
 
+FIG_MIN_N = 100
 CI_NOTE = "Whiskers: 95% bootstrap CI. n = tasks behind each bar (quota-limited models answered a seeded stratified sample)."
 
 
@@ -404,9 +410,13 @@ def figures(summary, colors, fig_dir):
         if fn.endswith(".png"):
             os.remove(os.path.join(fig_dir, fn))
     S = summary["models"]
-    models = [m for m in S if is_image_model(m) and m != "human"]
+    # per-slice charts only for models with >= FIG_MIN_N answers: a 20-task sample split 15 ways is noise
+    # (those models are in every table of FINDINGS_NUMBERS.md)
+    models = [m for m in S if is_image_model(m) and m != "human" and S[m]["overall"]["n"] >= FIG_MIN_N]
     if not models:
         return
+    left_out = [m for m in S if is_image_model(m) and m != "human" and S[m]["overall"]["n"] < FIG_MIN_N]
+    CI_NOTE_F = CI_NOTE + (f" Not drawn (< {FIG_MIN_N} answers; see tables): {', '.join(left_out)}." if left_out else "")
     h = summary.get("human") or {}
     human_line = [(h.get("accuracy"), f"human baseline {pct(h.get('accuracy'))} (n={h.get('answers')})", "#6a4ce2")] \
         if h.get("status") == "done" else []
@@ -417,16 +427,17 @@ def figures(summary, colors, fig_dir):
 
     skills = [s for s in SKILL_ORDER if any(s in S[m]["by_skill"] for m in models)]
     grouped_bars(os.path.join(fig_dir, "accuracy_by_skill.png"), "Accuracy by skill",
-                 skills, [f"{s}\n" + textwrap.fill(Q.SKILLS[s][0].replace('_', ' '), 10) for s in skills],
+                 skills, [f"{s}\n" + textwrap.fill(Q.SKILLS[s][0].replace('_', ' '), 9, break_long_words=False) for s in skills],
                  {m: [blk(m, "by_skill", s).get("accuracy") for s in skills] for m in models}, colors,
                  {m: [blk(m, "by_skill", s).get("ci95", [None, None]) for s in skills] for m in models},
-                 ns={m: [blk(m, "by_skill", s).get("n") for s in skills] for m in models}, note=CI_NOTE)
+                 ns={m: [blk(m, "by_skill", s).get("n") for s in skills] for m in models}, note=CI_NOTE_F,
+                 width=15, label_size=8)
     tiers = [t for t in TIER_ORDER if any(t in S[m]["by_tier"] for m in models)]
     grouped_bars(os.path.join(fig_dir, "accuracy_by_tier.png"), "Accuracy by difficulty tier",
                  tiers, [f"{t}\n{TIER_PARTS[t]}" for t in tiers],
                  {m: [blk(m, "by_tier", t).get("accuracy") for t in tiers] for m in models}, colors,
                  {m: [blk(m, "by_tier", t).get("ci95", [None, None]) for t in tiers] for m in models},
-                 ns={m: [blk(m, "by_tier", t).get("n") for t in tiers] for m in models}, note=CI_NOTE)
+                 ns={m: [blk(m, "by_tier", t).get("n") for t in tiers] for m in models}, note=CI_NOTE_F)
     grouped_bars(os.path.join(fig_dir, "headline_gap.png"),
                  "Reading the schematic vs reasoning about it vs reviewing the design",
                  list(range(len(CATEGORIES))), ["perception\n(read it)", "reasoning\n(compute)",
@@ -434,7 +445,7 @@ def figures(summary, colors, fig_dir):
                  {m: [S[m]["by_category"][c]["accuracy"] for c in CATEGORIES] for m in models}, colors,
                  {m: [S[m]["by_category"][c].get("ci95", [None, None]) for c in CATEGORIES] for m in models},
                  ns={m: [S[m]["by_category"][c]["n"] for c in CATEGORIES] for m in models}, hlines=human_line,
-                 note=CI_NOTE + hnote)
+                 note=CI_NOTE_F + hnote)
     dmodels = [m for m in models if S[m]["design_review"].get("all")]
     if dmodels:
         grouped_bars(os.path.join(fig_dir, "design_review_errors.png"),
@@ -445,12 +456,12 @@ def figures(summary, colors, fig_dir):
                      {m: [S[m]["design_review"]["all"]["missed_ci95"], S[m]["design_review"]["all"]["false_alarm_ci95"]]
                       for m in dmodels}, ylabel="Rate",
                      ns={m: [S[m]["design_review"]["all"]["fault_tasks"], S[m]["design_review"]["all"]["clean_tasks"]]
-                         for m in dmodels}, note=CI_NOTE)
+                         for m in dmodels}, note=CI_NOTE_F)
     grouped_bars(os.path.join(fig_dir, "accuracy_by_style.png"), "Accuracy by drawing style",
                  list(range(4)), ["clean", "KiCad-like", "hand-drawn", "scanned"],
                  {m: [S[m]["by_style"][st]["accuracy"] for st in STYLES] for m in models}, colors,
                  {m: [S[m]["by_style"][st].get("ci95", [None, None]) for st in STYLES] for m in models},
-                 ns={m: [S[m]["by_style"][st]["n"] for st in STYLES] for m in models}, note=CI_NOTE)
+                 ns={m: [S[m]["by_style"][st]["n"] for st in STYLES] for m in models}, note=CI_NOTE_F)
     pr = {m: S[m]["perception_reasoning"] for m in models}
     grouped_bars(os.path.join(fig_dir, "perception_reasoning_gap.png"),
                  "Reasoning / design accuracy, split by whether the same-image perception question was right",
@@ -458,7 +469,7 @@ def figures(summary, colors, fig_dir):
                  {m: [pr[m]["reasoning_acc_when_perception_correct"], pr[m]["reasoning_acc_when_perception_wrong"]]
                   for m in models}, colors,
                  {m: [pr[m]["ci95_when_correct"], pr[m]["ci95_when_wrong"]] for m in models},
-                 ns={m: [pr[m]["n_perception_correct"], pr[m]["n_perception_wrong"]] for m in models}, note=CI_NOTE)
+                 ns={m: [pr[m]["n_perception_correct"], pr[m]["n_perception_wrong"]] for m in models}, note=CI_NOTE_F)
     lc = {m: S[m]["layout_consistency"] for m in models}
     mp = {m: S[m]["minimal_pair"] for m in models}
     grouped_bars(os.path.join(fig_dir, "pair_accuracy.png"),
@@ -470,8 +481,8 @@ def figures(summary, colors, fig_dir):
                   for m in models},
                  ns={m: [lc[m]["groups"], lc[m]["groups"], mp[m]["pairs"]] for m in models},
                  hlines=[(0.25, "chance on a YES/NO pair: 25%", "#999999")],
-                 note=CI_NOTE + " n = groups / pairs.")
-    nc = {m: e for m, e in (summary.get("netlist_control") or {}).items() if e.get("paired_tasks") and m in colors}
+                 note=CI_NOTE_F + " n = groups / pairs.")
+    nc = {m: e for m, e in (summary.get("netlist_control") or {}).items() if (e.get("paired_tasks") or 0) >= 50 and m in colors}
     if nc:
         cats = ["overall"] + list(CATEGORIES)
         series, err, ns, cols = {}, {}, {}, {}
@@ -486,7 +497,7 @@ def figures(summary, colors, fig_dir):
         grouped_bars(os.path.join(fig_dir, "text_vs_image.png"),
                      "Same tasks, same model: from the image vs from a text netlist of the same circuit",
                      list(range(len(cats))), ["all", "perception", "reasoning", "design review"], series, cols, err,
-                     ns=ns, note=CI_NOTE + " Gap = text minus image (paired per task) in FINDINGS_NUMBERS.md.")
+                     ns=ns, note=CI_NOTE_F + " Gap = text minus image (paired per task) in FINDINGS_NUMBERS.md.")
 
 
 def _lighten(hex_color, f=0.55):
@@ -743,14 +754,15 @@ def write_numbers_md(summary, path):
           "Accuracy when the question is answered WITHOUT the image. `baseline-prior` always answers with the most "
           "common reference answer of that question template (the best possible no-image guesser); `*__textonly` "
           "rows are real models sent the question with no image. A template is flagged leaky if a no-image "
-          "answerer reaches >= 50% and beats chance by >= 20 points (judged only when n >= 10). Design-review "
+          "answerer reaches >= 50% and beats chance by >= 20 points (judged only when n >= 10; a no-image answerer counts only if it answered >= 10 questions of that template). Design-review "
           "templates (D1-D4) are balanced fault / no-fault verdicts by construction, so there the trivial guess "
           "('no fault') scores about 50%; they are flagged if that share exceeds 65% or a real no-image model "
           "beats it by >= 20 points.", "",
           "| Template | n | chance | no-image answerers | leaky? |", "|---|---|---|---|---|"]
     for tp, e in summary["leak_check"].items():
-        others = ", ".join(f"{k}: {pct(v)}" for k, v in e.items()
-                           if k not in ("n", "leaky", "judged", "chance(baseline-random)", "trivial_guess"))
+        others = ", ".join(f"{k}: {pct(v)}" + (f" (n={e['small_n'][k]}, not counted)" if k in e.get("small_n", {}) else "")
+                           for k, v in e.items()
+                           if k not in ("n", "leaky", "judged", "chance(baseline-random)", "trivial_guess", "small_n"))
         L.append(f"| {tp} | {e['n']} | {pct(e['chance(baseline-random)'])} | {others} | {'**YES**' if e['leaky'] else ('no' if e['judged'] else 'n<10, not judged')} |")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
