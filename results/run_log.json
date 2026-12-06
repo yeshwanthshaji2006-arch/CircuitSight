@@ -1,9 +1,9 @@
 {
- "time": "2026-12-06 14:12:01",
+ "time": "2026-12-06 16:30:25",
  "tasks": 636,
  "text_only": false,
  "mode": "image",
- "offline": false,
+ "offline": true,
  "selection": "full benchmark",
  "models": [
   {
@@ -39,19 +39,48 @@
    "time": "2026-12-06 13:32:33"
   },
   {
-   "model": "groq-qwen3.8-27b",
-   "rows": 20,
-   "accuracy": 0.55,
-   "file": "results\\raw\\groq-qwen3.8-27b.jsonl",
+   "model": "gemini-flash-lite",
+   "rows": 636,
+   "accuracy": 0.7264,
+   "file": "results\\raw\\gemini-flash-lite.jsonl",
    "stats": {
-    "cache_hit": 20,
-    "not_run_quota": 130
+    "api_call": 636
    },
-   "status": "quota_exhausted",
-   "stop_reason": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8gt6kyveebrhpg5pc2k68b9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197831, Requested 2340. Please try again in 1m13.872s. Need more tokens? Upgrade to Dev Tier today at h",
+   "status": "complete",
+   "stop_reason": null,
+   "selection": "full benchmark",
+   "planned": 636,
+   "time": "2026-12-06 12:46:32"
+  },
+  {
+   "model": "gemma-4-31b",
+   "rows": 67,
+   "accuracy": 0.6418,
+   "file": "results\\raw\\gemma-4-31b.jsonl",
+   "stats": {
+    "cache_hit": 67,
+    "skipped_no_cache": 83
+   },
+   "status": "partial",
+   "stop_reason": null,
    "selection": "seeded stratified sample of 150 tasks",
    "planned": 150,
-   "time": "2026-12-06 14:12:01"
+   "time": "2026-12-06 16:30:25"
+  },
+  {
+   "model": "groq-qwen3.8-27b",
+   "rows": 23,
+   "accuracy": 0.5217,
+   "file": "results\\raw\\groq-qwen3.8-27b.jsonl",
+   "stats": {
+    "cache_hit": 23,
+    "skipped_no_cache": 127
+   },
+   "status": "partial",
+   "stop_reason": null,
+   "selection": "seeded stratified sample of 150 tasks",
+   "planned": 150,
+   "time": "2026-12-06 16:30:25"
   }
  ]
 }

@@ -1,9 +1,9 @@
 {
- "time": "2026-12-06 14:12:14",
+ "time": "2026-12-06 16:30:28",
  "tasks": 150,
  "text_only": false,
  "mode": "netlist",
- "offline": false,
+ "offline": true,
  "selection": "netlist-as-text control: seeded stratified sample of 150 tasks, equal per skill",
  "models": [
   {
@@ -21,20 +21,34 @@
    "time": "2026-12-06 13:54:38"
   },
   {
-   "model": "groq-qwen3.8-27b__netlist",
-   "rows": 12,
-   "accuracy": 0.9167,
-   "file": "results\\raw\\groq-qwen3.8-27b__netlist.jsonl",
+   "model": "gemma-4-31b__netlist",
+   "rows": 77,
+   "accuracy": 0.9221,
+   "file": "results\\raw\\gemma-4-31b__netlist.jsonl",
    "stats": {
-    "cache_hit": 11,
-    "api_call": 1,
-    "not_run_quota": 138
+    "cache_hit": 77,
+    "skipped_no_cache": 73
    },
-   "status": "quota_exhausted",
-   "stop_reason": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8gt6kyveebrhpg5pc2k68b9` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199154, Requested 881. Please try again in 15.12s. Need more tokens? Upgrade to Dev Tier today at https",
+   "status": "partial",
+   "stop_reason": null,
    "selection": "netlist-as-text control: seeded stratified sample of 150 tasks, equal per skill",
    "planned": 150,
-   "time": "2026-12-06 14:12:14"
+   "time": "2026-12-06 16:30:28"
+  },
+  {
+   "model": "groq-qwen3.8-27b__netlist",
+   "rows": 21,
+   "accuracy": 0.9524,
+   "file": "results\\raw\\groq-qwen3.8-27b__netlist.jsonl",
+   "stats": {
+    "cache_hit": 21,
+    "skipped_no_cache": 129
+   },
+   "status": "partial",
+   "stop_reason": null,
+   "selection": "netlist-as-text control: seeded stratified sample of 150 tasks, equal per skill",
+   "planned": 150,
+   "time": "2026-12-06 16:30:28"
   }
  ]
 }

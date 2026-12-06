@@ -2,13 +2,13 @@
 
 Every number here is copied from `results/summary.json` (all tables: [`FINDINGS_NUMBERS.md`](FINDINGS_NUMBERS.md)); `tests/test_findings_numbers.py` fails if a percentage, gap or n below is not in it. Intervals are 95 % bootstrap CIs. Images are the actual task images; open any task in the web app to see the question, the verified answer and every model's full reply.
 
-**Models.** Free tiers only, cost ₹0. The main model is **Gemini 3.5 Flash-Lite**: all 636 tasks, plus the 150-task text-netlist control and the 100-task no-image check. Smaller samples: Gemini 3.8 Flash (20 tasks, 20 requests/day), Qwen 3.8 27B on Groq (stopped by its 200K tokens/day limit), Gemma 4 31B (150-task sample; added when the run completes). Mistral and GitHub Models could not be run (see `results/models_check.json`). With one fully-run model, these findings describe **what a free assistant does with schematics**, not a model ranking.
+**Models.** Free tiers only, cost ₹0. The main model is **Gemini 3.5 Flash-Lite**: all 636 tasks, plus the 150-task text-netlist control and the 100-task no-image check. Smaller samples: Gemini 3.8 Flash (20 tasks, 20 requests/day), Qwen 3.8 27B on Groq (23 tasks before its 200K tokens/day limit), Gemma 4 31B (67 of its 150-task sample; about half the calls to its free endpoint failed and are not counted). Mistral and GitHub Models could not be run (see `results/models_check.json`). With one fully-run model, these findings describe **what a free assistant does with schematics**, not a model ranking.
 
 ---
 
 ## 1. Reading the drawing costs about 20 points: the same questions are much easier as a text netlist
 
-On the same 150 tasks, Flash-Lite scores **68.0% [60.7%, 75.3%]** from the image and **88.7% [83.3%, 93.3%]** when the identical circuit is given as a plain-text netlist: a paired gap of **+20.7 pts [12.7%, 28.7%] (n=150)**. The gap is there in every category: perception +25.0 pts (n=40), reasoning +18.3 pts (n=60), design review +20.0 pts (n=50). The model can do the electronics; it cannot reliably *see* the circuit. The largest per-skill gaps are on which LEDs are lit (R3, +50.0 pts) and which LED is reversed (R4, +50.0 pts), each with n=10 and wide CIs.
+On the same 150 tasks, Flash-Lite scores **68.0% [60.7%, 75.3%]** from the image and **88.7% [83.3%, 93.3%]** when the identical circuit is given as a plain-text netlist: a paired gap of **+20.7 pts [12.7%, 28.7%] (n=150)**. The gap is there in every category: perception +25.0 pts (n=40), reasoning +18.3 pts (n=60), design review +20.0 pts (n=50). The model can do the electronics; it cannot reliably *see* the circuit. The largest per-skill gaps are on which LEDs are lit (R3, +50.0 pts) and which LED is reversed (R4, +50.0 pts), each with n=10 and wide CIs. The two partly-run models show the same gap on the tasks they answered both ways: Gemma 4 31B **+25.0 pts [11.1%, 38.9%] (n=36)**, Qwen 3.8 27B **+42.9 pts [19.0%, 66.7%] (n=21)**.
 
 ![c0157-L0-R3](../tasks/c0157-L0-R3/image.png)
 *`c0157-L0-R3` (L4). D1 and D2 are both lit. From the image the model reads both switches as open ("Since both switches SW1 and SW2 are open, neither LED branch has a complete circuit. NONE"); from the netlist it answers correctly.*
@@ -66,5 +66,6 @@ The same 100 base questions sent **without the image** score **32.0% [23.0%, 41.
 
 ### Other models (small samples, read the CIs)
 - **Gemini 3.8 Flash**: **90.0% [75.0%, 100.0%] (n=20)**. Its 20-task sample is too small to rank it against Flash-Lite.
-- **Qwen 3.8 27B (Groq)**: **55.0% [35.0%, 75.0%] (n=20)**. Its 200K tokens/day limit was used up mostly by hidden reasoning tokens.
+- **Gemma 4 31B**: **64.2% [52.2%, 74.6%] (n=67)** from the image, **92.2% [85.7%, 97.4%] (n=77)** from the netlist. About half the calls to its free endpoint failed; failed calls are left out, not counted as wrong.
+- **Qwen 3.8 27B (Groq)**: **52.2% [30.4%, 73.9%] (n=23)** from the image, **95.2% [85.7%, 100.0%] (n=21)** from the netlist. Its 200K tokens/day limit was used up mostly by hidden reasoning tokens.
 - **Human baseline**: pending. Anyone can take the seeded 40-task set in the web app's Human mode; `report` grades it with the same checker.

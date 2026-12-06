@@ -67,7 +67,7 @@ Python 3.12, schemdraw, matplotlib, numpy, sympy, Pillow, jsonschema, requests, 
 ## 11. Key results
 - **Validation:** 636/636 answers re-derived two ways; 432/432 random circuits A = B; byte-identical regeneration; 1875/1875 corrupted answers and 250/250 doctored images caught.
 - **Findings** (Gemini 3.5 Flash-Lite, free tier, all 636 tasks; 95 % CIs):
-  1. **Reading the drawing costs about 20 points.** The same 150 tasks: 68.0 % from the image, 88.7 % from a text netlist; paired gap +20.7 pts [12.7, 28.7].
+  1. **Reading the drawing costs about 20 points.** The same 150 tasks: 68.0 % from the image, 88.7 % from a text netlist; paired gap +20.7 pts [12.7, 28.7]. Same gap in Gemma 4 31B (+25.0 pts, n=36) and Qwen 3.8 27B (+42.9 pts, n=21).
   2. **Closed switches are read as open.** 60 of 174 wrong answers; only 14.3 % of real battery shorts reported (n = 7).
   3. **Crossings without a dot are read as connected.** "Not connected" test points: 35.0 % [15.0, 60.0] (n = 20), against 82.0 % for connected ones; overall equal to always answering YES.
   4. **Boards break it.** 88.4 % on 2-3-part circuits, 49.5 % [38.7, 60.2] on 20-30-part boards (n = 93).

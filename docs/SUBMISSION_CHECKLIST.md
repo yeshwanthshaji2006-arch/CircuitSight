@@ -18,8 +18,8 @@
 ## Phase 3 - free models only
 - ✅ Gemini 3.5 Flash-Lite: all 636 tasks + 150 netlist control + 100 no-image check.
 - ✅ Gemini 3.8 Flash: 20-task sample (20 requests/day).
-- ⚠️ Qwen 3.8 27B (Groq): stopped by 200K tokens/day; partial coverage is reported as such.
-- ⚠️ Gemma 4 31B: 150-task sample + control, slow free endpoint; coverage reported as reached.
+- ⚠️ Qwen 3.8 27B (Groq): 23 image + 21 netlist answers before its 200K tokens/day limit; reported with CIs as a small sample.
+- ⚠️ Gemma 4 31B: 67 image + 77 netlist answers of the 150-task sample (about half the free-endpoint calls failed; failures are not counted). Same text-vs-image gap as Flash-Lite.
 - ❌ Mistral: key valid, but HTTP 402 until the free "Experiment" plan is activated in the Mistral console (no billing added, by rule).
 - ❌ GitHub Models: token valid, but `models.github.ai` returns a bare "OK" on this network; client implemented and unit-tested.
 - ✅ `models check` -> `results/models_check.json`; disk cache; resume; parse failures separate from API errors; temperature 0; prompt v3 versioned in the cache key; missing key -> skipped and logged. Cost ₹0.

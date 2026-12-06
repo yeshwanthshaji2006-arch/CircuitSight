@@ -82,7 +82,7 @@ Details are in [`validation/`](validation/) and [`docs/BUILD_LOG.md`](docs/BUILD
 ## Model results
 Gemini 3.5 Flash-Lite (free tier) answered all 636 tasks, plus both controls; three other free models answered samples. Headlines (95 % CIs; details and example images in [`docs/FINDINGS.md`](docs/FINDINGS.md)):
 
-- **Reading the drawing costs about 20 points.** On the same 150 tasks: 68.0 % from the image, 88.7 % from a text netlist of the same circuit (paired gap +20.7 pts [12.7, 28.7]).
+- **Reading the drawing costs about 20 points.** On the same 150 tasks: 68.0 % from the image, 88.7 % from a text netlist of the same circuit (paired gap +20.7 pts [12.7, 28.7]). The partly-run Gemma 4 31B (+25.0 pts, n=36) and Qwen 3.8 27B (+42.9 pts, n=21) show the same gap.
 - **Closed switches are read as open.** This is the largest error class (60 of 174 wrong answers). Only 14.3 % of real battery shorts are reported (n = 7).
 - **Crossings without a dot are read as connections.** "Not connected" test points: 35.0 % [15.0, 60.0] (n = 20), against 82.0 % for connected ones.
 - **Boards break it.** 88.4 % on 2-3-part circuits, 49.5 % [38.7, 60.2] on 20-30-part boards.
